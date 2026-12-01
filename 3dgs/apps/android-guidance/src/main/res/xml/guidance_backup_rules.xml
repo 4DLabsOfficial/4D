@@ -1,0 +1,5 @@
+<full-backup-content>
+    <exclude domain="sharedpref" path="NSSampleSessionPrefs.xml" />
+    <exclude domain="sharedpref" path="guidance_auth_pending.xml" />
+    <exclude domain="sharedpref" path="platform_guidance_auth.xml" />
+</full-backup-content>

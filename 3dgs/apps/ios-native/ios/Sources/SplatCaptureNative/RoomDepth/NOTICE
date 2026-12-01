@@ -1,0 +1,6 @@
+Depth Anything V2 Small — indoor metric depth (Hypersim), Apache-2.0.
+Lihe Yang, Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang Xu, Jiashi Feng,
+Hengshuang Zhao. NeurIPS 2024 (arXiv:2406.09414).
+https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Hypersim-Small
+Fixed-size 336×252 Core ML export, FP16 computation, FP32 input/output.
+Prepared by scripts/export_ios_metric_depth.py and scripts/stage_ios_metric_depth.sh.

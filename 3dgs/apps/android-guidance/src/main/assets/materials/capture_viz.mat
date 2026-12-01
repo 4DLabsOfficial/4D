@@ -1,0 +1,54 @@
+material {
+    name : "CaptureVisualization",
+    shadingModel : unlit,
+    blending : transparent,
+    depthWrite : false,
+    depthCulling : false,
+    parameters : [
+        {
+            type : sampler2d,
+            name : visualizationTexture
+        },
+        {
+            type : int,
+            name : stripeStride
+        },
+        {
+            type : int,
+            name : stripeRedPixels
+        }
+    ],
+    requires : [
+        uv0
+    ]
+}
+
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        vec2 uv = getUV0();
+
+        // Only sample SDK coverage alpha; coarse raycast RGB never replaces the camera.
+        float raycastAlpha = texture(materialParams_visualizationTexture, uv).a;
+
+        // Generate diagonal stripe pattern for unscanned areas
+        // Get texture dimensions and pixel coordinates
+        ivec2 texSize = textureSize(materialParams_visualizationTexture, 0);
+        ivec2 pixelCoord = ivec2(uv * vec2(texSize));
+
+        // Diagonal stripes: (x + height - y) creates diagonal lines
+        // Use bitwise AND for stripe repeat pattern (matching Metal implementation)
+        int stripeCoord = (pixelCoord.x + texSize.y - pixelCoord.y) & materialParams.stripeStride;
+
+        float scanned = clamp(raycastAlpha, 0.0, 1.0);
+        float scannedOpacity = scanned * 0.10;
+        float stripeOpacity = (1.0 - scanned) *
+            (stripeCoord < materialParams.stripeRedPixels ? 0.40 : 0.0);
+        float overlayOpacity = scannedOpacity + stripeOpacity;
+
+        // Filament expects premultiplied linear RGB. Stripe gaps remain transparent.
+        vec3 premultipliedColor = vec3(0.08, 0.80, 0.25) * scannedOpacity +
+            vec3(0.90, 0.00, 0.18) * stripeOpacity;
+        material.baseColor = vec4(premultipliedColor, overlayOpacity);
+    }
+}

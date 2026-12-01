@@ -1,0 +1,35 @@
+{
+  "phases": {
+    "preparing": "Input validation and initialization",
+    "source_download": "Source download",
+    "frame_selection": "Frame selection and input preparation",
+    "worldmirror": "WorldMirror inference",
+    "alignment": "Model alignment",
+    "feature_extraction": "Feature extraction",
+    "feature_matching": "Image retrieval and feature matching",
+    "main_frame_selection": "Main-map keyframe selection",
+    "main_feature_matching": "Main-map feature matching",
+    "main_match_rescue": "Main-map weak-match enhancement",
+    "main_mapping_ba": "Main-map reconstruction and BA",
+    "image_retrieval": "Loop image retrieval and indexing",
+    "neural_feature_matching": "Neural feature matching",
+    "geometry_verification": "Geometric match verification",
+    "mapping_ba": "Camera mapping, triangulation and BA",
+    "sfm": "Camera reconstruction (features, matching and BA)",
+    "sfm_cache": "Recapture cache preparation",
+    "undistortion": "Image undistortion",
+    "validation": "Data validation and training preparation",
+    "training": "3DGS training",
+    "preview_export": "Model export and preview rendering",
+    "sog_conversion": "Mobile SOG compression",
+    "artifact_upload": "Artifact upload and completion callback",
+    "finalizing": "Result registration and cleanup"
+  },
+  "statuses": {
+    "queued": "Waiting for GPU",
+    "completed": "Reconstruction completed",
+    "failed": "Reconstruction failed",
+    "cancelled": "Cancelled"
+  },
+  "fallback": "Reconstructing"
+}

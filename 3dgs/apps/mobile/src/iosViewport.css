@@ -1,0 +1,67 @@
+/* iOS only: do not change Android or the hosted web application's layout. */
+html[data-native-platform="ios"] {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  width: 100%;
+}
+html[data-native-platform="ios"] body {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+html[data-native-platform="ios"] #root,
+html[data-native-platform="ios"] .content,
+html[data-native-platform="ios"] .capture-panel,
+html[data-native-platform="ios"] .capture-hero,
+html[data-native-platform="ios"] .topbar > div {
+  min-width: 0;
+  max-width: 100%;
+}
+html[data-native-platform="ios"] .login-shell {
+  grid-template-columns: minmax(0, 1fr);
+}
+html[data-native-platform="ios"] .login-card {
+  justify-self: center;
+}
+/* WebKit zooms the visual viewport when focusing controls smaller than 16px.
+   Prevent the trigger rather than disabling accessibility/pinch zoom globally. */
+html[data-native-platform="ios"] input,
+html[data-native-platform="ios"] select,
+html[data-native-platform="ios"] textarea {
+  font-size: 16px;
+}
+html[data-native-platform="ios"] .topbar {
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
+  gap: 12px;
+}
+html[data-native-platform="ios"] .topbar .mini-brand,
+html[data-native-platform="ios"] .topbar > button {
+  flex-shrink: 0;
+}
+html[data-native-platform="ios"] .topbar b,
+html[data-native-platform="ios"] .topbar small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-native-platform="ios"] .content {
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
+}
+html[data-native-platform="ios"] .capture-hero > small,
+html[data-native-platform="ios"] .capture-hero > strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+html[data-native-platform="ios"] .file-row {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+html[data-native-platform="ios"] .capture-quality-row {
+  flex-wrap: wrap;
+}
+html[data-native-platform="ios"] .bottom-nav {
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}

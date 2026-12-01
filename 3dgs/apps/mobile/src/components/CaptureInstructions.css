@@ -1,0 +1,11 @@
+.capture-guide { background: rgba(121,239,181,.07); border: 1px solid rgba(121,239,181,.13); border-radius: 16px; padding: 13px 14px; min-width: 0; overflow-wrap: anywhere; }
+.capture-guide > strong { color: var(--mint); font-size: 13px; }
+.capture-guide p { color: #bfd0c8; font-size: 12px; line-height: 1.7; margin: 7px 0; }
+.capture-guide summary { color: var(--mint); font-size: 12px; cursor: pointer; min-height: 44px; display: list-item; padding-top: 12px; }
+.capture-guide summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 3px; }
+.capture-guide-content { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 8px; }
+.capture-guide-content ol { margin: 8px 0; padding-left: 23px; }
+.capture-guide-content li { color: var(--mint); margin: 10px 0; font-size: 12px; }
+.capture-guide-content li b, .capture-guide-content h3 { color: #e0ece5; font-size: 12px; }
+.capture-guide-content h3 { margin: 12px 0 5px; }
+.capture-guide-content .capture-guide-note { color: var(--muted); }

@@ -1,0 +1,9 @@
+Depth Anything V2 — Small, indoor metric (Hypersim).
+Authors: Lihe Yang, Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang Xu,
+Jiashi Feng, and Hengshuang Zhao. NeurIPS 2024, arXiv:2406.09414.
+Original weights (Apache-2.0):
+https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Hypersim-Small
+Transformers checkpoint used as conversion input (pinned revision):
+https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf/tree/8078d68a9c75a972131914f6afd0c1723be0da7f
+Modifications: fixed 336×252 RGB input, ONNX export, dynamic 8-bit linear weights.
+ONNX Runtime, Microsoft: https://github.com/microsoft/onnxruntime (MIT).

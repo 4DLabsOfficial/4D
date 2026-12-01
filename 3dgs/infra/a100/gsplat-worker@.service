@@ -1,0 +1,32 @@
+[Unit]
+Description=gsplat GPU worker on physical GPU %i
+After=network-online.target docker.service gsplat-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=axzt
+Group=axzt
+WorkingDirectory=/data/axzt/projects/gsplat-ppisp-pipeline
+EnvironmentFile=/data1/axzt/3dgs_app/config/service.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONNOUSERSITE=1
+Environment=PATH=/data/axzt/conda_envs/gsplat-service/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/usr/bin/env \
+  GSPLAT_WORKER_GPU_ID=%i \
+  GSPLAT_SPLAT_TRANSFORM_GPU=-1 \
+  GSPLAT_SPLAT_TRANSFORM_DRI_PRIME=%i \
+  /data/axzt/conda_envs/gsplat-service/bin/gsplat-worker
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=control-group
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+UMask=0027
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target

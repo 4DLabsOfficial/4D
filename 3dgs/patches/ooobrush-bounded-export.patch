@@ -1,0 +1,149 @@
+diff --git a/crates/brush-process/src/train_stream.rs b/crates/brush-process/src/train_stream.rs
+index 31fc371..1639047 100644
+--- a/crates/brush-process/src/train_stream.rs
++++ b/crates/brush-process/src/train_stream.rs
+@@ -431,7 +431,9 @@ pub(crate) async fn train_stream(
+         #[cfg(not(target_family = "wasm"))]
+         {
+             let should_export = if current_lod == 0 {
+-                iter % process_config.export_every == 0 || (is_last_step && lod_levels == 0)
++                // The final LOD0 export is performed below after training-only
++                // tensors and optimizer/dataloader state have been released.
++                !is_last_step && iter % process_config.export_every == 0
+             } else {
+                 is_last_step
+             };
+@@ -547,6 +549,24 @@ pub(crate) async fn train_stream(
+         brush_async::yield_now().await;
+     }
+ 
++    #[cfg(not(target_family = "wasm"))]
++    if lod_levels == 0 && train_stream_config.train_config.total_iters() > process_config.start_iter {
++        drop(trainer);
++        drop(dataloader);
++        device.memory_cleanup();
++        log::info!("Final export: released training state; bounded 65536-splat readback");
++        export_checkpoint(
++            splats.clone(),
++            &export_path,
++            &process_config.export_name,
++            training_steps,
++            training_steps,
++            up_axis,
++            train_stream_config.load_config.units_per_meter,
++        )
++        .await
++        .context("Final bounded-memory export failed")?;
++    }
+     log::info!(
+         "Training loop completed in {:.3}s (including evaluation and exports)",
+         training_started.elapsed().as_secs_f64()
+@@ -793,7 +813,7 @@ async fn export_checkpoint(
+             .await
+             .with_context(|| format!("Creating export directory {}", export_path.display()))?;
+         // Training runs in metres; write the file back in the dataset's units.
+-        let splat_data = brush_serde::splat_to_ply(splats.scaled(units_per_meter), up_axis)
++        let splat_data = brush_serde::splat_to_ply_scaled(splats, up_axis, units_per_meter)
+             .await
+             .context("Serializing splat data")?;
+         tokio::fs::write(export_path.join(&export_name), splat_data)
+diff --git a/crates/brush-serde/src/export.rs b/crates/brush-serde/src/export.rs
+index d119ac1..394ded4 100644
+--- a/crates/brush-serde/src/export.rs
++++ b/crates/brush-serde/src/export.rs
+@@ -2,7 +2,7 @@ use std::vec;
+ 
+ use brush_render::gaussian_splats::Splats;
+ use brush_render::sh::sh_coeffs_for_degree;
+-use burn::tensor::Transaction;
++use burn::tensor::{Transaction, s};
+ use glam::Vec3;
+ use serde::ser::SerializeStruct;
+ use serde::{Serialize, Serializer};
+@@ -181,11 +181,38 @@ async fn read_splat_data(splats: Splats) -> Result<DynamicPly, ExportError> {
+ }
+ 
+ pub async fn splat_to_ply(splats: Splats, up_axis: Option<Vec3>) -> Result<Vec<u8>, ExportError> {
+-    // Fold any 3D-filter floor into the stored scales/opacity so the ply holds
+-    // ordinary derived values — the floor is never written as a separate field.
+-    let splats = splats.bake_min_scale();
++    splat_to_ply_scaled(splats, up_axis, 1.0).await
++}
++
++async fn read_splat_blocks(
++    splats: Splats,
++    units_per_meter: f32,
++    block_size: usize,
++) -> Result<DynamicPly, ExportError> {
++    let n = splats.num_splats() as usize;
++    let mut vertex = Vec::with_capacity(n);
++    // Do the SAME units/filter/SH conversion as the upstream exporter, but
++    // never materialize full-model temporary tensors while training is live.
++    for start in (0..n).step_by(block_size) {
++        let end = (start + block_size).min(n);
++        let mut block = splats.clone();
++        block.transforms = block.transforms.map(|v| v.slice(s![start..end, ..]));
++        block.raw_opacities = block.raw_opacities.map(|v| v.slice(s![start..end]));
++        block.sh_coeffs = block.sh_coeffs.map(|v| v.slice(s![start..end, .., ..]));
++        block.min_scale = block.min_scale.map(|v| v.slice(s![start..end]));
++        let block = block.scaled(units_per_meter).bake_min_scale();
++        vertex.extend(read_splat_data(block).await?.vertex);
++    }
++    Ok(DynamicPly { vertex })
++}
++
++pub async fn splat_to_ply_scaled(
++    splats: Splats,
++    up_axis: Option<Vec3>,
++    units_per_meter: f32,
++) -> Result<Vec<u8>, ExportError> {
+     let sh_degree = splats.sh_degree();
+-    let ply = read_splat_data(splats.clone()).await?;
++    let ply = read_splat_blocks(splats.clone(), units_per_meter, 65_536).await?;
+ 
+     let render_mode_str = if splats.render_mip { "mip" } else { "default" };
+ 
+@@ -214,6 +241,30 @@ mod tests {
+     use std::io::Cursor;
+     use wasm_bindgen_test::wasm_bindgen_test;
+ 
++    #[wasm_bindgen_test(unsupported = tokio::test)]
++    async fn bounded_export_preserves_units_filter_and_sh() {
++        let _device = brush_cube::test_helpers::test_device().await;
++        for factor in [1.0_f32, 2.5, 0.01] {
++            for floor in [false, true] {
++                let mut splats = create_test_splats(3);
++                if floor {
++                    let n = splats.num_splats() as usize;
++                    splats.min_scale = Some(burn::Tensor::ones([n], &splats.device()).mul_scalar(0.03));
++                }
++                let expected = read_splat_data(splats.clone().scaled(factor).bake_min_scale()).await.unwrap();
++                let actual = read_splat_blocks(splats, factor, 2).await.unwrap();
++                assert_eq!(actual.vertex.len(), expected.vertex.len());
++                for (a, b) in actual.vertex.iter().zip(&expected.vertex) {
++                    assert_eq!(a.rest_coeffs, b.rest_coeffs);
++                    for (x, y) in [a.x,a.y,a.z,a.scale_0,a.scale_1,a.scale_2,a.opacity,a.rot_0,a.rot_1,a.rot_2,a.rot_3,a.f_dc_0,a.f_dc_1,a.f_dc_2]
++                        .into_iter().zip([b.x,b.y,b.z,b.scale_0,b.scale_1,b.scale_2,b.opacity,b.rot_0,b.rot_1,b.rot_2,b.rot_3,b.f_dc_0,b.f_dc_1,b.f_dc_2]) {
++                        assert!((x-y).abs() <= 1e-5 * y.abs().max(1.0), "{x} != {y}");
++                    }
++                }
++            }
++        }
++    }
++
+     #[cfg(target_family = "wasm")]
+     wasm_bindgen_test::wasm_bindgen_test_configure!(run_in_browser);
+ 
+diff --git a/crates/brush-serde/src/lib.rs b/crates/brush-serde/src/lib.rs
+index 107cdbb..f788c12 100644
+--- a/crates/brush-serde/src/lib.rs
++++ b/crates/brush-serde/src/lib.rs
+@@ -6,7 +6,7 @@ pub mod ply_gaussian;
+ pub mod quant;
+ 
+ // Re-export main functionality
+-pub use export::{ExportError, splat_to_ply};
++pub use export::{ExportError, splat_to_ply, splat_to_ply_scaled};
+ pub use import::{
+     ParseMetadata, SplatData, SplatMessage, load_splat_from_ply, stream_splat_from_ply,
+ };

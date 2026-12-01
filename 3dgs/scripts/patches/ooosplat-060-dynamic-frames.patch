@@ -1,0 +1,87 @@
+diff --git a/src-tauri/src/pipeline/runner.rs b/src-tauri/src/pipeline/runner.rs
+--- a/src-tauri/src/pipeline/runner.rs
++++ b/src-tauri/src/pipeline/runner.rs
+@@ -586,6 +586,82 @@
+-        let plan = if planner_enabled {
++        let mut plan = if planner_enabled {
+             QualityV2FrameSelection.create_plan(&video, &quality.preset())
+         } else {
+             UniformRatioFrameSelection.create_plan(&video, &quality.preset())
+         };
++        if planner_enabled {
++            if let Some(manifest_path) = std::env::var_os("OOOSPLAT_DYNAMIC_FRAME_PLAN") {
++                let invalid = || SplatError::Process("The experimental frame plan is invalid or does not match the video".into());
++                let manifest: serde_json::Value = serde_json::from_slice(
++                    &tokio::fs::read(&manifest_path).await?,
++                )?;
++                let source = manifest["source_path"].as_str().ok_or_else(invalid)?;
++                if manifest["source_size_bytes"].as_u64().ok_or_else(invalid)?
++                        != std::fs::metadata(input)?.len()
++                    || !matches!(manifest["profile"].as_str(),
++                        Some("motion-budget-2000-v1" | "sharp-frames-best-n-2000-v1"))
++                    || manifest["total_budget"].as_u64() != Some(2000)
++                    || manifest["source_video"]["total_frames"].as_u64()
++                        != Some(video.total_frames)
++                    || (manifest["source_video"]["duration"].as_f64().ok_or_else(invalid)?
++                        - video.duration).abs() > 0.05
++                    || (manifest["source_video"]["fps"].as_f64().ok_or_else(invalid)?
++                        - video.fps).abs() > 0.02
++                {
++                    return Err(invalid());
++                }
++                // OOOSplat imports the video into its project directory before
++                // extraction. Verify the copied bytes when paths differ.
++                if std::fs::canonicalize(source)? != std::fs::canonicalize(input)? {
++                    use sha2::Digest;
++                    let mut digest = sha2::Sha256::new();
++                    let mut reader = std::io::BufReader::new(std::fs::File::open(input)?);
++                    let mut buffer = vec![0u8; 8 * 1024 * 1024];
++                    loop {
++                        let size = std::io::Read::read(&mut reader, &mut buffer)?;
++                        if size == 0 { break; }
++                        digest.update(&buffer[..size]);
++                    }
++                    if format!("{:x}", digest.finalize())
++                        != manifest["source_sha256"].as_str().ok_or_else(invalid)? {
++                        return Err(invalid());
++                    }
++                }
++                let parse_indices = |name: &str| -> Result<Vec<u64>> {
++                    let values = manifest[name].as_array().ok_or_else(invalid)?;
++                    let indices = values.iter().map(|value| value.as_u64().ok_or_else(invalid))
++                        .collect::<Result<Vec<_>>>()?;
++                    if indices.is_empty()
++                        || indices.iter().any(|index| *index >= video.total_frames)
++                        || indices.windows(2).any(|pair| pair[0] >= pair[1])
++                    {
++                        return Err(invalid());
++                    }
++                    Ok(indices)
++                };
++                let candidates = parse_indices("candidate_source_indices")?;
++                let selected = parse_indices("selected_source_indices")?;
++                let selected_budget = manifest["initial_budget"].as_u64().ok_or_else(invalid)?;
++                if selected_budget > 1800 || selected.len() as u64 > selected_budget
++                    || selected.len() < 2 || candidates.len() < selected.len()
++                    || candidates.len() as u64
++                        != manifest["candidate_count"].as_u64().ok_or_else(invalid)?
++                    || selected.iter().any(|index| candidates.binary_search(index).is_err())
++                {
++                    return Err(invalid());
++                }
++                let frame = |source_frame_index| PlannedFrame {
++                    source_frame_index,
++                    timestamp_seconds: source_frame_index as f64 / video.fps,
++                };
++                plan.selected_frames = selected.into_iter().map(frame).collect();
++                plan.candidate_frames = candidates.into_iter().map(frame).collect();
++                plan.estimated_frames = plan.selected_frames.len() as u64;
++                plan.sampling_fps = plan.estimated_frames as f64 / video.duration;
++                plan.retention_ratio = plan.estimated_frames as f64 / video.total_frames as f64;
++                plan.rescue_max_frames = 2000.min(plan.candidate_frames.len() as u64);
++                self.events.stage(PipelineStage::PlanningFrames, 0.5,
++                    format!("Selected {} frames with a final limit of {} including bridge frames",
++                        plan.estimated_frames, plan.rescue_max_frames));
++            }
++        }
+         self.events.stage(

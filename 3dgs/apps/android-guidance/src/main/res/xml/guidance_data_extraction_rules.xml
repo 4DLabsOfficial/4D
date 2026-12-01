@@ -1,0 +1,12 @@
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="NSSampleSessionPrefs.xml" />
+        <exclude domain="sharedpref" path="guidance_auth_pending.xml" />
+        <exclude domain="sharedpref" path="platform_guidance_auth.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="NSSampleSessionPrefs.xml" />
+        <exclude domain="sharedpref" path="guidance_auth_pending.xml" />
+        <exclude domain="sharedpref" path="platform_guidance_auth.xml" />
+    </device-transfer>
+</data-extraction-rules>
