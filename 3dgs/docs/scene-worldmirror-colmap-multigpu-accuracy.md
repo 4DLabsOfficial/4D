@@ -40,10 +40,10 @@ multi-GPU real views and dense geometric initialization.
 
 ## Artifacts
 
-A100 root:/data/axzt/3dgs_experiments/scene-wm-colmap-1746763300-263f-9af2f38/results/:
+A100 root:/data/3dgs/3dgs_experiments/scene-wm-colmap-1746763300-263f-9af2f38/results/:
 model.ply,checkpoint.pt,registered-camera-render-sh3.mp4,
 real_object_worldmirror_multigpu.mp4.
-Local:/home/cgz/scene_wm_colmap_multigpu_1746763300/ contains model.ply and both
+Local:/home/developer/scene_wm_colmap_multigpu_1746763300/ contains model.ply and both
 videos. SHA256:b704a6a9e270eeeb186344b39999419d51fed770823e97dc32b8538d65a50126.
 Reproduce via scripts/run_worldmirror_colmap_multigpu.sh with existing
 WorldMirror outputs/independent COLMAP data. TRAINING_STEPS always means actual

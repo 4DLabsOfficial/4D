@@ -26,8 +26,8 @@ fi
 
 INPUT_VIDEO="$(realpath -- "$1")"
 PROJECT_DIR="$(realpath -m -- "$2")"
-DATA_ROOT="${DATA_ROOT:-/data/axzt}"
-STORAGE_ROOT="${STORAGE_ROOT:-/data1/axzt}"
+DATA_ROOT="${DATA_ROOT:-/data/3dgs}"
+STORAGE_ROOT="${STORAGE_ROOT:-/data1/3dgs}"
 GPUS="${GPUS:-0,1,2,3}"
 GSPLAT_BATCH_SIZE="${GSPLAT_BATCH_SIZE:-2}"
 WORLDMIRROR_GPUS="${WORLDMIRROR_GPUS:-}"

@@ -6,7 +6,7 @@ REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 # shellcheck source=../pins.env
 source "$REPO_ROOT/pins.env"
 
-DATA_ROOT="${DATA_ROOT:-/data/axzt}"
+DATA_ROOT="${DATA_ROOT:-/data/3dgs}"
 DEPS_ROOT="${DEPS_ROOT:-$DATA_ROOT/projects/3dgs-deps}"
 BASE_ENV="${GSPLAT_ENV_DIR:-$DATA_ROOT/conda_envs/gsplat-ppisp}"
 REFINE_ENV="${WORLDMIRROR_REFINE_ENV_DIR:-$DATA_ROOT/venvs/worldmirror-refine}"

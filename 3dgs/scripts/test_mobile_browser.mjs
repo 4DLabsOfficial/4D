@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 const devtoolsPort = process.env.DEVTOOLS_PORT || "9222";
 const appUrl = process.env.APP_URL || "http://localhost:5173";
-const apiBase = process.env.APP_API_BASE || "http://47.100.214.203:7080/gsplat";
+const apiBase = process.env.APP_API_BASE || "http://192.0.2.10:7080/gsplat";
 const username = process.env.APP_USERNAME || "admin";
 const token = process.env.APP_TOKEN;
 const expectedJobId = process.env.EXPECTED_JOB_ID;

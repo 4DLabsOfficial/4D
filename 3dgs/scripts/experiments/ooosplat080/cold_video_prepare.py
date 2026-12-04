@@ -20,8 +20,8 @@ import subprocess
 import sys
 import time
 
-PRODUCTION=Path('/data1/axzt/projects/gsplat-recapture-gpu-ba-20261106/3dgs')
-BASE=Path('/data1/axzt/3dgs_experiments')
+PRODUCTION=Path('/data1/3dgs/projects/gsplat-recapture-gpu-ba-20261106/3dgs')
+BASE=Path('/data1/3dgs/3dgs_experiments')
 BOUNDARY='SPLAT_PRIVATE_NATIVE_PREPARATION_ROOT'
 
 
@@ -78,7 +78,7 @@ def main():
     args=p.parse_args()
     root=args.output.resolve()
     source=args.original_job.resolve(strict=True)
-    if root.parent!=BASE or root.exists() or source.parent!=Path('/data1/axzt/3dgs_app/jobs'):
+    if root.parent!=BASE or root.exists() or source.parent!=Path('/data1/3dgs/3dgs_app/jobs'):
         raise ValueError('Use original MP4 from an exact completed job and NEW private output')
     runtime_repo=args.runtime_repo.resolve(strict=True)
     speed=os.environ.get('SPLAT_PLAIN_SPEED_PROFILE')

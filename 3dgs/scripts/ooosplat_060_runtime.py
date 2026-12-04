@@ -11,7 +11,7 @@ from pathlib import Path
 
 UPSTREAM = "c49963e61bf8636409db3af79422f724eec001c6"
 BACKEND = "ooosplat-060"
-ROOT = Path("/data1/axzt/toolchains/ooosplat-060")
+ROOT = Path("/data1/3dgs/toolchains/ooosplat-060")
 BRUSH_SHA = "ca819f94716c04add531e69e5f6812a2d1e9a8cefbc2803da000d905d4fccb0a"
 COLMAP_SHA = "e3e41010b433e70b41b377f7b2443125e1661d16e8045513fccce4b0e0f88756"
 MANIFEST = Path(__file__).resolve().parents[1] / "third_party/ooosplat/engines/manifest.linux.json"

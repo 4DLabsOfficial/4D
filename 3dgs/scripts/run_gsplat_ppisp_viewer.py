@@ -18,7 +18,7 @@ import torch
 import tyro
 
 examples_dir = Path(
-    os.environ.get("GSPLAT_EXAMPLES", "/data/axzt/projects/3dgs-deps/gsplat/examples")
+    os.environ.get("GSPLAT_EXAMPLES", "/data/3dgs/projects/3dgs-deps/gsplat/examples")
 ).resolve()
 sys.path.insert(0, str(examples_dir))
 

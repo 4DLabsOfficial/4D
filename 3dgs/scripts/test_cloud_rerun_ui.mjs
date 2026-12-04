@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 // Actual compiled UI, entirely mocked platform. Never log in, upload, rerun,
 // delete or dispatch user data. Screenshots contain only marked demo records.
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../apps/mobile/dist");
-const report = resolve(process.env.SPLAT_RERUN_TEST_REPORT || "/home/cgz/3dgs/3dgs_api_tests/20261014_cloud_rerun");
+const report = resolve(process.env.SPLAT_RERUN_TEST_REPORT || "/home/developer/3dgs/3dgs_api_tests/20261014_cloud_rerun");
 await mkdir(report, { recursive: true });
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, "http://localhost").pathname;
@@ -46,7 +46,7 @@ async function waitFor(expression, seconds = 8) {
   throw new Error("Timed out: " + expression + "\n" + await evaluate("document.body.innerText"));
 }
 const fixture = `
-  localStorage.setItem('splat-capture-platform-session-v2', JSON.stringify({platformBaseUrl:'https://neux-omnidata.neuvision.cn/api',
+  localStorage.setItem('splat-capture-platform-session-v2', JSON.stringify({platformBaseUrl:'https://platform.example.invalid/api',
     token:'MOCK_ONLY',username:'Examples of operations',platformApiMode:'platform',customerId:9}));
   window.rerunCalls=[]; window.progressCalls=[]; window.fixtureMode='success'; window.fixtureDelay=0;
   window.rows=[
@@ -64,7 +64,7 @@ const fixture = `
     const url=new URL(String(value),location.href);
     if(url.origin===${JSON.stringify(origin)})return originalFetch(value,init);
     if(url.origin==='https://storage.fixture.invalid')return new Response('',{status:200,headers:{ETag:'mock-etag'}});
-    if(url.origin!=='https://neux-omnidata.neuvision.cn')throw new Error('Unexpected remote request');
+    if(url.origin!=='https://platform.example.invalid')throw new Error('Unexpected remote request');
     const reply=(data,status=200)=>new Response(JSON.stringify({code:0,data}),{status,headers:{'Content-Type':'application/json'}});
     const path=url.pathname;
     if(path.endsWith('/recapture-source'))return recaptureMode===404?reply({message:'not implemented'},404):reply({available:true,dataset_id:110,source_job_id:'retained-110'});

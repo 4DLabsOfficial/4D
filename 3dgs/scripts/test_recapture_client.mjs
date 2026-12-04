@@ -9,7 +9,7 @@ source = source.replaceAll("import.meta.env.VITE_RECAPTURE_TEST", '"1"')
 const api = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
 const store = new Map();
 globalThis.localStorage = { getItem: key => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) };
-const session = { platformBaseUrl: "https://neux-omnidata.neuvision.cn/api", token: "fixture-platform-token", customerId: 9, username: "owner" };
+const session = { platformBaseUrl: "https://platform.example.invalid/api", token: "fixture-platform-token", customerId: 9, username: "owner" };
 let received = 0, reserved = 0, completed = 0, posts = 0;
 let loseReply = true;
 const file = new File([new Uint8Array(7 * 1024 * 1024)], "new.mp4", { type: "video/mp4", lastModified: 1 });

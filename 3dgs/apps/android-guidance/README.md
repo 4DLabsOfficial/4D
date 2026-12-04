@@ -25,7 +25,7 @@ platform tokens, or runtime downloads. A100 behavior is unchanged.
   accounts. Monocular estimates are not measured depth or final 3DGS quality.
 
 From3dgs run `bash scripts/build_room_guide_android.sh` with Java21/Android SDK.
-Package `com.guanzhen.splatcapture.cloud.roomguide.offline` coexists with production.
+Package `com.labs4d.splatcapture.cloud.roomguide.offline` coexists with production.
 Default ABI is ARM64; emulator builds can pass `-PsplatRoomPreviewAbis=x86_64`.
 Device acceptance: airplane-mode cold start, stationary panorama, translated
 orbit, accumulated/enlarged preview, and gallery video. Separately check4K

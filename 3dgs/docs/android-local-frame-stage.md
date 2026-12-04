@@ -1,6 +1,6 @@
 # Android local frame selection (stage)
 
-The separate debug app `com.guanzhen.splatcapture.cloud.framestage` is labeled `SplatCapture Frame Selection Lab`. It can coexist with the production cloud app. Its guided capture offers **Sweep Up and Down** and **Scan Along the Walls**, with an animated demo before each step. It retains the live depth preview and the dense post-capture review. The experiment does not change A100, the cloud API, or recapture.
+The separate debug app `com.labs4d.splatcapture.cloud.framestage` is labeled `SplatCapture Frame Selection Lab`. It can coexist with the production cloud app. Its guided capture offers **Sweep Up and Down** and **Scan Along the Walls**, with an animated demo before each step. It retains the live depth preview and the dense post-capture review. The experiment does not change A100, the cloud API, or recapture.
 
 After capturing or selecting an MP4 for a new reconstruction, choose **Select frames on device**. Decode and rank locally, then write up to 1,200 JPEGs plus `frame-timestamps.json` to a ZIP. The UI lets you explicitly submit the ZIP through the existing image-dataset API or submit the unchanged original MP4. Nothing uploads when scoring or exporting. A ZIP can be larger than its source MP4. JPEG export is not lossless.
 

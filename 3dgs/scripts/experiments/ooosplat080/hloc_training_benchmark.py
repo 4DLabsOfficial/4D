@@ -25,7 +25,7 @@ CODE=Path(__file__).resolve().parent
 def allowed_control_source(source, inputs):
     if source.is_relative_to(EXPERIMENTS):
         return True
-    jobs=Path('/data1/axzt/3dgs_app/jobs')
+    jobs=Path('/data1/3dgs/3dgs_app/jobs')
     # Actual completed production controls are READ ONLY inputs. A hashed
     # receipt must identify this exact job/project; outputs remain private.
     if source.parent!=jobs or len(source.name)!=32 or any(c not in '0123456789abcdef' for c in source.name):
@@ -223,7 +223,7 @@ def main():
             timings['training_including_transport']=execute(root,'brush-training',['/usr/bin/python3',str(wrapper),*arguments],env)
             timings['render']=execute(root,'render',[RENDER_PYTHON,str(runtime/'scripts/ooosplat_render.py'),
                 str(results/'model.ply'),str(job/'cameras.json'),str(results/'model.mp4')],env)
-            timings['sog']=execute(root,'sog',['/data/axzt/conda_envs/gsplat-service/bin/python',
+            timings['sog']=execute(root,'sog',['/data/3dgs/conda_envs/gsplat-service/bin/python',
                 str(runtime/'scripts/ooosplat_sog.py'),'--gpu','0',str(results/'model.ply'),str(results/'model.sog')],env)
         assert hashes=={p:digest(Path(p)) for p in hashes}
         assert inputs['source_hashes']=={p:digest(Path(p)) for p in inputs['source_hashes']}

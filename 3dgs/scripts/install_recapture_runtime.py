@@ -31,7 +31,7 @@ def main():
     driver = args.destination / "splatcapture-recapture"
     shutil.copy2(args.driver, driver)
     driver.chmod(0o755)
-    python = "/data/axzt/conda_envs/gsplat-service/bin/python"
+    python = "/data/3dgs/conda_envs/gsplat-service/bin/python"
     commands = {
         "linux/colmap/bin/colmap": [
             python,

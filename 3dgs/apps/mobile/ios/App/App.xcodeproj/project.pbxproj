@@ -214,8 +214,8 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		CE000000000000000000000B = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; PRODUCT_BUNDLE_IDENTIFIER = com.guanzhen.splatcapture.cloud.captureuitests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_TARGET_NAME = App; }; name = Debug; };
-		CE000000000000000000000C = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; PRODUCT_BUNDLE_IDENTIFIER = com.guanzhen.splatcapture.cloud.captureuitests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_TARGET_NAME = App; }; name = Release; };
+		CE000000000000000000000B = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; PRODUCT_BUNDLE_IDENTIFIER = com.labs4d.splatcapture.cloud.captureuitests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_TARGET_NAME = App; }; name = Debug; };
+		CE000000000000000000000C = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; PRODUCT_BUNDLE_IDENTIFIER = com.labs4d.splatcapture.cloud.captureuitests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_TARGET_NAME = App; }; name = Release; };
 		504EC3141FED79650016851F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
@@ -340,7 +340,7 @@
 				);
 				MARKETING_VERSION = 1.7.24;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
-				PRODUCT_BUNDLE_IDENTIFIER = com.guanzhen.splatcapture.cloud;
+				PRODUCT_BUNDLE_IDENTIFIER = com.labs4d.splatcapture.cloud;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SPLAT_CAPTURE_DISPLAY_NAME = "SplatCapture Cloud";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -362,7 +362,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.7.24;
-				PRODUCT_BUNDLE_IDENTIFIER = com.guanzhen.splatcapture.cloud;
+				PRODUCT_BUNDLE_IDENTIFIER = com.labs4d.splatcapture.cloud;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SPLAT_CAPTURE_DISPLAY_NAME = "SplatCapture Cloud";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";

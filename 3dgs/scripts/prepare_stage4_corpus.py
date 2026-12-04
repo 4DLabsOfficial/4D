@@ -40,7 +40,7 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     args = parser.parse_args()
     root = args.root.resolve()
-    if not root.is_relative_to(Path("/data/axzt/3dgs_experiments")):
+    if not root.is_relative_to(Path("/data/3dgs/3dgs_experiments")):
         raise SystemExit("expected benchmark workspace")
     datasets, downloads = root / "datasets", root / "downloads"
     inventory = []
@@ -93,7 +93,7 @@ def main():
         inventory.append({"kind": "images", "relative_path": str(relative), "sha256": fingerprint,
                           "image_count": len(files), "bytes": sum(p.stat().st_size for p in files),
                           "name": "stage4 " + " ".join(relative.parts[:-1])})
-    settings = Settings(_env_file="/data/axzt/3dgs_app/config/service.env")
+    settings = Settings(_env_file="/data/3dgs/3dgs_app/config/service.env")
     factory = create_session_factory(create_database_engine(settings))
     with factory() as session:
         for upload in session.scalars(select(Upload).where(Upload.status == "ready").order_by(Upload.created_at)):

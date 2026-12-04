@@ -1,6 +1,6 @@
 # Cloud iOS development and validation
 
-Build only the cloud App, Bundle ID `com.guanzhen.splatcapture.cloud`. Platform login, uploads, progress, reprocessing, and cloud artifact APIs retain existing cloud behavior, without depending on local-edition server entry points or changing A100 algorithms.
+Build only the cloud App, Bundle ID `com.labs4d.splatcapture.cloud`. Platform login, uploads, progress, reprocessing, and cloud artifact APIs retain existing cloud behavior, without depending on local-edition server entry points or changing A100 algorithms.
 
 ## Current version: 1.7.21 / build40 (2026-11-23)
 

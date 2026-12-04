@@ -171,7 +171,7 @@ def test_worldmirror_seed_registration_experiment_keeps_all_real_views() -> None
     assert 'GSPLAT_BATCH_SIZE="${GSPLAT_BATCH_SIZE:-2}"' in script
     assert 'WORLDMIRROR_GPUS="${WORLDMIRROR_GPUS:-5}"' in script
     assert '[[ "${JOB_ID:-}" =~ ^[0-9a-f]{32}$ ]]' in script
-    assert 'STORAGE_ROOT="${STORAGE_ROOT:-/data1/axzt}"' in script
+    assert 'STORAGE_ROOT="${STORAGE_ROOT:-/data1/3dgs}"' in script
     assert '${SCENE_JOBS_ROOT:-$STORAGE_ROOT/3dgs_app/jobs}/$JOB_ID' in script
     assert '[ "$INPUT_PARENT" != "$PROJECT_DIR/source" ]' in script
     assert '[[ "$INPUT_BASENAME" != input.* ]]' in script

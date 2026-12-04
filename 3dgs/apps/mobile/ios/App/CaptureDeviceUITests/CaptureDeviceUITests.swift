@@ -10,7 +10,7 @@ final class CaptureDeviceUITests: XCTestCase {
         throw XCTSkip("A real ARKit camera and an iPhone are required")
         #else
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.guanzhen.splatcapture.cloud")
+        let app = XCUIApplication(bundleIdentifier: "com.labs4d.splatcapture.cloud")
         app.activate()
         guard !app.buttons["capture-record"].exists else {
             throw XCTSkip("Do not take over an existing capture")

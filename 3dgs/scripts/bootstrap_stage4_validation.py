@@ -21,7 +21,7 @@ def main():
     parser.add_argument("--port", type=int, default=18765)
     args = parser.parse_args()
     repo, root = args.repo.resolve(), args.root.resolve()
-    if not root.is_relative_to(Path("/data/axzt")) or root == Path("/data/axzt/3dgs_app"):
+    if not root.is_relative_to(Path("/data/3dgs")) or root == Path("/data/3dgs/3dgs_app"):
         raise SystemExit("validation must use a separate data-disk root")
     if root.exists():
         raise SystemExit("validation root exists; inspect it instead of restarting blindly")
@@ -31,7 +31,7 @@ def main():
         if result.returncode == 0:
             raise SystemExit(f"unit already running: {name}")
     base = Settings(_env_file=[
-        "/data/axzt/3dgs_app/config/service.env", "/data/axzt/3dgs_app/config/stage3-release.env",
+        "/data/3dgs/3dgs_app/config/service.env", "/data/3dgs/3dgs_app/config/stage3-release.env",
     ])
     shared = {}
     for device in query_gpus():
@@ -52,7 +52,7 @@ def main():
         "worldmirror_pipeline_script": repo / "scripts/run_scene_hybrid_experiment.sh",
         "stage4_shared_gpu_processes": json.dumps(shared),
         "image_dataset_import_root": Path(
-            "/data/axzt/3dgs_experiments/benchmark_expansion_20260926/datasets"
+            "/data/3dgs/3dgs_experiments/benchmark_expansion_20260926/datasets"
         ),
     })
     settings.ensure_directories()
@@ -77,7 +77,7 @@ def main():
         "gpu_allowlist": [0, 1, 2, 3, 4, 5], "shared_resident_pids": sorted(shared),
         "commit": subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip(),
     })
-    python = "/data/axzt/conda_envs/gsplat-service/bin/python"
+    python = "/data/3dgs/conda_envs/gsplat-service/bin/python"
     commands = [
         [python, "-m", "uvicorn", "gsplat_service.api:app", "--host", "127.0.0.1", "--port", str(args.port)],
         [python, "-m", "gsplat_service.stage4_service"],

@@ -21,9 +21,9 @@ The private production service.env must explicitly contain:
 
 ```dotenv
 GSPLAT_SCENE_GPUS=0,1,2,3,4,5,6,7
-GSPLAT_SCENE_GPU_LOCK_FILE=/data/axzt/3dgs_app/locks/scene-accuracy.lock
+GSPLAT_SCENE_GPU_LOCK_FILE=/data/3dgs/3dgs_app/locks/scene-accuracy.lock
 GSPLAT_WORKER_GPU_POOL=0
-GSPLAT_SPLAT_TRANSFORM_NODE_BIN=/data/axzt/conda_envs/gsplat-service/bin/node
+GSPLAT_SPLAT_TRANSFORM_NODE_BIN=/data/3dgs/conda_envs/gsplat-service/bin/node
 ```
 
 Keep one serial systemd Worker0, with each reconstruction exclusively using

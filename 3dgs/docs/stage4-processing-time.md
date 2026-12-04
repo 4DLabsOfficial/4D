@@ -33,7 +33,7 @@ new web UI also separates processing/wait/total without retraining.
 
 Local APK bundles web assets, so server updates do not replace its UI.
 1.3.1-stage4/code16 bundles detailed timing; old APKs still receive corrected
-elapsed through compatibility. /home/cgz/SplatCapture-stage4-1.3.1.apk SHA256:
+elapsed through compatibility. /home/developer/SplatCapture-stage4-1.3.1.apk SHA256:
 4bd4a4604ee9d169408f962b4033156b5e9c3576d5273fc0a67ad4d4161aabbc.
 Keep1.3.0; same signing supports upgrades.
 

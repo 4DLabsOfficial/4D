@@ -71,8 +71,8 @@ from ooosplat_video_preprocess import (
 )
 
 CLI = RUNTIME_060_ROOT / "splatstudio"
-PYCOLMAP = "/data/axzt/toolchains/colmap4-ceres-cudss/venv/bin/python"
-RENDER_PYTHON = "/data/axzt/venvs/worldmirror-refine/bin/python"
+PYCOLMAP = "/data/3dgs/toolchains/colmap4-ceres-cudss/venv/bin/python"
+RENDER_PYTHON = "/data/3dgs/venvs/worldmirror-refine/bin/python"
 EVENT = re.compile(r"^\s*([\d.]+)% (\w+): (.*)$")
 PHASES = {
     "Created": ("probing_video", 0, 5),
@@ -173,13 +173,13 @@ def pycolmap_environment(environment: dict[str, str]) -> dict[str, str]:
     """
     exported = environment.copy()
     exported["LD_LIBRARY_PATH"] = (
-        "/data/axzt/toolchains/colmap4-ceres-cudss/prefix/lib:"
-        "/data/axzt/toolchains/colmap4-ceres-cudss/prefix/thirdparty:"
-        "/data/axzt/conda_envs/colmap4/lib:"
-        "/data/axzt/conda_envs/gsplat-ppisp/lib:"
-        "/data/axzt/conda_envs/gsplat-ppisp/targets/x86_64-linux/lib"
+        "/data/3dgs/toolchains/colmap4-ceres-cudss/prefix/lib:"
+        "/data/3dgs/toolchains/colmap4-ceres-cudss/prefix/thirdparty:"
+        "/data/3dgs/conda_envs/colmap4/lib:"
+        "/data/3dgs/conda_envs/gsplat-ppisp/lib:"
+        "/data/3dgs/conda_envs/gsplat-ppisp/targets/x86_64-linux/lib"
     )
-    exported["LD_PRELOAD"] = "/data/axzt/conda_envs/colmap4/lib/libcrypto.so.3"
+    exported["LD_PRELOAD"] = "/data/3dgs/conda_envs/colmap4/lib/libcrypto.so.3"
     return exported
 
 

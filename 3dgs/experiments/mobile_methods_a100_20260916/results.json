@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_commit": "d30b41434ff2a704bcebf82f66312a6a77d5ca1b",
   "input": {
-    "video": "/data/axzt/3dgs_app/jobs/00787c1c381f4d3f91cb497762d4fa2a/source/input.mp4",
+    "video": "/data/3dgs/3dgs_app/jobs/00787c1c381f4d3f91cb497762d4fa2a/source/input.mp4",
     "sha256": "29616fd0a4ae604595d9b77d422843131fd9768de528ef55c08db7162a4ca32d",
     "frames": 263,
     "resolution": [
@@ -10,7 +10,7 @@
       1280
     ],
     "fps": 8,
-    "dataset": "/data/axzt/3dgs_experiments/fast_sfm_bad_high_v2_20260916/dataset"
+    "dataset": "/data/3dgs/3dgs_experiments/fast_sfm_bad_high_v2_20260916/dataset"
   },
   "environment": {
     "gpu": "NVIDIA A100-PCIE-40GB",
@@ -44,7 +44,7 @@
         "ssim": 0.9466413259506226,
         "lpips": 0.09902673214673996
       },
-      "a100_path": "/data/axzt/3dgs_experiments/mobile_methods_20260916/default_10k"
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/default_10k"
     },
     "absgrad": {
       "branch": "experiment/mobile-absgrad",
@@ -65,7 +65,7 @@
         "ssim": 0.9473282694816589,
         "lpips": 0.09353016316890717
       },
-      "a100_path": "/data/axzt/3dgs_experiments/mobile_methods_20260916/absgrad_10k"
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/absgrad_10k"
     },
     "mcmc_750k": {
       "branch": "experiment/mobile-mcmc",
@@ -86,7 +86,7 @@
         "ssim": 0.9489307403564453,
         "lpips": 0.09260544925928116
       },
-      "a100_path": "/data/axzt/3dgs_experiments/mobile_methods_20260916/mcmc_750k_10k"
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/mcmc_750k_10k"
     },
     "3dgut_mcmc_750k": {
       "branch": "experiment/mobile-3dgut",
@@ -110,7 +110,7 @@
         "ssim": 0.9487041234970093,
         "lpips": 0.0922430008649826
       },
-      "a100_path": "/data/axzt/3dgs_experiments/mobile_methods_20260916/3dgut_mcmc_750k_10k_v2"
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/3dgut_mcmc_750k_10k_v2"
     },
     "taming_selective_adam": {
       "branch": "experiment/mobile-taming",
@@ -136,8 +136,8 @@
         "ssim": 0.94532310962677,
         "lpips": 0.10280057787895203
       },
-      "initial_failed_a100_path": "/data/axzt/3dgs_experiments/mobile_methods_20260916/taming_visible_adam_10k",
-      "a100_path": "/data/axzt/3dgs_experiments/mobile_methods_20260916/taming_visible_adam_10k_v2"
+      "initial_failed_a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/taming_visible_adam_10k",
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/taming_visible_adam_10k_v2"
     },
     "antialiased": {
       "branch": "experiment/mobile-antialiased",
@@ -167,7 +167,7 @@
         "ssim": 0.9371199011802673,
         "lpips": 0.10658758878707886
       },
-      "a100_path": "/data/axzt/3dgs_experiments/mobile_methods_20260916/antialiased_10k"
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/antialiased_10k"
     }
   },
   "learned_pose_variants": {
@@ -197,7 +197,7 @@
         "rotation_max_degrees": 4.351573403453018
       },
       "license": "CC BY-NC-SA 4.0; not eligible for the commercial backend",
-      "a100_path": "/data/axzt/3dgs_experiments/mobile_methods_20260916/mast3r_logwin5_263"
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/mast3r_logwin5_263"
     },
     "vggt": {
       "branch": "experiment/mobile-vggt",

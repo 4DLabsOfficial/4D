@@ -17,7 +17,7 @@ assert(ready, "Test gateway is not ready; do not resubmit the completed algorith
 process.stdin.setRawMode(true); process.stdin.resume(); console.log("READY_FOR_CREDENTIALS");
 const credentials = await new Promise(resolve => { let b=""; const receive=c=>{b+=c.toString();if(/[\r\n]/.test(b)){process.stdin.off('data',receive);resolve(JSON.parse(b.trim()));}};process.stdin.on('data',receive); });
 process.stdin.setRawMode(false); process.stdin.pause();
-const login = await fetch("https://neux-omnidata.neuvision.cn/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(credentials) });
+const login = await fetch("https://platform.example.invalid/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(credentials) });
 credentials.password = ""; assert(login.ok);
 const envelope = await login.json(), auth=envelope.data??envelope;
 const base="http://127.0.0.1:18771";

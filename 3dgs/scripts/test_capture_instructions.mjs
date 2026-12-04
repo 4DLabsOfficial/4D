@@ -13,7 +13,7 @@ assert.equal(wallSteps(cloud), wallSteps(local), "Both clients must share the wa
 assert(cloud.includes("Sweep Up and Down") && cloud.includes("Scan Along the Walls"));
 assert(!local.includes("CAPTURE_GUIDE_LABELS"), "The experimental picker must remain Cloud-only");
 assert.equal(await read("apps/mobile/src/components/CaptureInstructions.css"), await read("apps/mobile-local/src/components/CaptureInstructions.css"));
-const kotlinBase = "apps/android-guidance/src/main/java/com/guanzhen/splatcapture/guidance/";
+const kotlinBase = "apps/android-guidance/src/main/java/com/labs4d/splatcapture/guidance/";
 const swiftBase = "apps/ios-native/ios/Sources/SplatCaptureNative/";
 const kotlin = await read(kotlinBase + "RoomGuideInstructions.kt");
 const swift = await read(swiftBase + "RoomCaptureInstructions.swift");

@@ -59,7 +59,7 @@ static int export_frame(void *opaque, int64_t ordinal, int64_t pts, int num, int
     return (*env)->ExceptionCheck(env) || !next;
 }
 
-JNIEXPORT jstring JNICALL Java_com_guanzhen_splatcapture_NativeVideoFrameStage_nativeScore(
+JNIEXPORT jstring JNICALL Java_com_labs4d_splatcapture_NativeVideoFrameStage_nativeScore(
         JNIEnv *env, jclass type, jbyteArray source, jobject observer) {
     (void)type;
     Bridge bridge = {env, observer, find_callback(env, observer, "(JJIID)Z")};
@@ -72,7 +72,7 @@ JNIEXPORT jstring JNICALL Java_com_guanzhen_splatcapture_NativeVideoFrameStage_n
     return status == 0 ? NULL : error(env, message);
 }
 
-JNIEXPORT jstring JNICALL Java_com_guanzhen_splatcapture_NativeVideoFrameStage_nativeExport(
+JNIEXPORT jstring JNICALL Java_com_labs4d_splatcapture_NativeVideoFrameStage_nativeExport(
         JNIEnv *env, jclass type, jbyteArray source, jlongArray picks, jobject observer) {
     (void)type;
     Bridge bridge = {env, observer, find_callback(env, observer, "(JJIIII[B)Z")};
@@ -92,7 +92,7 @@ JNIEXPORT jstring JNICALL Java_com_guanzhen_splatcapture_NativeVideoFrameStage_n
     return status == 0 ? NULL : error(env, message);
 }
 
-JNIEXPORT jstring JNICALL Java_com_guanzhen_splatcapture_NativeVideoFrameStage_nativeVersion(JNIEnv *env, jclass type) {
+JNIEXPORT jstring JNICALL Java_com_labs4d_splatcapture_NativeVideoFrameStage_nativeVersion(JNIEnv *env, jclass type) {
     (void)type;
     return (*env)->NewStringUTF(env, sc_media_version());
 }

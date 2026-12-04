@@ -4,12 +4,12 @@ The production layout keeps code, environments, databases, uploads and results
 on `/data`:
 
 ```text
-/data/axzt/projects/gsplat-ppisp-pipeline
-/data/axzt/conda_envs/gsplat-service
-/data/axzt/conda_envs/hyworld2
-/data/axzt/models/HY-World-2.0
-/data/axzt/tools/{tusd,splat-transform}
-/data/axzt/3dgs_app/{config,postgres,redis,uploads,jobs,logs,releases,mobile-web}
+/data/3dgs/projects/gsplat-ppisp-pipeline
+/data/3dgs/conda_envs/gsplat-service
+/data/3dgs/conda_envs/hyworld2
+/data/3dgs/models/HY-World-2.0
+/data/3dgs/tools/{tusd,splat-transform}
+/data/3dgs/3dgs_app/{config,postgres,redis,uploads,jobs,logs,releases,mobile-web}
 ```
 
 Run on the A100 host from the repository root:
@@ -21,12 +21,12 @@ bash scripts/install_mobile_services_a100.sh
 ```
 
 The bootstrap is idempotent and creates a private service environment at
-`/data/axzt/3dgs_app/config/service.env`. It binds API, tusd, PostgreSQL and
+`/data/3dgs/3dgs_app/config/service.env`. It binds API, tusd, PostgreSQL and
 Redis to loopback only. Retrieve the generated initial login locally on the
 server with:
 
 ```bash
-sed -n 's/^GSPLAT_ADMIN_//p' /data/axzt/3dgs_app/config/service.env
+sed -n 's/^GSPLAT_ADMIN_//p' /data/3dgs/3dgs_app/config/service.env
 ```
 
 Check the services:
@@ -50,7 +50,7 @@ Nginx example. Do not expose PostgreSQL, Redis, or the internal tus hook.
 
 ## Existing NeuxScan research ingress
 
-This A100 also receives `http://47.100.214.203:7080` at the host's port 8080.
+This A100 also receives `http://192.0.2.10:7080` at the host's port 8080.
 The `neuxscan-h5-host` OpenResty container owns that port and keeps the legacy
 routes below unchanged:
 
@@ -90,15 +90,15 @@ non-secret URL and Origin overrides loaded after the private `service.env`.
 The App API base and debug web entry are:
 
 ```text
-http://47.100.214.203:7080/gsplat
-http://47.100.214.203:7080/gsplat/app/
+http://192.0.2.10:7080/gsplat
+http://192.0.2.10:7080/gsplat/app/
 ```
 
 The outer gateway does not forward external `OPTIONS` requests. The debug APK
 therefore loads `/gsplat/app/` as its top-level page so API and tus requests are
 same-origin and resumable uploads do not require a preflight. Build the hosted
 web bundle with a relative Vite base and deploy it below
-`/data/axzt/3dgs_app/releases`, with `mobile-web` pointing at the active release.
+`/data/3dgs/3dgs_app/releases`, with `mobile-web` pointing at the active release.
 
 The existing endpoint is plain HTTP. The Android debug manifest permits
 cleartext only for research builds, and the Java bridge enables mixed content

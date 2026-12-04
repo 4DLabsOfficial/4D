@@ -47,8 +47,8 @@ screenshots="$repo_dir/artifacts/ios-verification/screenshots"
 mkdir -p "$screenshots"
 xcrun simctl bootstatus "$simulator_id" -b
 for app in mobile-local mobile; do
-  bundle_id=com.guanzhen.splatcapture.local
-  [[ "$app" != mobile ]] || bundle_id=com.guanzhen.splatcapture.cloud
+  bundle_id=com.labs4d.splatcapture.local
+  [[ "$app" != mobile ]] || bundle_id=com.labs4d.splatcapture.cloud
   xcrun simctl install "$simulator_id" "$repo_dir/artifacts/ios-verification/$app/Build/Products/Debug-iphonesimulator/App.app"
   xcrun simctl launch --terminate-running-process "$simulator_id" "$bundle_id"
   sleep 5

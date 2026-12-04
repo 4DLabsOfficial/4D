@@ -1,6 +1,6 @@
 """Explicit idle-only stage3 -> stage4 handover with validation and rollback files.
 
-Run on A100 as axzt after syncing a clean release worktree and web dist.
+Run on A100 as developer after syncing a clean release worktree and web dist.
 No algorithm, dataset or existing service configuration is deleted.
 """
 
@@ -50,7 +50,7 @@ def main():
     parser.add_argument("--web", type=Path, required=True)
     args = parser.parse_args()
     repo, validation_root, web = args.repo.resolve(), args.validation_root.resolve(), args.web.resolve()
-    if not repo.is_relative_to(Path("/data/axzt/projects")) or not (web / "index.html").is_file():
+    if not repo.is_relative_to(Path("/data/3dgs/projects")) or not (web / "index.html").is_file():
         raise SystemExit("invalid release worktree/web build")
     if run("git", "-C", str(repo), "status", "--porcelain"):
         raise SystemExit("release worktree is dirty")
@@ -78,7 +78,7 @@ def main():
     expected_shared = json.loads(validation.stage4_shared_gpu_processes)
     if set(map(int, expected_shared)) != set(verified_shared_pids(validation.stage4_shared_gpu_processes)):
         raise SystemExit("resident GPU processes changed; re-audit required")
-    prod_root = Path("/data/axzt/3dgs_app")
+    prod_root = Path("/data/3dgs/3dgs_app")
     prod = Settings(_env_file=[prod_root / "config" / name for name in (
         "service.env", "public-ingress.env", "stage3-release.env", "image-datasets-web.env",
     )])
@@ -100,7 +100,7 @@ def main():
         "stage4_enabled": True, "scene_gpus": "0,1,2,3", "splat_transform_gpu": "0",
         "worldmirror_pipeline_script": repo / "scripts/run_scene_hybrid_experiment.sh",
         "mobile_web_dir": web, "stage4_shared_gpu_processes": validation.stage4_shared_gpu_processes,
-        "image_dataset_import_root": Path("/data/axzt/3dgs_experiments/benchmark_expansion_20260926/datasets"),
+        "image_dataset_import_root": Path("/data/3dgs/3dgs_experiments/benchmark_expansion_20260926/datasets"),
     })
     release.validate_runtime()
     environment = {}
@@ -122,13 +122,13 @@ Description=Stage4 six-GPU ordered stage scheduler
 After=network-online.target user@{uid}.service
 Wants=network-online.target user@{uid}.service
 [Service]
-User=axzt
-Group=axzt
+User=developer
+Group=developer
 WorkingDirectory={repo}
 EnvironmentFile={env_path}
 Environment=XDG_RUNTIME_DIR=/run/user/{uid}
 Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus
-ExecStart=/data/axzt/conda_envs/gsplat-service/bin/python -m gsplat_service.stage4_service
+ExecStart=/data/3dgs/conda_envs/gsplat-service/bin/python -m gsplat_service.stage4_service
 Restart=on-failure
 RestartSec=3
 UMask=0077

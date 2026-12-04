@@ -22,13 +22,13 @@ assert(["android", "ios"].includes(nativePlatform), "Choose android or ios for t
 const datasetId = live ? Number(process.argv[3]) : 136;
 const taskId = live ? Number(process.argv[4]) : 31;
 assert(Number.isSafeInteger(datasetId) && datasetId > 0 && Number.isSafeInteger(taskId) && taskId > 0);
-const platformBaseUrl = "https://neux-omnidata.neuvision.cn/api";
-const orchestratorBaseUrl = "http://47.100.214.203:7080/gsplat";
+const platformBaseUrl = "https://platform.example.invalid/api";
+const orchestratorBaseUrl = "http://192.0.2.10:7080/gsplat";
 const api = await loadCloudApi();
 let cloudSession;
 let completed;
-const localVideo = process.env.SPLAT_UI_TEST_VIDEO || "/home/cgz/a6bf004242c799699d1fc70075304e88.mp4";
-const localSog = process.env.SPLAT_UI_TEST_SOG || "/home/cgz/f65aeb_nomirror_sfm10k_20260924/output/model.sog";
+const localVideo = process.env.SPLAT_UI_TEST_VIDEO || "/home/developer/a6bf004242c799699d1fc70075304e88.mp4";
+const localSog = process.env.SPLAT_UI_TEST_SOG || "/home/developer/f65aeb_nomirror_sfm10k_20260924/output/model.sog";
 if (live) {
   assert(process.stdin.isTTY, "Use a terminal for non-echoing credential input");
   process.stdin.setRawMode(true); process.stdin.resume(); console.log("READY_FOR_CREDENTIALS");

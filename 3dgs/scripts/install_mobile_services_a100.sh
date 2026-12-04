@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-REPO_ROOT="${REPO_ROOT:-/data/axzt/projects/gsplat-ppisp-pipeline}"
-APP_ROOT="${APP_ROOT:-/data1/axzt/3dgs_app}"
+REPO_ROOT="${REPO_ROOT:-/data/3dgs/projects/gsplat-ppisp-pipeline}"
+APP_ROOT="${APP_ROOT:-/data1/3dgs/3dgs_app}"
 WORKER_GPUS="${GSPLAT_WORKER_GPUS:-0}"
 
-if [ "$(id -un)" != "axzt" ]; then
-    echo "Run this script as axzt." >&2
+if [ "$(id -un)" != "developer" ]; then
+    echo "Run this script as developer." >&2
     exit 2
 fi
 if [ ! -f "$APP_ROOT/config/service.env" ]; then

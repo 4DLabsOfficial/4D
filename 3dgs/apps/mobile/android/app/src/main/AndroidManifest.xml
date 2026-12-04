@@ -24,7 +24,7 @@
 
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
-            android:name="com.guanzhen.splatcapture.MainActivity"
+            android:name="com.labs4d.splatcapture.MainActivity"
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
@@ -38,7 +38,7 @@
         </activity>
 
         <activity
-            android:name="com.guanzhen.splatcapture.GuidedCaptureActivity"
+            android:name="com.labs4d.splatcapture.GuidedCaptureActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density"
             android:exported="false"
             android:screenOrientation="fullSensor"

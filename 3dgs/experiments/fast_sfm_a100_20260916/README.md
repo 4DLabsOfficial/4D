@@ -46,7 +46,7 @@ The new model improved all three validation metrics while reducing both Gaussian
 with the validated SfM reused, the complete invocation took 333 seconds. Full training artifacts are at:
 
 ```text
-/data/axzt/3dgs_experiments/fast_sfm_high_20k_67b626b
+/data/3dgs/3dgs_experiments/fast_sfm_high_20k_67b626b
 ```
 
 Offline replay of the quality gate covered 8 existing A100 jobs: 4 normal jobs passed and 4 with significant pose jumps were rejected.
@@ -57,7 +57,7 @@ pycolmap package; feature extraction and matching remain CUDA-accelerated throug
 Full logs and models on the server are at:
 
 ```text
-/data/axzt/3dgs_experiments/fast_sfm_bad_high_v2_20260916
+/data/3dgs/3dgs_experiments/fast_sfm_bad_high_v2_20260916
 ```
 
 See `results.json` for structured data.

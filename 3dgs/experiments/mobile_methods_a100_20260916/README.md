@@ -76,5 +76,5 @@ disabled for now. Structured raw data is in
 `results.json`; A100 artifacts are under:
 
 ```text
-/data/axzt/3dgs_experiments/mobile_methods_20260916
+/data/3dgs/3dgs_experiments/mobile_methods_20260916
 ```

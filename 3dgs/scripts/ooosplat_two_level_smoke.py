@@ -83,7 +83,7 @@ def main() -> None:
     parser.add_argument("--allow-two-view-tracks", action="store_true")
     parser.add_argument("--upstream-main-map", action="store_true")
     parser.add_argument("--timeout", type=int, default=1200)
-    parser.add_argument("--data-root", type=Path, default=Path("/data1/axzt/3dgs_app"))
+    parser.add_argument("--data-root", type=Path, default=Path("/data1/3dgs/3dgs_app"))
     args = parser.parse_args()
     database, images = (
         args.database.resolve(strict=True),

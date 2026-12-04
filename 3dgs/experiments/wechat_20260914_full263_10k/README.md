@@ -4,9 +4,9 @@ This experiment compares the existing A100 Graphdeco 3DGS backend with this repo
 
 ## Fixed input
 
-- Source video: `1746763300.mp4`
+- Source video: `sample-video.mp4`
 - SHA-256：`29616fd0a4ae604595d9b77d422843131fd9768de528ef55c08db7162a4ca32d`
-- Existing COLMAP data: `/data/axzt/3dgs_jobs/wechat_20260914_224303_661_full263`
+- Existing COLMAP data: `/data/3dgs/3dgs_jobs/wechat_20260914_224303_661_full263`
 - Registered images: 263/263
 - Undistorted resolution: 718 x 1279
 - Sparse points: 64,159
@@ -15,8 +15,8 @@ This experiment compares the existing A100 Graphdeco 3DGS backend with this repo
 ## Output locations
 
 ```text
-/data/axzt/3dgs_compare/wechat_20260914_224303_661_full263_10k/
-├── source/1746763300.mp4
+/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/
+├── source/sample-video.mp4
 ├── graphdeco_ppisp/
 └── gsplat_ppisp/
 ```
@@ -24,15 +24,15 @@ This experiment compares the existing A100 Graphdeco 3DGS backend with this repo
 ## Graphdeco + PPISP
 
 ```bash
-source /home/axzt/miniconda3/etc/profile.d/conda.sh
+source /home/developer/miniconda3/etc/profile.d/conda.sh
 conda activate /data/conda_envs/gs310
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
 export CUDA_VISIBLE_DEVICES=3
-cd /home/axzt/3DGS/gaussian-splatting
+cd /home/developer/3DGS/gaussian-splatting
 
 python train_ppisp.py \
-  -s /data/axzt/3dgs_jobs/wechat_20260914_224303_661_full263 \
-  -m /data/axzt/3dgs_compare/wechat_20260914_224303_661_full263_10k/graphdeco_ppisp/output \
+  -s /data/3dgs/3dgs_jobs/wechat_20260914_224303_661_full263 \
+  -m /data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/graphdeco_ppisp/output \
   -r 1 \
   --iterations 10000 \
   --save_iterations 10000 \
@@ -43,13 +43,13 @@ python train_ppisp.py \
 ## gsplat + PPISP
 
 ```bash
-cd /data/axzt/projects/gsplat-ppisp-pipeline
+cd /data/3dgs/projects/gsplat-ppisp-pipeline
 
-COLMAP_SOURCE=/data/axzt/3dgs_jobs/wechat_20260914_224303_661_full263 \
+COLMAP_SOURCE=/data/3dgs/3dgs_jobs/wechat_20260914_224303_661_full263 \
 GPU=4 FPS=8 ITERATIONS=10000 USE_PPISP=1 TEST_EVERY=263 \
   bash scripts/run_gsplat_ppisp.sh \
-  /data/axzt/3dgs_compare/wechat_20260914_224303_661_full263_10k/source/1746763300.mp4 \
-  /data/axzt/3dgs_compare/wechat_20260914_224303_661_full263_10k/gsplat_ppisp
+  /data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/source/sample-video.mp4 \
+  /data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/gsplat_ppisp
 ```
 
 `TEST_EVERY=263` gives gsplat 262 training images and 1 validation image. This is the closest the current upstream example trainer gets to Graphdeco's all-image training while retaining full evaluation outputs.
@@ -87,7 +87,7 @@ The single gsplat held-out view, rendered through the PPISP controller, achieved
 Server root directory:
 
 ```text
-/data/axzt/3dgs_compare/wechat_20260914_224303_661_full263_10k/
+/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/
 ├── graphdeco_ppisp/output/
 │   ├── point_cloud/iteration_10000/point_cloud.ply
 │   └── ppisp/iteration_10000/ppisp.pth
@@ -108,7 +108,7 @@ Server root directory:
 Locally viewable fair three-panel video:
 
 ```text
-/home/cgz/3dgs_a100_compare/fair_train_views/gt_graphdeco_gsplat_train_ppisp_8fps.mp4
+/home/developer/3dgs_a100_compare/fair_train_views/gt_graphdeco_gsplat_train_ppisp_8fps.mp4
 ```
 
 Note: ordinary PLY files do not contain PPISP parameters. Graphdeco must retain `ppisp.pth`; gsplat must retain a checkpoint containing `post_processing` state to reproduce color processing completely.

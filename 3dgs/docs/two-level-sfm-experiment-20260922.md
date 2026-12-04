@@ -31,7 +31,7 @@ total wall time fell by 659 seconds (30.4%) while PSNR changed by -0.128 dB and
 SSIM by -0.00159.
 
 Result:
-`/data/axzt/3dgs_experiments/scheme_a_twolevel_parallel_fe3c_20260922`
+`/data/3dgs/3dgs_experiments/scheme_a_twolevel_parallel_fe3c_20260922`
 
 ### Verified CUDA+cuDSS rerun (2026-09-23)
 
@@ -53,7 +53,7 @@ so it is not compared with the uninterrupted 1507-second baseline. Phase
 timings above are measured from the successful stages.
 
 Result:
-`/data/axzt/3dgs_experiments/scheme_a_twolevel_cudss_fe3c_v3_20260923`
+`/data/3dgs/3dgs_experiments/scheme_a_twolevel_cudss_fe3c_v3_20260923`
 
 ## Scheme B
 
@@ -72,7 +72,7 @@ metrics are directional rather than a strict paired comparison. The strictly
 paired result is Scheme A versus the previous stage baseline.
 
 Result:
-`/data/axzt/3dgs_experiments/scheme_b_worldmirror_seed_all8fps_fe3c_20260922`
+`/data/3dgs/3dgs_experiments/scheme_b_worldmirror_seed_all8fps_fe3c_20260922`
 
 ## Decision
 

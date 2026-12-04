@@ -11,8 +11,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
-BACKUP = Path("/data/axzt/.data1-original-20260928")
-TARGET = Path("/data1/axzt")
+BACKUP = Path("/data/3dgs/.data1-original-20260928")
+TARGET = Path("/data1/3dgs")
 REPORT = TARGET / "migration_20260928"
 
 
@@ -52,7 +52,7 @@ def main() -> None:
     for relative in relatives:
         old = BACKUP / relative
         live = TARGET / relative
-        alias = Path("/data/axzt") / relative
+        alias = Path("/data/3dgs") / relative
         assert old.is_dir() and not old.is_symlink()
         assert old.resolve() == old and old.is_relative_to(BACKUP)
         assert old.stat().st_dev == BACKUP.stat().st_dev

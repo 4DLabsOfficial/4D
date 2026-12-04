@@ -253,7 +253,7 @@ def main():
                     )
                     subprocess.run(
                         [
-                            "/data/axzt/conda_envs/gsplat-service/bin/python",
+                            "/data/3dgs/conda_envs/gsplat-service/bin/python",
                             str(fetcher),
                             "fetch",
                             "--audit",

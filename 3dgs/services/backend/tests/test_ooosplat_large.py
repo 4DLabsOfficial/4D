@@ -283,7 +283,7 @@ def test_selector_uses_stage5_analysis_environment_without_native_loader_overrid
             {**environment, "LD_PRELOAD": "/native/libcrypto", "LD_LIBRARY_PATH": "/native"},
         )
     command, options = calls[0]
-    assert command[0] == "/data/axzt/conda_envs/gsplat-ppisp/bin/python"
+    assert command[0] == "/data/3dgs/conda_envs/gsplat-ppisp/bin/python"
     assert Path(command[1]).name == "select_sfm_keyframes.py"
     assert command[command.index("--max-frames") + 1] == "500"
     assert options["env"]["CUDA_VISIBLE_DEVICES"] == "1"

@@ -98,7 +98,7 @@ def test_restart_retains_live_claim_and_does_not_fail_running_job(pool):
 
 
 def test_geometry_python_override_reaches_systemd_task(pool, monkeypatch):
-    python = "/data1/axzt/helper/bin/python"
+    python = "/data1/3dgs/helper/bin/python"
     monkeypatch.setenv("OOOSPLAT_VIDEO_GEOMETRY_PYTHON", python)
     submit(pool, 1)
     pool.tick()

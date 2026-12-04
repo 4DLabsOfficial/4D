@@ -30,7 +30,7 @@ globalThis.fetch = async (value, init = {}) => {
   const response = await realFetch(value, init);
   const url = new URL(String(value));
   const method = init.method ?? "GET";
-  if (url.hostname === "neux-omnidata.neuvision.cn" && method === "POST" && url.pathname !== "/api/auth/login") {
+  if (url.hostname === "platform.example.invalid" && method === "POST" && url.pathname !== "/api/auth/login") {
     const raw = await response.clone().json().catch(() => ({}));
     const data = raw.data ?? raw;
     const summary = { method, path: url.pathname, status: response.status, data_keys: Object.keys(data) };
@@ -43,7 +43,7 @@ globalThis.fetch = async (value, init = {}) => {
     if (url.pathname === "/api/files/multipart-init" && data.file_id) created.file_id = data.file_id;
     console.log(JSON.stringify(summary));
   }
-  if (url.hostname === "neux-omnidata.neuvision.cn" && method === "GET" && url.pathname === "/api/files") {
+  if (url.hostname === "platform.example.invalid" && method === "GET" && url.pathname === "/api/files") {
     const raw = await response.clone().json().catch(() => ({}));
     const data = raw.data ?? raw;
     const files = Array.isArray(data) ? data : data.list ?? data.items ?? [];
@@ -79,7 +79,7 @@ async function credentialsFromStdin() {
 
 try {
   const credentials = await credentialsFromStdin();
-  const session = await api.login("https://neux-omnidata.neuvision.cn/api", credentials.username, credentials.password);
+  const session = await api.login("https://platform.example.invalid/api", credentials.username, credentials.password);
   credentials.password = "";
   console.log(JSON.stringify({ login: "ok", mode: session.platformApiMode, customer_id: session.customerId }));
   const video = await readFile(videoPath);

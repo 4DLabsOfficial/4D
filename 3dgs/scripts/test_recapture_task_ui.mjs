@@ -29,7 +29,7 @@ try{
   await call("Page.enable");await call("Runtime.enable");
   await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await call("Page.addScriptToEvaluateOnNewDocument",{source:`
-    localStorage.setItem('splat-capture-recapture-session-v1',JSON.stringify({platformBaseUrl:'https://neux-omnidata.neuvision.cn/api',token:'MOCK_ONLY',username:'fixture',customerId:9,platformApiMode:'platform'}));
+    localStorage.setItem('splat-capture-recapture-session-v1',JSON.stringify({platformBaseUrl:'https://platform.example.invalid/api',token:'MOCK_ONLY',username:'fixture',customerId:9,platformApiMode:'platform'}));
     window.__calls=[];window.__jobs=[];window.__uploads=new Map();window.__number=0;window.__failJobOnce=false;
     const rows=[{id:110,name:'Room A.mp4',status:'success'},{id:111,name:'Room B.zip',status:'success',format:'image_zip'},{id:112,name:'Running.mp4',status:'running'},{id:113,name:'Legacy.mp4',status:'success'}];
     const real=window.fetch.bind(window);

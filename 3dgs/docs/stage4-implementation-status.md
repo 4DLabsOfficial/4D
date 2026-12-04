@@ -86,7 +86,7 @@
   artifacts/checksums unchanged. Only API/web hot-updated; workers/training children not restarted.
   See [timing semantics](stage4-processing-time.md). Backend170 passed,2 environment skips,
   with13 new timing regressions and successful web build; real algorithm acceptance still follows batch results.
-- Local dynamic reports, previews, and manual quality notes: `/home/cgz/stage4_online_benchmark_20260926/`,
+- Local dynamic reports, previews, and manual quality notes: `/home/developer/stage4_online_benchmark_20260926/`,
   `artifact-validation.json`, `preview-index.html`, `visual-review.md`, and
   `first15-video-acceptance.md`. All49 unfinished at this snapshot; not full-batch success.
 - Default count backpressure2 was stopping upstream GPUs despite sufficient RAM/disk.
@@ -105,11 +105,11 @@
   [Official FFprobe thread parameters](https://ffmpeg.org/ffprobe.html#Stream-specifiers).
 - **19:38 deployed**: stage4 `b2cf955`, API and independent persistent stage4 worker switched.
   Original stage3/rollback backups retained. Old Celery worker stopped/disabled; no dual schedulers.
-  Backup: `/data/axzt/3dgs_app/config/backups/before-stage4-20260926_113817Z`.
-  axzt linger enabled; child-stage units survive SSH sessions.
+  Backup: `/data/3dgs/3dgs_app/config/backups/before-stage4-20260926_113817Z`.
+  developer linger enabled; child-stage units survive SSH sessions.
 - All46 sets enqueued through real public API:15 videos,31 photo sets/10,067 photos.
   SHA-deduplicated inputs; photos treated as already-extracted frames. Batch unfinished, no full-load-pass claim.
-  Audit/dynamic state under `/data/axzt/3dgs_experiments/benchmark_expansion_20260926/`
+  Audit/dynamic state under `/data/3dgs/3dgs_experiments/benchmark_expansion_20260926/`
   in `stage4-online-api-batch.json` and `stage4-online-api-batch-status.json`.
 - Independent real HTTP/TUS video job `5b240111c442415a97c4afe00d3623aa` and
   Train photo-ZIP job `88baeffe7f6f49008b9b856c92365368` both completed.
@@ -122,7 +122,7 @@
   Independent worker restart left original systemd stage children running without duplicate launches.
 - Android1.3.0-stage4/15 built/signature checked. Emulator native two-photo selection → ZIP →
   native OkHttp/TUS → backend ready/two images succeeded, without reconstruction jobs for protocol fixtures.
-  Local APK `/home/cgz/SplatCapture-stage4.apk`, SHA256
+  Local APK `/home/developer/SplatCapture-stage4.apk`, SHA256
   `ae8928c57c247f46d67054326f423aee79715ac731bcb68b628a22e39d310da5`。
 - Inventory included11 server videos, four local historical videos, and31 public photo sets including MuSHRoom
   long/short captures, Mip-NeRF360, Tanks/DeepBlending; all46 submitted via online API.
@@ -157,7 +157,7 @@ Before switching, confirm no active jobs and retain rollback. Mocks do not repla
   Real A100 PyCOLMAP4.2 checks passed for32/64 random noncontiguous IDs and no partial DB update on missing images.
 - Real Train64 regression:301/301 registered,58/64 valid seeds, mean reprojection0.7835px,562.13 seconds.
   Old32 control took519.29 seconds, so64-seed speedup not established. A100 results:
-  `/data/axzt/3dgs_experiments/stage4_validation_20260926/train64_registration/registration.json`。
+  `/data/3dgs/3dgs_experiments/stage4_validation_20260926/train64_registration/registration.json`。
 - Dual-GPU WM streaming adapter/CPU communication regressions migrated from validated12ea695 into stage4.
 - SfM entries now support `features / matching / mapping / all`. Features do not depend on WM;
   matching integrates WM cameras, mapping leases separately. Verify predecessor manifests/hashes and separate BA/extraction GPU options.
@@ -210,12 +210,12 @@ Before switching, confirm no active jobs and retain rollback. Mocks do not repla
 - GPU6/7 explicitly excluded; prior temporary sharing of7 revoked. At most six GPUs with staggered use.
   GPUs0/5 each have existing approximately0.6GB uvicorn residents; never stop them. Configured sharing requires fixed PID start time
   and command fingerprints plus remaining VRAM checks; PID reuse/new CUDA processes block claims again.
-- A100 direct egress114.64.236.231 requires disabling proxy and reusing ControlMaster.
+- A100 direct egress192.0.2.20 requires disabling proxy and reusing ControlMaster.
 - Importing new hashlib before pycolmap triggers OpenSSL conflict between base Python and COLMAP environments;
   import it after pycolmap instead. Initial staged test failed during import before creating a database;
   after repair, restarted the same terminated unit and real feature extraction passed.
-- Local test Python: `/home/cgz/gsplat-ppisp-pipeline/.venv/backend/bin/python`,
-  using stage4 source through `PYTHONPATH=/home/cgz/gsplat-stage4/services/backend/src`.
+- Local test Python: `/home/developer/gsplat-ppisp-pipeline/.venv/backend/bin/python`,
+  using stage4 source through `PYTHONPATH=/home/developer/gsplat-stage4/services/backend/src`.
 - Local node_modules symlink reusing stage3 dependencies is ignored; shared dependencies unchanged.
 - Online API/owned worker switched to stage4 as authorized; other services/stage3 source unchanged.
   At this historical checkpoint full-asset stress testing was ongoing, not yet fully accepted; latest final status above supersedes it.

@@ -69,7 +69,7 @@ class CloudJobRequest(BaseModel):
 
 class PlatformAuth:
     def __init__(self, platform: str):
-        if platform != "https://neux-omnidata.neuvision.cn/api":
+        if platform != "https://platform.example.invalid/api":
             raise ValueError(
                 "cloud test authentication must use the configured production platform"
             )
@@ -530,7 +530,7 @@ def create_cloud_app(
 ):
     manager = manager_factory(settings)
     cloud = CloudRecapture(manager, acl, selector, main_scripts, python)
-    authenticate = auth or PlatformAuth("https://neux-omnidata.neuvision.cn/api")
+    authenticate = auth or PlatformAuth("https://platform.example.invalid/api")
     owner_dependency = Depends(authenticate)
 
     @asynccontextmanager

@@ -41,8 +41,8 @@ center8%,rotation6degrees,min6 inliers.
 All exited0 and exported complete aligned models in3-4seconds; source PLY
 size/mtime stayed unchanged. This proves alignment/export, not final gsplat
 visual acceptance. Remote isolation:
-/data/axzt/3dgs_experiments/benchmark_expansion_20260926/image-fps-alignment-replay-20260927.
-Local /home/cgz/stage4_online_benchmark_20260926/ contains
+/data/3dgs/3dgs_experiments/benchmark_expansion_20260926/image-fps-alignment-replay-20260927.
+Local /home/developer/stage4_online_benchmark_20260926/ contains
 image-alignment-fps-failures.json and image-alignment-fps-replay-results.json.
 
 ## Release and Retest

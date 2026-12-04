@@ -1,11 +1,11 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "com.guanzhen.splatcapture"
+    namespace = "com.labs4d.splatcapture"
     compileSdk = rootProject.ext.compileSdkVersion
     androidResources { noCompress += ['onnx'] }
     defaultConfig {
-        applicationId "com.guanzhen.splatcapture.local"
+        applicationId "com.labs4d.splatcapture.local"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 31

@@ -122,9 +122,9 @@ This candidate does not add a crop button that cannot export.
 - iOS native-bridge static/contract tests passed; not Xcode or real iPhone testing.
 - Both Android APKs built offline with existing JDK21 and passed signature validation:
   `apps/mobile-local/android/app/build/outputs/apk/debug/app-debug.apk`
-  (package com.guanzhen.splatcapture.local, versionCode 20);
+  (package com.labs4d.splatcapture.local, versionCode 20);
   `apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk`
-  (package com.guanzhen.splatcapture.cloud, versionCode 24).
+  (package com.labs4d.splatcapture.cloud, versionCode 24).
 - Both version names are `1.4.0-quality`; candidate packages had not replaced existing releases.
 - New APKs depend on this candidate preset API: **do not install/distribute first while online testing is ongoing**.
 

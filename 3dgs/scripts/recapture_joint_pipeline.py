@@ -71,7 +71,7 @@ def main():
     images = incoming
     if incoming.is_file():
         emit("extracting_frames", 0, "Selecting up to 600 frames from the full recapture video")
-        subprocess.run(["/data/axzt/conda_envs/hyworld2/bin/python", str(repo / "scripts/recapture_best_n.py"),
+        subprocess.run(["/data/3dgs/conda_envs/hyworld2/bin/python", str(repo / "scripts/recapture_best_n.py"),
                         str(incoming), str(selection_root), "--main-scripts", str(repo / "scripts"),
                         "--max-frames", "600"], check=True)
         images = selection_root / "images"

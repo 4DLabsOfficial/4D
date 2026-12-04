@@ -16,7 +16,7 @@ fi
 COLMAP_DATASET="$(realpath -- "$1")"
 ALIGNED_GAUSSIANS="$(realpath -- "$2")"
 PROJECT_DIR="$(realpath -m -- "$3")"
-DATA_ROOT="${DATA_ROOT:-/data/axzt}"
+DATA_ROOT="${DATA_ROOT:-/data/3dgs}"
 GPUS="${GPUS:-0,2,6}"
 GSPLAT_BATCH_SIZE="${GSPLAT_BATCH_SIZE:-1}"
 TRAINING_STEPS="${TRAINING_STEPS:-10000}"

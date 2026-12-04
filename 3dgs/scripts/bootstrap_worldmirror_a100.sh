@@ -6,8 +6,8 @@ REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 # shellcheck source=../pins.env
 source "$REPO_ROOT/pins.env"
 
-DATA_ROOT="${DATA_ROOT:-/data/axzt}"
-CONDA_ROOT="${CONDA_ROOT:-/home/axzt/miniconda3}"
+DATA_ROOT="${DATA_ROOT:-/data/3dgs}"
+CONDA_ROOT="${CONDA_ROOT:-/home/developer/miniconda3}"
 DEPS_ROOT="${DEPS_ROOT:-$DATA_ROOT/projects/3dgs-deps}"
 ENV_DIR="${WORLDMIRROR_ENV_DIR:-$DATA_ROOT/conda_envs/hyworld2}"
 HY_WORLD_ROOT="${WORLDMIRROR_REPO:-$DEPS_ROOT/HY-World-2.0}"

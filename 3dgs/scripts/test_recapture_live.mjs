@@ -13,11 +13,11 @@ let credentials = await new Promise((resolve, reject) => {
   process.stdin.on("data", onData);
 });
 process.stdin.setRawMode(false); process.stdin.pause();
-const login = await fetch("https://neux-omnidata.neuvision.cn/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(credentials) });
+const login = await fetch("https://platform.example.invalid/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(credentials) });
 credentials = undefined;
 assert(login.ok, `Platform login ${login.status}`);
 const envelope = await login.json(), auth = envelope.data ?? envelope;
-const session = { platformBaseUrl: "https://neux-omnidata.neuvision.cn/api", token: auth.accessToken, username: "recapture-live-test" };
+const session = { platformBaseUrl: "https://platform.example.invalid/api", token: auth.accessToken, username: "recapture-live-test" };
 let code = stripTypeScriptTypes(await readFile(new URL("../apps/mobile/src/recapture.ts", import.meta.url), "utf8"), { mode: "strip" });
 code = code.replaceAll("import.meta.env.VITE_RECAPTURE_TEST", '"1"').replaceAll("import.meta.env.VITE_RECAPTURE_API_BASE_URL", '"http://127.0.0.1:18771"');
 const api = await import("data:text/javascript;base64," + Buffer.from(code).toString("base64"));

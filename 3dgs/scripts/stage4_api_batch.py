@@ -22,7 +22,7 @@ def main():
     parser.add_argument("--audit", type=Path, required=True)
     parser.add_argument("--submit", action="store_true")
     args = parser.parse_args()
-    settings = Settings(_env_file="/data/axzt/3dgs_app/config/stage4-release.env")
+    settings = Settings(_env_file="/data/3dgs/3dgs_app/config/stage4-release.env")
     if not settings.stage4_enabled or settings.worldmirror_pipeline_script.parent.parent.name != "gsplat-ppisp-pipeline-stage4":
         raise SystemExit("stage4 is not the selected production release")
     # Traverse the public gateway, not a private CLI/parallel experiment service.

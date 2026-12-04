@@ -2,11 +2,11 @@
   "experiment": "wechat_morning_1746763300_graphdeco_vs_gsplat_ppisp_10k",
   "date": "2026-09-15",
   "input": {
-    "local_video": "/home/cgz/1746763300.mp4",
-    "remote_video": "/data/axzt/3dgs_compare/wechat_20260914_224303_661_full263_10k/source/1746763300.mp4",
+    "local_video": "/home/developer/sample-video.mp4",
+    "remote_video": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/source/sample-video.mp4",
     "sha256": "29616fd0a4ae604595d9b77d422843131fd9768de528ef55c08db7162a4ca32d",
     "fps": 8,
-    "colmap_dataset": "/data/axzt/3dgs_jobs/wechat_20260914_224303_661_full263",
+    "colmap_dataset": "/data/3dgs/3dgs_jobs/wechat_20260914_224303_661_full263",
     "images": 263,
     "registered_images": 263,
     "image_width": 718,
@@ -29,13 +29,13 @@
     "max_rss_kib": 3573604,
     "gaussians": 609992,
     "ply": {
-      "path": "/data/axzt/3dgs_compare/wechat_20260914_224303_661_full263_10k/graphdeco_ppisp/output/point_cloud/iteration_10000/point_cloud.ply",
+      "path": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/graphdeco_ppisp/output/point_cloud/iteration_10000/point_cloud.ply",
       "bytes": 151279547,
       "float_properties": 62,
       "sha256": "9c5711a2604e6f9d04304f3c825977bac3c835b52c1c10a62745053715f1fd9b"
     },
     "ppisp": {
-      "path": "/data/axzt/3dgs_compare/wechat_20260914_224303_661_full263_10k/graphdeco_ppisp/output/ppisp/iteration_10000/ppisp.pth",
+      "path": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/graphdeco_ppisp/output/ppisp/iteration_10000/ppisp.pth",
       "bytes": 990323,
       "sha256": "0882eb74bb326760a49e7e374a5b8336cc601e45541c59ae98d7b27d265f1667"
     },
@@ -56,13 +56,13 @@
     "cuda_max_allocated_gib": 0.9306807518005371,
     "gaussians": 588143,
     "ply": {
-      "path": "/data/axzt/3dgs_compare/wechat_20260914_224303_661_full263_10k/gsplat_ppisp/results/ply/point_cloud_9999.ply",
+      "path": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/gsplat_ppisp/results/ply/point_cloud_9999.ply",
       "bytes": 138803225,
       "float_properties": 59,
       "sha256": "55f5baf06e12f92171717d79870e46d13b38f5b60d4fbc32745832da39fdf183"
     },
     "checkpoint": {
-      "path": "/data/axzt/3dgs_compare/wechat_20260914_224303_661_full263_10k/gsplat_ppisp/results/ckpts/ckpt_9999_rank0.pt",
+      "path": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/gsplat_ppisp/results/ckpts/ckpt_9999_rank0.pt",
       "bytes": 139788885,
       "contains_ppisp": true,
       "sha256": "3888b2219dc3d2c2f1ae14f3627dbc936b53aa6a31c5dd1ec3fde1345db0ff10"
@@ -105,8 +105,8 @@
     "ply_size_reduction_percent": 8.247196827
   },
   "comparison_video": {
-    "remote_path": "/data/axzt/3dgs_compare/wechat_20260914_224303_661_full263_10k/comparison/gt_graphdeco_gsplat_train_ppisp_8fps.mp4",
-    "local_path": "/home/cgz/3dgs_a100_compare/fair_train_views/gt_graphdeco_gsplat_train_ppisp_8fps.mp4",
+    "remote_path": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/comparison/gt_graphdeco_gsplat_train_ppisp_8fps.mp4",
+    "local_path": "/home/developer/3dgs_a100_compare/fair_train_views/gt_graphdeco_gsplat_train_ppisp_8fps.mp4",
     "frames": 262,
     "fps": 8,
     "width": 2154,

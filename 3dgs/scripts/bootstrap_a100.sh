@@ -6,11 +6,11 @@ REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 # shellcheck source=../pins.env
 source "$REPO_ROOT/pins.env"
 
-DATA_ROOT="${DATA_ROOT:-/data/axzt}"
+DATA_ROOT="${DATA_ROOT:-/data/3dgs}"
 DEPS_ROOT="${DEPS_ROOT:-$DATA_ROOT/projects/3dgs-deps}"
 ENV_DIR="${ENV_DIR:-$DATA_ROOT/conda_envs/gsplat-ppisp}"
 CACHE_ROOT="${CACHE_ROOT:-$DATA_ROOT/.cache/gsplat-ppisp}"
-CONDA_ROOT="${CONDA_ROOT:-/home/axzt/miniconda3}"
+CONDA_ROOT="${CONDA_ROOT:-/home/developer/miniconda3}"
 
 GSPLAT_ROOT="${GSPLAT_ROOT:-$DEPS_ROOT/gsplat}"
 PPISP_ROOT="${PPISP_ROOT:-$DEPS_ROOT/ppisp}"

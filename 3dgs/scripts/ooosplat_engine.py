@@ -23,8 +23,8 @@ from ooosplat_routing import record as record_processing_policy
 from ooosplat_cpu_budget import arguments as runtime_cpu_arguments
 from ooosplat_cpu_budget import native_environment as runtime_cpu_environment
 
-COLMAP = Path("/data/axzt/conda_envs/colmap4/bin/colmap")
-NATIVE_COLMAP = Path("/data/axzt/toolchains/colmap4-ceres-cudss/prefix/bin/colmap")
+COLMAP = Path("/data/3dgs/conda_envs/colmap4/bin/colmap")
+NATIVE_COLMAP = Path("/data/3dgs/toolchains/colmap4-ceres-cudss/prefix/bin/colmap")
 BACKEND_VARIABLE = "OOOSPLAT_COLMAP_BACKEND"
 SFM_PROFILE_VARIABLE = "OOOSPLAT_SFM_PROFILE"
 SFM_PROFILE = "seed42-bounded-v1"
@@ -33,15 +33,15 @@ BA_PROFILE = "ceres-cuda-v1"
 BA_PROFILE_060 = "upstream-060-v1"
 NATIVE_LIBRARIES = ":".join(
     (
-        "/data/axzt/toolchains/colmap4-ceres-cudss/prefix/lib",
-        "/data/axzt/toolchains/colmap4-ceres-cudss/prefix/thirdparty",
-        "/data/axzt/conda_envs/colmap4/lib",
-        "/data/axzt/conda_envs/gsplat-ppisp/lib",
-        "/data/axzt/conda_envs/gsplat-ppisp/targets/x86_64-linux/lib",
+        "/data/3dgs/toolchains/colmap4-ceres-cudss/prefix/lib",
+        "/data/3dgs/toolchains/colmap4-ceres-cudss/prefix/thirdparty",
+        "/data/3dgs/conda_envs/colmap4/lib",
+        "/data/3dgs/conda_envs/gsplat-ppisp/lib",
+        "/data/3dgs/conda_envs/gsplat-ppisp/targets/x86_64-linux/lib",
     )
 )
 BRUSH = Path(
-    "/data1/axzt/3dgs_experiments/photos90_ooosplat_original_20261004/dependencies/brush-v0.3.0/brush-app-x86_64-unknown-linux-gnu/brush_app"
+    "/data1/3dgs/3dgs_experiments/photos90_ooosplat_original_20261004/dependencies/brush-v0.3.0/brush-app-x86_64-unknown-linux-gnu/brush_app"
 )
 BRUSH_SHA = "13d28ee06a388bc4e987774e890b594d60a75bba26064e82b4ee338a78f158a4"
 IMAGE = "nvidia/cuda:13.2.0-base-ubuntu24.04"
@@ -81,7 +81,7 @@ def colmap_configuration(environment: dict[str, str]) -> dict[str, str]:
             "backend": backend,
             "binary": str(COLMAP),
             "sha256": "4968fb091f58418e9ab715fd507444c161207a540b47fd32ccb0accead6fe79d",
-            "library_path": "/data/axzt/conda_envs/colmap4/lib",
+            "library_path": "/data/3dgs/conda_envs/colmap4/lib",
         }
     raise ValueError(f"unknown COLMAP backend: {backend}")
 
@@ -477,7 +477,7 @@ def run_engine() -> None:
                 and args[0] == "feature_extractor" and "--ImageReader.mask_path" in args):
                 subprocess.run(
                     [
-                        "/data/axzt/conda_envs/gsplat-service/bin/python",
+                        "/data/3dgs/conda_envs/gsplat-service/bin/python",
                         str(Path(__file__).resolve().with_name("ooosplat_mask.py")),
                         args[args.index("--image_path") + 1],
                         args[args.index("--ImageReader.mask_path") + 1],

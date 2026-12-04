@@ -5,14 +5,14 @@ umask 0077
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
-REPORT_ROOT=/data1/axzt/migration_20260928
-BACKUP_ROOT=/data/axzt/.data1-original-20260928
+REPORT_ROOT=/data1/3dgs/migration_20260928
+BACKUP_ROOT=/data/3dgs/.data1-original-20260928
 
 if [ "$(findmnt -n -o TARGET -T /data1)" != /data1 ]; then
     echo "/data1 is not mounted" >&2
     exit 2
 fi
-if [ -e "$BACKUP_ROOT" ] || [ -L /data/axzt/3dgs_app ]; then
+if [ -e "$BACKUP_ROOT" ] || [ -L /data/3dgs/3dgs_app ]; then
     echo "Cutover has already begun; inspect its existing backup before resuming" >&2
     exit 2
 fi
@@ -27,8 +27,8 @@ mapfile -t assets < <(bash "$SCRIPT_DIR/precopy_a100_data1_assets.sh" --list)
 [ "${#assets[@]}" -eq 18 ]
 relative_paths=(3dgs_app "${assets[@]}")
 for relative in "${relative_paths[@]}"; do
-    [ -d "/data/axzt/$relative" ]
-    [ -d "/data1/axzt/$relative" ]
+    [ -d "/data/3dgs/$relative" ]
+    [ -d "/data1/3dgs/$relative" ]
 done
 
 # This isolated ingress watchdog Wants=api,tusd. During maintenance it must
@@ -50,7 +50,7 @@ if [ "$(query "SELECT count(*) FROM jobs WHERE status NOT IN ('completed','faile
 fi
 python3 - <<'PY'
 import sqlite3
-with sqlite3.connect('file:/data/axzt/3dgs_app/stage5/queue.db?mode=ro', uri=True) as db:
+with sqlite3.connect('file:/data/3dgs/3dgs_app/stage5/queue.db?mode=ro', uri=True) as db:
     assert db.execute('SELECT count(*) FROM gpu_leases').fetchone()[0] == 0
     assert db.execute("SELECT count(*) FROM stage_runs WHERE status IN ('running','suspect')").fetchone()[0] == 0
 PY
@@ -83,8 +83,8 @@ for relative in "${relative_paths[@]}"; do
     # These destinations were created exclusively by this migration. Remove
     # stale snapshot entries (e.g. a cloud workspace cleaned during precopy)
     # before switching authority; never sync again after the services restart.
-    sudo -n rsync -aH --numeric-ids --delete-delay "/data/axzt/$relative/" "/data1/axzt/$relative/"
-    changes="$(sudo -n rsync -aHn --numeric-ids --delete --itemize-changes "/data/axzt/$relative/" "/data1/axzt/$relative/")"
+    sudo -n rsync -aH --numeric-ids --delete-delay "/data/3dgs/$relative/" "/data1/3dgs/$relative/"
+    changes="$(sudo -n rsync -aHn --numeric-ids --delete --itemize-changes "/data/3dgs/$relative/" "/data1/3dgs/$relative/")"
     if [ -n "$changes" ]; then
         echo "Post-copy verification found changes in $relative" >&2
         exit 3
@@ -93,19 +93,19 @@ for relative in "${relative_paths[@]}"; do
 done
 
 # Preserve every original as a recoverable same-disk rename until API validation.
-sudo -n install -d -m 0700 -o axzt -g axzt "$BACKUP_ROOT"
+sudo -n install -d -m 0700 -o developer -g developer "$BACKUP_ROOT"
 for relative in "${relative_paths[@]}"; do
-    source_path="/data/axzt/$relative"
-    target_path="/data1/axzt/$relative"
+    source_path="/data/3dgs/$relative"
+    target_path="/data1/3dgs/$relative"
     backup_path="$BACKUP_ROOT/$relative"
-    sudo -n install -d -m 0700 -o axzt -g axzt "$(dirname -- "$backup_path")"
+    sudo -n install -d -m 0700 -o developer -g developer "$(dirname -- "$backup_path")"
     sudo -n mv -- "$source_path" "$backup_path"
     ln -s -- "$target_path" "$source_path"
     [ "$(realpath -- "$source_path")" = "$target_path" ]
 done
 
 install -m 0600 "$REPO_ROOT/infra/a100/data1-storage.env.example" \
-    /data1/axzt/3dgs_app/config/data1-storage.env
+    /data1/3dgs/3dgs_app/config/data1-storage.env
 for unit in gsplat-api.service gsplat-stage4-worker.service; do
     sudo -n install -d -m 0755 "/etc/systemd/system/$unit.d"
     sudo -n install -m 0644 "$REPO_ROOT/infra/a100/data1-storage.conf" \

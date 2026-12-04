@@ -44,7 +44,7 @@ def stageRoomMetricDepth = tasks.register('stageRoomMetricDepth') {
 tasks.named('preBuild').configure { dependsOn(stageRoomMetricDepth) }
 
 android {
-    namespace 'com.guanzhen.splatcapture.guidance'
+    namespace 'com.labs4d.splatcapture.guidance'
     compileSdk 36
     defaultConfig {
         minSdk 24

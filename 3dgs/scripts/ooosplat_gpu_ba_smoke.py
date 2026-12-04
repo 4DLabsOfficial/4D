@@ -40,9 +40,9 @@ def main() -> None:
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--gpu", type=int, choices=range(6), required=True)
-    parser.add_argument("--data-root", type=Path, default=Path("/data1/axzt/3dgs_app"))
+    parser.add_argument("--data-root", type=Path, default=Path("/data1/3dgs/3dgs_app"))
     parser.add_argument(
-        "--scene-lock", type=Path, default=Path("/data1/axzt/3dgs_app/locks/scene-accuracy.lock")
+        "--scene-lock", type=Path, default=Path("/data1/3dgs/3dgs_app/locks/scene-accuracy.lock")
     )
     args = parser.parse_args()
     reference, root = args.reference.resolve(strict=True), args.output.resolve()

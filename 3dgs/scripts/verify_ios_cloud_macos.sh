@@ -46,14 +46,14 @@ xcrun simctl bootstatus "$simulator_id" -b
     -parallel-testing-enabled NO -derivedDataPath "$output_dir/native-tests" test
 )
 xcrun simctl install "$simulator_id" "$output_dir/simulator/Build/Products/Debug-iphonesimulator/App.app"
-xcrun simctl launch --terminate-running-process "$simulator_id" com.guanzhen.splatcapture.cloud
+xcrun simctl launch --terminate-running-process "$simulator_id" com.labs4d.splatcapture.cloud
 sleep 15
 xcrun simctl spawn "$simulator_id" launchctl list | node -e '
   let body = "";
   process.stdin.on("data", value => body += value);
   process.stdin.on("end", () => {
     if (!body.split("\n").some(line => /^\d+\s/.test(line.trim())
-      && line.includes("com.guanzhen.splatcapture.cloud"))) process.exit(1);
+      && line.includes("com.labs4d.splatcapture.cloud"))) process.exit(1);
   });
 '
 # Multi-display simulators can default to an inactive secondary framebuffer.

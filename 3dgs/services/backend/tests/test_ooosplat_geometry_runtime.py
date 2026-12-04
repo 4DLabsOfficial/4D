@@ -49,7 +49,7 @@ def test_probe_uses_clean_pycolmap_libraries_not_new_engine(runtime, tmp_path, m
 
     monkeypatch.setattr(runtime.subprocess, "run", probe)
     result = runtime.verify_geometry_runtime(
-        {"LD_LIBRARY_PATH": "/data1/axzt/toolchains/ooosplat-060/colmap/lib", "GPU": "0"},
+        {"LD_LIBRARY_PATH": "/data1/3dgs/toolchains/ooosplat-060/colmap/lib", "GPU": "0"},
         tmp_path,
     )
     assert result["entrypoint"] == str(python)

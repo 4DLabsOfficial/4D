@@ -4,7 +4,7 @@
 The following is the retained internal-release record, not a public download.
 
 SplatCapture-Cloud-1.6.34.apk:build74,93.53MiB,package
-com.guanzhen.splatcapture.cloud,same signature as older cloud releases and
+com.labs4d.splatcapture.cloud,same signature as older cloud releases and
 universal four-ABI build. ARCore supplies poses and bundled Depth Anything V2
 Small predicts depth for local fused point clouds. No platform depth,
 or sparse points. Original recording,gallery import,and platform reconstruction

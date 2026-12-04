@@ -30,10 +30,10 @@ from .stage4_process import write_json
 
 UPSTREAM_COMMIT = "c49963e61bf8636409db3af79422f724eec001c6"
 ENV_FILES = [
-    "/data/axzt/3dgs_app/config/stage4-release.env",
-    "/data/axzt/3dgs_app/config/stage5-overrides.env",
-    "/data1/axzt/3dgs_app/config/data1-storage.env",
-    "/data1/axzt/3dgs_app/config/mobile-local-web.env",
+    "/data/3dgs/3dgs_app/config/stage4-release.env",
+    "/data/3dgs/3dgs_app/config/stage5-overrides.env",
+    "/data1/3dgs/3dgs_app/config/data1-storage.env",
+    "/data1/3dgs/3dgs_app/config/mobile-local-web.env",
 ]
 
 
@@ -69,7 +69,7 @@ def experiment_settings(repo: Path, gpu: int = 4, *, online: bool = False) -> Se
     if gpu not in range(8):
         raise ValueError("only physical GPUs 0–7 are authorized")
     settings = Settings(_env_file=ENV_FILES)
-    if settings.data_root.resolve() != Path("/data1/axzt/3dgs_app"):
+    if settings.data_root.resolve() != Path("/data1/3dgs/3dgs_app"):
         raise RuntimeError("expected the existing App data1 storage root")
     settings.stage4_enabled = False
     settings.pin_pipeline_on_admission = False

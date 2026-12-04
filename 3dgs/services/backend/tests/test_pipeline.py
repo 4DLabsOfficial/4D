@@ -188,7 +188,7 @@ cp "$input" "$output"
     assert (data_root / "jobs" / ("b" * 32) / "preset.env").read_text().splitlines() == [
         "8",
         "10000",
-        "/data/axzt/conda_envs/hyworld2/bin/python",
+        "/data/3dgs/conda_envs/hyworld2/bin/python",
     ]
     assert (
         os.stat(source).st_ino

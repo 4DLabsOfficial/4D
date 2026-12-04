@@ -63,9 +63,9 @@ COLMAP registration about2m45s;multi-GPU training/merge about2minutes.
 
 ## Artifacts
 
-A100 root:/data/axzt/3dgs_experiments/scene-hybrid-912d-64f-0b05850/results/:
+A100 root:/data/3dgs/3dgs_experiments/scene-hybrid-912d-64f-0b05850/results/:
 model.ply,checkpoint.pt,real_worldmirror_refined.mp4,registered-camera-render.mp4,
-coverage.json. Local:/home/cgz/scene_hybrid_912d_48f_real180/ contains model.ply
+coverage.json. Local:/home/developer/scene_hybrid_912d_48f_real180/ contains model.ply
 and both videos. Triptych labels REAL|WORLDMIRROR|REAL+GSPLAT;trajectory orders
 all180 real cameras. PLY SHA256:
 e1a31be77991d62ec1f6e443db38576cedc0cccfd0296e2b00c6afaf0f6a1ef6.

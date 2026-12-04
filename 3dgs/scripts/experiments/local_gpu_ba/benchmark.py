@@ -19,10 +19,10 @@ import time
 SCRIPTS=Path(__file__).resolve().parents[2]
 REPO=SCRIPTS.parent
 sys.path[:0]=[str(SCRIPTS),str(SCRIPTS/'experiments/ooosplat080')]
-BASE=Path('/data1/axzt/3dgs_experiments/local_gpu_ba_307_20261115')
+BASE=Path('/data1/3dgs/3dgs_experiments/local_gpu_ba_307_20261115')
 SOURCE=BASE/'original-307.mp4'
 SOURCE_SHA='0c9c0b3b491c0491bf95cce2b07db05d398350e6c6579c82ea6c8425367f5846'
-RELEASE=Path('/data1/axzt/projects/gsplat-sp-retrieval-release-20261115/3dgs')
+RELEASE=Path('/data1/3dgs/projects/gsplat-sp-retrieval-release-20261115/3dgs')
 
 
 def digest(path):
@@ -62,7 +62,7 @@ def online_environment(gpu):
     env.update(GPU=gpu,CUDA_VISIBLE_DEVICES=gpu,CUDA_DEVICE_ORDER='PCI_BUS_ID',
         OOOSPLAT_QUALITY='balanced',OOOSPLAT_COLMAP_BACKEND='ooosplat-060',
         OMP_NUM_THREADS='8',OPENBLAS_NUM_THREADS='1',
-        SPLAT_RUNTIME_RESOURCE_ROOT='/data1/axzt/3dgs_app/runtime-resources',
+        SPLAT_RUNTIME_RESOURCE_ROOT='/data1/3dgs/3dgs_app/runtime-resources',
         SPLAT_RUNTIME_SFM_SLOTS='2',SPLAT_RUNTIME_DOWNLOAD_SLOTS='2',
         SPLAT_RUNTIME_PRIORITY_NS=str(time.time_ns()),
         SPLAT_RUNTIME_TIMING_DB=str(BASE/'private-timing.db'))
@@ -170,7 +170,7 @@ def run_case(label):
     tick=time.monotonic();save(root/'started.json',{'time':time.time()})
     try:
         with (root/'pipeline.log').open('x') as f:
-            subprocess.run(['/data/axzt/conda_envs/gsplat-service/bin/python','-u',str(SCRIPTS/'ooosplat_pipeline.py'),
+            subprocess.run(['/data/3dgs/conda_envs/gsplat-service/bin/python','-u',str(SCRIPTS/'ooosplat_pipeline.py'),
                             str(SOURCE),str(job)],env=env,stdout=f,stderr=subprocess.STDOUT,check=True)
         pipeline_seconds=time.monotonic()-tick
         summary=json.loads((job/'summary.json').read_text());native=json.loads((job/'ooosplat-result.json').read_text())
@@ -188,7 +188,7 @@ def run_case(label):
         results=job/'results'
         export=time.monotonic()
         with (root/'sog-export.log').open('x') as f:
-            subprocess.run(['/data/axzt/conda_envs/gsplat-service/bin/python',str(SCRIPTS/'ooosplat_sog.py'),
+            subprocess.run(['/data/3dgs/conda_envs/gsplat-service/bin/python',str(SCRIPTS/'ooosplat_sog.py'),
                             '--no-tty','--overwrite','--gpu','0',str(results/'model.ply'),str(results/'model.sog')],
                            env=env,stdout=f,stderr=subprocess.STDOUT,check=True)
         sog_seconds=time.monotonic()-export

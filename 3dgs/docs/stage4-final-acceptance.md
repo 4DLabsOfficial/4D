@@ -52,7 +52,7 @@ overlap, dependency, or oldest-ready violation; training starts were monotonic.
 - Android build,six unit tests,lint,signature,emulator upgrade/native picker
   passed. Native two-image ZIP/TUS ready and301-image full reconstruction were
   verified, not per-device/4GB-upload certification.
-- Package /home/cgz/SplatCapture-stage4-1.3.1.apk,code16,SHA256
+- Package /home/developer/SplatCapture-stage4-1.3.1.apk,code16,SHA256
   4bd4a4604ee9d169408f962b4033156b5e9c3576d5273fc0a67ad4d4161aabbc;
   old package retained. HTTP/debug research package, not secure production release.
 - After draining, only coordinator206910 ->1251171 reloaded. Source/heartbeat/
@@ -62,11 +62,11 @@ overlap, dependency, or oldest-ready violation; training starts were monotonic.
 -54 online timing records passed; no active reconstruction. Local collector
   exited0 after full artifact checks.
 
-Local delivery root /home/cgz/stage4_online_benchmark_20260926/: FINAL_REPORT.md,
+Local delivery root /home/developer/stage4_online_benchmark_20260926/: FINAL_REPORT.md,
 latest-results.md/csv,preview-index.html,visual-review.md,
 image-alignment-regression-results.md,completion-audit.md,deliverable-audit.json,
 scheduler-audit.json,coordinator-reload-final.json,and53 verified-previews/<job>/.
-Remote audit /data/axzt/3dgs_experiments/benchmark_expansion_20260926/; artifacts
-/data/axzt/3dgs_app/jobs/<job>/results/. App/API ingress unchanged.
+Remote audit /data/3dgs/3dgs_experiments/benchmark_expansion_20260926/; artifacts
+/data/3dgs/3dgs_app/jobs/<job>/results/. App/API ingress unchanged.
 Further quality research must be separate from this sealed batch; more
 WorldMirror inputs were not proven to generally improve quality.

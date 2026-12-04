@@ -29,10 +29,10 @@ async function photoArchive(count) {
 const enoughPhotos = cloud ? await photoArchive(photoMinimum) : "";
 const tooFewPhotos = cloud ? await photoArchive(photoMinimum - 1) : "";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), cloud ? "../apps/mobile/dist" : "../apps/mobile-local/dist");
-const api = "http://47.100.214.203:7080/gsplat";
+const api = "http://192.0.2.10:7080/gsplat";
 const sessionKey = cloud ? "splat-capture-platform-session-v2" : "gsplat-capture-session-v1";
 const session = cloud
-  ? { platformBaseUrl: "https://neux-omnidata.neuvision.cn/api", orchestratorBaseUrl: api, username: "layout-test", token: "not-a-real-token", platformApiMode: "platform", customerId: 9 }
+  ? { platformBaseUrl: "https://platform.example.invalid/api", orchestratorBaseUrl: api, username: "layout-test", token: "not-a-real-token", platformApiMode: "platform", customerId: 9 }
   : { baseUrl: api, username: "layout-test", token: "not-a-real-token" };
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const profile = await mkdtemp(join(tmpdir(), "splatcapture-layout-"));
@@ -290,7 +290,7 @@ try {
               let data;
               if (path === '/api/v1/uploads' || path.endsWith('/complete')) {
                 data = {id:'upload-fixture', status: path.endsWith('/complete') ? 'ready' : 'created', received_bytes:0,
-                  tus_endpoint:'http://47.100.214.203:7080/gsplat/files/', tus_metadata:{}, size_bytes:2048};
+                  tus_endpoint:'http://192.0.2.10:7080/gsplat/files/', tus_metadata:{}, size_bytes:2048};
               } else if (path === '/api/v1/jobs' && options.method === 'POST') {
                 window.mockLocalJob = data = {id:'job-fixture', upload_id:'upload-fixture', preset:'reconstruction',
                   quality:options.data.quality, orientation:options.data.orientation, status:'queued', stage:'queued',
@@ -362,7 +362,7 @@ try {
         window.fetch = async (url, init = {}) => {
           const parsed = new URL(url);
           const path = parsed.pathname;
-          if (parsed.origin !== "https://neux-omnidata.neuvision.cn") {
+          if (parsed.origin !== "https://platform.example.invalid") {
             throw new Error("Cloud must not depend on the unavailable public algorithm entry");
           }
           window.mockCloudCalls.push({ url: String(url), method: init.method || "GET", body: init.body });
@@ -414,7 +414,7 @@ try {
       ]);
       const upload = calls.find(call => call.native === "uploadCaptureMultipart").options;
       assert.equal(upload.path, "/mock/guided-captures/" + sourceFileName);
-      assert.equal(upload.platformBaseUrl, "https://neux-omnidata.neuvision.cn/api");
+      assert.equal(upload.platformBaseUrl, "https://platform.example.invalid/api");
       assert.equal(upload.fileId, 301);
       const dataset = calls.find(call => call.url?.endsWith("/api/datasets") && call.method === "POST");
       assert.equal(JSON.parse(dataset.body).source_format, sourceFormat);
@@ -429,7 +429,7 @@ try {
       assert.equal(dispatches.length, 1, "The platform must dispatch once after the resumed upload");
       assert.deepEqual(JSON.parse(dispatches[0].body), {}, "All source types dispatch the documented standard default");
       assert.equal(calls.some(call => /\/api\/files\/\d+\/download$/.test(call.url ?? "")), false, "Source download is not a dispatch prerequisite");
-      assert.equal(dispatches[0].url, "https://neux-omnidata.neuvision.cn/api/datasets/201/upload-complete");
+      assert.equal(dispatches[0].url, "https://platform.example.invalid/api/datasets/201/upload-complete");
       assert.equal(calls.some(call => call.url?.endsWith("/quality") || call.url?.endsWith("/processing-job")), false, "No public preregistration or legacy algorithm bridge");
       assert.equal(await evaluate("localStorage.getItem('splat-capture-platform-pending-v2')"), null);
       assert.equal(await evaluate("Boolean(document.querySelector('.inline-error'))"), false);
@@ -451,7 +451,7 @@ try {
           created_at: "2026-10-08T00:00:00Z" }));
         window.fetch = async (value, init = {}) => {
           const url = new URL(String(value));
-          if (url.origin !== "https://neux-omnidata.neuvision.cn") throw new Error("Unexpected host");
+          if (url.origin !== "https://platform.example.invalid") throw new Error("Unexpected host");
           const method = init.method || "GET", path = url.pathname;
           window.cloudDeleteCalls.push({ path, method });
           let body, status = 200;
@@ -497,7 +497,7 @@ try {
         await waitFor("!document.querySelector('.cloud-delete-dialog').open");
       }
       assert.equal(await evaluate("cloudDeleteCalls.filter(c => c.method === 'DELETE').length"), 0, "Cancel is non-destructive");
-      await evaluate(`localStorage.setItem('splat-capture-platform-pending-v2', JSON.stringify({platformBaseUrl:'https://neux-omnidata.neuvision.cn/api', username:'layout-test', reservation:{dataset_id:5001}})); document.querySelector('[data-dataset-id="5001"] .job-delete').click();`);
+      await evaluate(`localStorage.setItem('splat-capture-platform-pending-v2', JSON.stringify({platformBaseUrl:'https://platform.example.invalid/api', username:'layout-test', reservation:{dataset_id:5001}})); document.querySelector('[data-dataset-id="5001"] .job-delete').click();`);
       await waitFor("document.querySelector('.cloud-delete-dialog').open");
       await evaluate("document.querySelector('.cloud-delete-confirm').click()");
       await waitFor("!document.querySelector('[data-dataset-id=\"5001\"]') && !document.querySelector('.cloud-delete-dialog').open");

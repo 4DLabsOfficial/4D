@@ -21,6 +21,6 @@ public class ExampleInstrumentedTest {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
-        assertEquals(com.guanzhen.splatcapture.BuildConfig.APPLICATION_ID, appContext.getPackageName());
+        assertEquals(com.labs4d.splatcapture.BuildConfig.APPLICATION_ID, appContext.getPackageName());
     }
 }

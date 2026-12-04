@@ -34,8 +34,8 @@ if [ "${1:-}" = --list ]; then
 fi
 
 for relative in "${owned_paths[@]}"; do
-    source_path="/data/axzt/$relative"
-    target_path="/data1/axzt/$relative"
+    source_path="/data/3dgs/$relative"
+    target_path="/data1/3dgs/$relative"
     if [ -L "$source_path" ]; then
         if [ "$(realpath -- "$source_path")" != "$target_path" ]; then
             echo "Unexpected source symlink: $source_path" >&2
@@ -47,7 +47,7 @@ for relative in "${owned_paths[@]}"; do
         echo "Skipping missing owned directory: $source_path"
         continue
     fi
-    sudo -n install -d -m 0750 -o axzt -g axzt "$(dirname -- "$target_path")"
+    sudo -n install -d -m 0750 -o developer -g developer "$(dirname -- "$target_path")"
     echo "Copying $source_path -> $target_path"
     sudo -n rsync -aH --numeric-ids --stats "$source_path/" "$target_path/"
 done

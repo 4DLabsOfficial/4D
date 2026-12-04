@@ -4,16 +4,16 @@ After=network.target
 
 [Service]
 Type=simple
-User=axzt
-WorkingDirectory=/data/axzt/projects/gsplat-stage5-ooosplat-hq
-EnvironmentFile=/data/axzt/3dgs_app/config/stage4-release.env
-EnvironmentFile=/data/axzt/3dgs_app/config/stage5-overrides.env
-EnvironmentFile=/data1/axzt/3dgs_app/config/data1-storage.env
-EnvironmentFile=/data1/axzt/3dgs_app/config/mobile-local-web.env
-Environment=PYTHONPATH=/data/axzt/projects/gsplat-stage5-ooosplat-hq/services/backend/src
+User=developer
+WorkingDirectory=/data/3dgs/projects/gsplat-stage5-ooosplat-hq
+EnvironmentFile=/data/3dgs/3dgs_app/config/stage4-release.env
+EnvironmentFile=/data/3dgs/3dgs_app/config/stage5-overrides.env
+EnvironmentFile=/data1/3dgs/3dgs_app/config/data1-storage.env
+EnvironmentFile=/data1/3dgs/3dgs_app/config/mobile-local-web.env
+Environment=PYTHONPATH=/data/3dgs/projects/gsplat-stage5-ooosplat-hq/services/backend/src
 Environment=PYTHONUNBUFFERED=1
 Environment=XDG_RUNTIME_DIR=/run/user/1000
-ExecStart=/usr/bin/env PYTHONPATH=/data/axzt/projects/gsplat-stage5-ooosplat-hq/services/backend/src /data/axzt/conda_envs/gsplat-service/bin/python -m gsplat_service.ooosplat_pool pool --repo /data/axzt/projects/gsplat-stage5-ooosplat-hq --gpus 0,1,2,3,4,5
+ExecStart=/usr/bin/env PYTHONPATH=/data/3dgs/projects/gsplat-stage5-ooosplat-hq/services/backend/src /data/3dgs/conda_envs/gsplat-service/bin/python -m gsplat_service.ooosplat_pool pool --repo /data/3dgs/projects/gsplat-stage5-ooosplat-hq --gpus 0,1,2,3,4,5
 Restart=on-failure
 RestartSec=5
 KillMode=control-group

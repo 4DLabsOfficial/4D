@@ -51,7 +51,7 @@ def main():
             subprocess.run([
                 "systemd-run", "--user", f"--unit={tus_name}", "--service-type=exec",
                 "--property=Restart=on-failure", "--property=RestartSec=3", "--property=UMask=0077",
-                "/data/axzt/tools/tusd/tusd", "-host", "127.0.0.1", "-port", "11080",
+                "/data/3dgs/tools/tusd/tusd", "-host", "127.0.0.1", "-port", "11080",
                 "-base-path", "/uploads/files/", "-upload-dir", str(settings.upload_dir),
                 "-max-size", str(settings.max_upload_bytes), "-disable-download",
                 "-hooks-http", f"{settings.public_base_url}/internal/tus/hooks?secret={settings.hook_secret}",

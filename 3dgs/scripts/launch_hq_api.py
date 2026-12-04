@@ -18,15 +18,15 @@ def main():
     args = parser.parse_args()
     settings = Settings(
         _env_file=[
-            "/data/axzt/3dgs_app/config/stage4-release.env",
-            "/data/axzt/3dgs_app/config/stage5-overrides.env",
-            "/data1/axzt/3dgs_app/config/data1-storage.env",
-            "/data1/axzt/3dgs_app/config/mobile-local-web.env",
+            "/data/3dgs/3dgs_app/config/stage4-release.env",
+            "/data/3dgs/3dgs_app/config/stage5-overrides.env",
+            "/data1/3dgs/3dgs_app/config/data1-storage.env",
+            "/data1/3dgs/3dgs_app/config/mobile-local-web.env",
         ]
     )
     if not settings.stage4_enabled or settings.reconstruction_variant != "stage5":
         raise RuntimeError("expected existing Stage5 FIFO coordinator")
-    if settings.data_root.resolve() != Path("/data1/axzt/3dgs_app"):
+    if settings.data_root.resolve() != Path("/data1/3dgs/3dgs_app"):
         raise RuntimeError("unexpected shared App storage root")
     settings.pin_pipeline_on_admission = True
     settings.scene_quality_profile = "ooosplat-hq"

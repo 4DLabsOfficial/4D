@@ -125,7 +125,7 @@ class RecaptureSettings:
     driver: Path
     engine_dir: Path
     token: str = field(repr=False)
-    gpu_locks: Path = Path("/data1/axzt/3dgs_app/stage5/gpu-locks")
+    gpu_locks: Path = Path("/data1/3dgs/3dgs_app/stage5/gpu-locks")
     gpus: tuple[int, ...] = (0, 1, 2, 3, 4, 5, 6, 7)
     workers: int = 1
     max_upload_bytes: int = 32 * 1024**3

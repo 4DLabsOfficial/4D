@@ -3,7 +3,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 const externalServerUrl = process.env.CAPACITOR_SERVER_URL?.trim();
 
 const config: CapacitorConfig = {
-  appId: "com.guanzhen.splatcapture.local",
+  appId: "com.labs4d.splatcapture.local",
   appName: "SplatCapture Local",
   webDir: "dist",
   server: externalServerUrl

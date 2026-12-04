@@ -4,9 +4,9 @@
   "software_commit": "a3081ad94a70dc6f6d896da332e277613cfe7359",
   "deployed_service_commit": "858f96a88a9ae7627fb03d20b25031bb389c7f5e",
   "input": {
-    "filename": "1746763300.mp4",
-    "source_path": "/data/axzt/3dgs_compare/wechat_20260914_224303_661_full263_10k/source/1746763300.mp4",
-    "job_path": "/data/axzt/3dgs_app/jobs/a579c64fec544a19bad977ef5e7497ce/source/input.mp4",
+    "filename": "sample-video.mp4",
+    "source_path": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/source/sample-video.mp4",
+    "job_path": "/data/3dgs/3dgs_app/jobs/a579c64fec544a19bad977ef5e7497ce/source/input.mp4",
     "sha256": "29616fd0a4ae604595d9b77d422843131fd9768de528ef55c08db7162a4ca32d",
     "bytes": 9342006,
     "duration_seconds": 32.940479,
@@ -134,10 +134,10 @@
     "browser_preview_duration_seconds": 31.625,
     "browser_preview_decode_error": null,
     "android_debug_apk": {
-      "path": "/home/cgz/SplatCapture-debug.apk",
+      "path": "/home/developer/SplatCapture-debug.apk",
       "bytes": 6591184,
       "sha256": "f07720c6c55717523b4455f2a14099e55e4e853bd6c77bf88476febef6b18694",
-      "remote_server_url": "http://47.100.214.203:7080/gsplat/app/",
+      "remote_server_url": "http://192.0.2.10:7080/gsplat/app/",
       "debuggable": true,
       "cleartext_debug_only": true,
       "physical_device_attached": false
@@ -182,8 +182,8 @@
   "network_boundary": {
     "api_listen": "127.0.0.1:8765",
     "tusd_listen": "127.0.0.1:1080",
-    "public_research_base_url": "http://47.100.214.203:7080/gsplat",
-    "public_mobile_web_url": "http://47.100.214.203:7080/gsplat/app/",
+    "public_research_base_url": "http://192.0.2.10:7080/gsplat",
+    "public_mobile_web_url": "http://192.0.2.10:7080/gsplat/app/",
     "public_phone_access_ready": true,
     "public_debug_access_ready": true,
     "same_origin_web_app": true,

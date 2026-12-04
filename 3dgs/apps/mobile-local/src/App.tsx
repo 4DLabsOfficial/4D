@@ -65,7 +65,7 @@ import { JobProgressBar, JobProgressDetail, STAGE_LABELS } from "./components/Jo
 const SESSION_KEY = "gsplat-capture-session-v1";
 const PENDING_UPLOAD_KEY = "gsplat-capture-pending-upload-v1";
 const DEFAULT_API = (
-  import.meta.env.VITE_API_BASE_URL || "http://47.100.214.203:7080/gsplat"
+  import.meta.env.VITE_API_BASE_URL || "http://192.0.2.10:7080/gsplat"
 ).replace(/\/+$/, "");
 const TERMINAL = new Set(["completed", "failed", "cancelled"]);
 const GaussianViewer = lazy(() =>

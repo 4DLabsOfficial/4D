@@ -80,14 +80,14 @@ Install assets using `prepare_indoor_lightglue.py`, requiring a new isolated run
 Standalone `run_indoor_experiment.sh` fixes experiment/standard presets and acquires the same GPU locks:
 
 ```bash
-mkdir -p /data1/axzt/3dgs_app/api-tests/new_indoor_job
+mkdir -p /data1/3dgs/3dgs_app/api-tests/new_indoor_job
 GPU=1 bash scripts/run_indoor_experiment.sh \
-  /data1/axzt/3dgs_app/inputs/new_indoor.mp4 \
-  /data1/axzt/3dgs_app/api-tests/new_indoor_job
+  /data1/3dgs/3dgs_app/inputs/new_indoor.mp4 \
+  /data1/3dgs/3dgs_app/api-tests/new_indoor_job
 ```
 
 This command is only for isolated tests after input confirmation; it neither registers an App queue job nor replaces live tasks.
-Source/weights are pinned under `/data1/axzt/toolchains/indoor-lightglue-eb42fee2`.
+Source/weights are pinned under `/data1/3dgs/toolchains/indoor-lightglue-eb42fee2`.
 
 ### Validation scope for this round
 

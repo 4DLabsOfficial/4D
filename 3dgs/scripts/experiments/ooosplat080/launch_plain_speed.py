@@ -46,7 +46,7 @@ def main():
                  '--setenv=CUDA_DEVICE_ORDER=PCI_BUS_ID','--setenv=OPENBLAS_NUM_THREADS=1',
                  '--setenv=OMP_NUM_THREADS=8','--setenv=OMP_THREAD_LIMIT=32',
                  '--setenv='+VARIABLE+'='+PROFILE,
-                 '/data/axzt/venvs/worldmirror-refine/bin/python',*argv]
+                 '/data/3dgs/venvs/worldmirror-refine/bin/python',*argv]
         subprocess.run(command,env=env,check=True,timeout=30)
         raw=subprocess.check_output(['systemctl','--user','show',unit,'-p','MainPID','-p','InvocationID',
                                      '-p','ActiveState','-p','CPUQuotaPerSecUSec'],env=env,text=True)
@@ -58,7 +58,7 @@ def main():
         source=EXPERIMENTS/f'task{case}_plain_full_v5_20261114'
         prepunit=f'splat-task{case}-plain-speed-preparation-v5-20261114.service'
         prep=start(prepunit,[str(code/'cold_video_prepare.py'),'--original-job',
-            '/data1/axzt/3dgs_app/jobs/'+native,'--output',str(source),'--gpu',str(gpu),
+            '/data1/3dgs/3dgs_app/jobs/'+native,'--output',str(source),'--gpu',str(gpu),
             '--runtime-repo',str(runtime)],gpu,18000)
         for _ in range(200):
             if source.is_dir():break

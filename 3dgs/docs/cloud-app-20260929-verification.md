@@ -41,8 +41,8 @@ locally. They establish neither reconstruction quality nor full-file integrity. 
 
 ## Client delivery and test scope (historical1.3.5 acceptance)
 
-- Cloud installer: `/home/cgz/SplatCapture-Cloud.apk`.
-- Package: `com.guanzhen.splatcapture.cloud`; version `1.3.5-cloud-api`, versionCode20.
+- Cloud installer: `/home/developer/SplatCapture-Cloud.apk`.
+- Package: `com.labs4d.splatcapture.cloud`; version `1.3.5-cloud-api`, versionCode20.
 - Signature matches the original cloud package, supporting in-place installation.
 - SHA-256：`41d2cd05d47ef10848955d22838a6049d2d3f1c17b277ad3e8c507b3fd6fdaac`。
 - Local installer unchanged; old cloud installer moved to recoverable local trash.
@@ -83,7 +83,7 @@ Viewer tests used temporary loopback media transport to simulate native cache; t
 from the real source video. These do not replace physical Android network,
 hardware-decoder, or plugin acceptance; no physical phone was connected locally.
 
-- Latest installer at this step: `/home/cgz/SplatCapture-Cloud.apk`.
+- Latest installer at this step: `/home/developer/SplatCapture-Cloud.apk`.
 - Version `1.3.6-cloud-ui`; versionCode21; original package/signature unchanged.
 - SHA-256：`e8b23025e1b2e84312759e1432c3a4741e57944fd4bba04eabe25d4c5fd24ded`。
 - Local package unchanged; old cloud package moved to recoverable trash.
@@ -114,7 +114,7 @@ UI regression fixtures, not real task-quality metrics. Physical-phone networking
 
 ### Real-platform extended-metric acceptance: passed
 
-On2026-09-29, real phone video `/home/cgz/1746763300.mp4` completed a new cloud
+On2026-09-29, real phone video `/home/developer/sample-video.mp4` completed a new cloud
 App pipeline:32.941 seconds,9,342,006 bytes. An initial historical-video attempt was correctly rejected by platform
 `DUPLICATE_VIDEO_MD5`, without rerunning algorithms. The owned Task32 was retained/reused,
 with the different original video above, without bypassing deduplication or re-encoding fake new input.
@@ -192,7 +192,7 @@ real metrics, full SOG, and preview video loaded; cloud/local metric areas for t
 had identical DOM/computed styles at all three widths. No reupload, retraining, or creation,
 modification, or deletion of cloud data. Physical Android acceptance still requires user installation.
 
-- Latest cloud package: `/home/cgz/SplatCapture-Cloud.apk`.
+- Latest cloud package: `/home/developer/SplatCapture-Cloud.apk`.
 - Version `1.3.8-cloud-identical`; versionCode23; original package/signature unchanged.
 - SHA-256：`88ae9e2c894425da2d85e5445d6a557244ff05406d6da37051d851faff095682`。
 - Local package remains1.3.4, SHA-256

@@ -9,13 +9,13 @@ fi
 
 VIDEO="$(realpath -- "$1")"
 COMPLETED_JOB_ID="$2"
-PUBLIC_ROOT="${PUBLIC_ROOT:-http://47.100.214.203:7080}"
+PUBLIC_ROOT="${PUBLIC_ROOT:-http://192.0.2.10:7080}"
 API_ROOT="${API_ROOT:-${PUBLIC_ROOT%/}/gsplat}"
 TUS_ROOT="${TUS_ROOT:-${PUBLIC_ROOT%/}/uploads/files/}"
 INTERNAL_API="${INTERNAL_API:-http://127.0.0.1:8765}"
-SERVICE_CONFIG="${SERVICE_CONFIG:-/data/axzt/3dgs_app/config/service.env}"
+SERVICE_CONFIG="${SERVICE_CONFIG:-/data/3dgs/3dgs_app/config/service.env}"
 ORIGIN="${ORIGIN:-https://localhost}"
-TEMP_ROOT="${TEMP_ROOT:-/data/axzt/3dgs_app/tmp}"
+TEMP_ROOT="${TEMP_ROOT:-/data/3dgs/3dgs_app/tmp}"
 
 for command in curl ffmpeg jq sha256sum; do
     if ! command -v "$command" >/dev/null; then
@@ -153,7 +153,7 @@ for attempt in $(seq 1 20); do
     sleep 1
 done
 [ "$upload_status" = terminated ]
-[ ! -e "/data/axzt/3dgs_app/uploads/$upload_id" ]
+[ ! -e "/data/3dgs/3dgs_app/uploads/$upload_id" ]
 
 job="$("${curl_base[@]}" -f "$API_ROOT/api/v1/jobs/$COMPLETED_JOB_ID" "${auth[@]}" -H "Origin: $ORIGIN")"
 [ "$(jq -r .status <<<"$job")" = completed ]

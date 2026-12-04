@@ -99,7 +99,7 @@ Validation record, 2026-10-05:
   held-out metrics. Spot checks of final PLY renders at large-job 60/480/900 seconds and phone 4 seconds showed recognizable scenes/subjects;
   these are not all-free-view quality certification or proof that two-level SfM matches full-mapper quality.
 
-Audit directory: `/data1/axzt/3dgs_app/api-tests/20261005_ooosplat_large/`.
+Audit directory: `/data1/3dgs/3dgs_app/api-tests/20261005_ooosplat_large/`.
 Smoke tool: `scripts/ooosplat_two_level_smoke.py`; reruns must use new isolated output directories.
 
 Branch layout: current OOOSplat including this feature is `main`; old WorldMirror+SfM+gsplat

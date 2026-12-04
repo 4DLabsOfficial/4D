@@ -7,15 +7,15 @@ separate from `apps/mobile`, which is the HyperData cloud-storage client.
 Build the bundled APK with explicit endpoints:
 
 ```bash
-VITE_API_BASE_URL=http://47.100.214.203:7080/gsplat \
-VITE_TUS_ENDPOINT=http://47.100.214.203:7080/uploads/files \
+VITE_API_BASE_URL=http://192.0.2.10:7080/gsplat \
+VITE_TUS_ENDPOINT=http://192.0.2.10:7080/uploads/files \
 npm run cap:sync
 
 cd android
 ./gradlew testDebugUnitTest lintDebug assembleDebug
 ```
 
-The Android application id is `com.guanzhen.splatcapture.local`, so it can be
+The Android application id is `com.labs4d.splatcapture.local`, so it can be
 installed alongside the cloud client.
 
 On Android, both gallery-selected videos and guided recordings are copied into

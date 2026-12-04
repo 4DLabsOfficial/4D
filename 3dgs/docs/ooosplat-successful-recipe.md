@@ -5,13 +5,13 @@
 The first successful result imported into the App was `81d1571430214f45b129e3904edeaf93`:
 90 original RGBA images, COLMAP 90/90 registration, 10,897 sparse points, and 214,151 Brush Gaussians.
 Standalone experiment directory:
-`/data1/axzt/3dgs_experiments/photos90_ooosplat_original_20261004`。
+`/data1/3dgs/3dgs_experiments/photos90_ooosplat_original_20261004`。
 This result independently reproduced original-image/OOOSplat parameters. It must not be described as having already
 run from scratch through the complete upstream CLI and upload API at that time.
 
 ## Restored execution environment
 
-- COLMAP：`/data/axzt/toolchains/colmap4-ceres-cudss/prefix/bin/colmap`。
+- COLMAP：`/data/3dgs/toolchains/colmap4-ceres-cudss/prefix/bin/colmap`。
 - Binary SHA256: `31cf33bbc17d03369c3c1378cd9e9ae18a1e27fbaad700c35c1b676cabc56de6`.
 - Dynamic-library order: native prefix/lib, native prefix/thirdparty, conda colmap4/lib,
   gsplat-ppisp/lib、gsplat-ppisp/targets/x86_64-linux/lib。
@@ -38,7 +38,7 @@ Use the three retained successful commands and original90 images to extract/matc
 - SIMPLE_RADIAL focal length 27,357.756 px, distortion coefficient 0.4547976.
 - Native PyCOLMAP `has_bogus_params(.1, 10, 1)` returned false.
 - No old features, matches, 3D points, or camera poses were reused.
-- Audit: `/data1/axzt/3dgs_experiments/ooosplat_success_recipe_retest_20261004/reproduction.json`.
+- Audit: `/data1/3dgs/3dgs_experiments/ooosplat_success_recipe_retest_20261004/reproduction.json`.
 
 This shows the restored configuration succeeded again on the same difficult input. One reproduction does not guarantee full registration on every scene,
 or prove binary differences were the sole cause of the earlier3/90 result: conda42 had also previously achieved90/90,
@@ -120,6 +120,6 @@ PLY/SOG/MP4 Range requests returned206 with first4096 bytes matching local files
 Original Stage5 baseline, App/API cloud contracts, GPUs6/7, and NeuxScan were unchanged; no new APK required.
 This validates two complete repeats on the same data, not a guarantee that every new scene initializes successfully.
 
-A100 audit directory: `/data1/axzt/3dgs_app/api-tests/20261004_ooosplat_full/`
+A100 audit directory: `/data1/3dgs/3dgs_app/api-tests/20261004_ooosplat_full/`
 with `seed42-full-api` and `seed42-full-api-repeat`. Reports and all three artifacts were downloaded locally
-under same-named directories in `/home/cgz/3dgs_api_tests/20261004_ooosplat_full/`.
+under same-named directories in `/home/developer/3dgs_api_tests/20261004_ooosplat_full/`.

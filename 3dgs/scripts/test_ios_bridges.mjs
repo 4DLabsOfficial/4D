@@ -103,7 +103,7 @@ for (const app of applications) {
 for (const app of applications) {
   const id = app === "mobile" ? "cloud" : "local";
   const configuration = JSON.parse(await read(`apps/${app}/ios/App/App/capacitor.config.json`));
-  assert.equal(configuration.appId, `com.guanzhen.splatcapture.${id}`);
+  assert.equal(configuration.appId, `com.labs4d.splatcapture.${id}`);
   assert.equal(configuration.server.url, undefined, "Release must bundle the UI, not depend on a dev web server");
   for (const plugin of ["GuidedCapturePlugin", "PreviewCachePlugin", "CloudResultsPlugin"]) assert(configuration.packageClassList.includes(plugin));
   const plist = await read(`apps/${app}/ios/App/App/Info.plist`);
@@ -111,7 +111,7 @@ for (const app of applications) {
   const packageSwift = await read(`apps/${app}/ios/App/CapApp-SPM/Package.swift`);
   assert(packageSwift.includes('.product(name: "SplatCaptureNative"'));
   const bundle = await read(`apps/${app}/ios/App/App.xcodeproj/project.pbxproj`);
-  assert(bundle.includes(`PRODUCT_BUNDLE_IDENTIFIER = com.guanzhen.splatcapture.${id};`));
+  assert(bundle.includes(`PRODUCT_BUNDLE_IDENTIFIER = com.labs4d.splatcapture.${id};`));
 }
 
 console.log(`${cloudOnly ? "Cloud iOS target" : "Two independent iOS targets"}, bundled UI, permission declarations and native plugin registration PASS`);
@@ -122,7 +122,7 @@ console.log(`${cloudOnly ? "Cloud iOS target" : "Two independent iOS targets"}, 
   assert(swift.includes('CAPPluginMethod(name: "selectImageArchive"'));
   assert(!swift.includes("Image dataset upload is not available in this build."), "Cloud image selectors must not reject their own bundle ID");
   if (!cloudOnly) {
-    const android = await read("apps/mobile/android/app/src/main/java/com/guanzhen/splatcapture/GuidedCapturePlugin.java");
+    const android = await read("apps/mobile/android/app/src/main/java/com/labs4d/splatcapture/GuidedCapturePlugin.java");
     for (const method of ["selectImages", "selectImageArchive", "archiveSelected", "imagesSelected"]) {
       assert(android.includes(`void ${method}(`), "Cloud Android must implement " + method);
     }

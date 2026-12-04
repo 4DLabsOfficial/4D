@@ -17,7 +17,7 @@ from ooosplat_geometry_runtime import (
 
 def main() -> None:
     repository = Path(__file__).resolve().parents[1]
-    if not repository.is_relative_to(Path("/data1/axzt/projects")):
+    if not repository.is_relative_to(Path("/data1/3dgs/projects")):
         raise ValueError("A100 geometry environment must be installed in a data1 project worktree")
     target = repository / ".venv/geometry"
     environment = geometry_environment(os.environ.copy())
@@ -28,7 +28,7 @@ def main() -> None:
         # Fail on incomplete/incompatible existing installations; never overwrite them.
         print(verify_geometry_runtime(environment, repository))
         return
-    base = Path("/data/axzt/toolchains/colmap4-ceres-cudss/venv/bin/python")
+    base = Path("/data/3dgs/toolchains/colmap4-ceres-cudss/venv/bin/python")
     if not base.is_file():
         raise RuntimeError("the installed native PyCOLMAP base environment is missing")
     subprocess.run([str(base), "-m", "venv", "--system-site-packages", str(target)],

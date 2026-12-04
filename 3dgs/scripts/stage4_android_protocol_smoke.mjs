@@ -6,8 +6,8 @@ import { execFileSync } from "node:child_process";
 const env = { ...process.env };
 for (const name of ["HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"]) delete env[name];
 const credentials = JSON.parse(execFileSync("ssh", [
-  "-o", "ControlPath=/tmp/cgz-a100-benchmark-%C", "a100",
-  "PYTHONPATH=/data/axzt/projects/gsplat-ppisp-pipeline-stage4/services/backend/src /data/axzt/conda_envs/gsplat-service/bin/python -c 'import json; from gsplat_service.config import Settings; s=Settings(_env_file=\"/data/axzt/3dgs_stage4_validation_20260926/config/service.env\"); assert s.stage4_enabled and s.port==18765; print(json.dumps(dict(username=s.admin_username,password=s.admin_password)))'",
+  "-o", "ControlPath=/tmp/developer-a100-benchmark-%C", "a100",
+  "PYTHONPATH=/data/3dgs/projects/gsplat-ppisp-pipeline-stage4/services/backend/src /data/3dgs/conda_envs/gsplat-service/bin/python -c 'import json; from gsplat_service.config import Settings; s=Settings(_env_file=\"/data/3dgs/3dgs_stage4_validation_20260926/config/service.env\"); assert s.stage4_enabled and s.port==18765; print(json.dumps(dict(username=s.admin_username,password=s.admin_password)))'",
 ], { env, encoding: "utf8" }));
 const pages = await (await fetch("http://127.0.0.1:19224/json")).json();
 const page = pages.find(p => p.url === "http://localhost/");

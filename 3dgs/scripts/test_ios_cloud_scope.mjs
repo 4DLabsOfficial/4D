@@ -40,7 +40,7 @@ assert(!script.includes("apps/mobile-local"));
 assert(script.includes("CODE_SIGNING_ALLOWED=NO"));
 assert(script.includes("--cloud-only"));
 const config = JSON.parse(await readFile(resolve(root, "apps/mobile/ios/App/App/capacitor.config.json"), "utf8"));
-assert.equal(config.appId, "com.guanzhen.splatcapture.cloud");
+assert.equal(config.appId, "com.labs4d.splatcapture.cloud");
 assert.equal(config.server?.url, undefined);
 console.log(JSON.stringify({ result: "PASS", cloud_only: true, relative_imports: checked, identical_presentations: parity,
   local_app_builds: 0, platform_writes: 0, device_signing_verified: false }));

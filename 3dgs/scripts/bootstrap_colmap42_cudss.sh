@@ -10,7 +10,7 @@ REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 # shellcheck source=../pins.env
 source "$REPO_ROOT/pins.env"
 
-DATA_ROOT="${DATA_ROOT:-/data/axzt}"
+DATA_ROOT="${DATA_ROOT:-/data/3dgs}"
 TOOLCHAIN_ROOT="${COLMAP42_CUDSS_ROOT:-$DATA_ROOT/toolchains/colmap4-ceres-cudss}"
 PREFIX="$TOOLCHAIN_ROOT/prefix"
 VENV="$TOOLCHAIN_ROOT/venv"
@@ -21,7 +21,7 @@ BUILD_DEPENDENCY_PREFIX="$TOOLCHAIN_ROOT/build-deps"
 CUDA_PREFIX="${CUDA_PREFIX:-$DATA_ROOT/conda_envs/gsplat-ppisp}"
 DEPENDENCY_PREFIX="${COLMAP42_DEPENDENCY_PREFIX:-$DATA_ROOT/conda_envs/colmap4}"
 BOOTSTRAP_PYTHON="${BOOTSTRAP_PYTHON:-$DATA_ROOT/venvs/pycolmap-cuda12-4.2/bin/python}"
-CONDA_EXE="${CONDA_EXE:-/home/axzt/miniconda3/bin/conda}"
+CONDA_EXE="${CONDA_EXE:-/home/developer/miniconda3/bin/conda}"
 BUILD_JOBS="${BUILD_JOBS:-16}"
 
 case "$TOOLCHAIN_ROOT" in

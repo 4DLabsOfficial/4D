@@ -27,9 +27,9 @@ from ooosplat_routing import PROFILE_VARIABLE as PROCESSING_VARIABLE
 
 PROFILE_VARIABLE = "OOOSPLAT_LARGE_DATASET_PROFILE"
 PROFILE = "stage5-two-level-500-v1"
-PYCOLMAP = "/data/axzt/toolchains/colmap4-ceres-cudss/venv/bin/python"
-ANALYSIS_PYTHON = "/data/axzt/conda_envs/gsplat-ppisp/bin/python"
-PRELOAD = "/data/axzt/conda_envs/colmap4/lib/libcrypto.so.3"
+PYCOLMAP = "/data/3dgs/toolchains/colmap4-ceres-cudss/venv/bin/python"
+ANALYSIS_PYTHON = "/data/3dgs/conda_envs/gsplat-ppisp/bin/python"
+PRELOAD = "/data/3dgs/conda_envs/colmap4/lib/libcrypto.so.3"
 POLICY_FILE = "splatcapture-mapping.json"
 PHASE_MARKER = "@@SPLATCAPTURE_TWO_LEVEL_PHASE\t"
 PHASES = {
@@ -242,11 +242,11 @@ def run(policy: dict, binary: str, environment: dict[str, str]) -> None:
         # PyCOLMAP is only the existing model/database reader here. Its ABI
         # libraries must NOT be mixed into the new standalone COLMAP runtime.
         native["LD_LIBRARY_PATH"] = ":".join((
-            "/data/axzt/toolchains/colmap4-ceres-cudss/prefix/lib",
-            "/data/axzt/toolchains/colmap4-ceres-cudss/prefix/thirdparty",
-            "/data/axzt/conda_envs/colmap4/lib",
-            "/data/axzt/conda_envs/gsplat-ppisp/lib",
-            "/data/axzt/conda_envs/gsplat-ppisp/targets/x86_64-linux/lib",
+            "/data/3dgs/toolchains/colmap4-ceres-cudss/prefix/lib",
+            "/data/3dgs/toolchains/colmap4-ceres-cudss/prefix/thirdparty",
+            "/data/3dgs/conda_envs/colmap4/lib",
+            "/data/3dgs/conda_envs/gsplat-ppisp/lib",
+            "/data/3dgs/conda_envs/gsplat-ppisp/targets/x86_64-linux/lib",
         ))
         native["OOOSPLAT_BA_DATABASE"] = str(database)
     command = [

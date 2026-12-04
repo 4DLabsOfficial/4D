@@ -5,12 +5,12 @@ def roomPreviewAbis = providers.gradleProperty('splatRoomPreviewAbis').orElse('a
 def frameStageAbis = providers.gradleProperty('splatFrameStageAbis').orElse('arm64-v8a').get().split(',')
 
 android {
-    namespace = "com.guanzhen.splatcapture"
+    namespace = "com.labs4d.splatcapture"
     compileSdk = rootProject.ext.compileSdkVersion
     androidResources { noCompress += ['onnx'] }
     packaging { jniLibs { useLegacyPackaging true } }
     defaultConfig {
-        applicationId "com.guanzhen.splatcapture.cloud"
+        applicationId "com.labs4d.splatcapture.cloud"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 74

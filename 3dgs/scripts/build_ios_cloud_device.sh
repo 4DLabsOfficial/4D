@@ -25,7 +25,7 @@ xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
 app="$output_dir/device/Build/Products/Debug-iphoneos/App.app"
 [[ -d "$app" ]]
 find "$app" -name 'RoomDepth.mlmodelc' -type d -print -quit | grep -q .
-[[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" == com.guanzhen.splatcapture.cloud ]]
+[[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" == com.labs4d.splatcapture.cloud ]]
 codesign --verify --deep --strict --verbose=2 "$app"
 ditto -c -k --sequesterRsrc --keepParent "$app" "$output_dir/SplatCapture-Cloud.app.zip"
 mkdir -p "$output_dir/ipa/Payload"

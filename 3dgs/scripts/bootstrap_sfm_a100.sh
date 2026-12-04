@@ -6,8 +6,8 @@ REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 # shellcheck source=../pins.env
 source "$REPO_ROOT/pins.env"
 
-DATA_ROOT="${DATA_ROOT:-/data/axzt}"
-CONDA_ROOT="${CONDA_ROOT:-/home/axzt/miniconda3}"
+DATA_ROOT="${DATA_ROOT:-/data/3dgs}"
+CONDA_ROOT="${CONDA_ROOT:-/home/developer/miniconda3}"
 SFM_ENV_DIR="${SFM_ENV_DIR:-$DATA_ROOT/venvs/pycolmap-cuda12-4.2}"
 CACHE_ROOT="${CACHE_ROOT:-$DATA_ROOT/.cache/gsplat-ppisp}"
 VOCAB_TREE_PATH="${SFM_VOCAB_TREE_PATH:-$DATA_ROOT/models/COLMAP/$COLMAP_VOCAB_TREE_FILENAME}"

@@ -14,13 +14,13 @@ Job and output directory:
 
 ```text
 Job ID: ad2e627bbb0b4e32bb22fefbad0b5353
-/data/axzt/3dgs_stage_validation/e87492c.FaenIE/runtime/jobs/ad2e627bbb0b4e32bb22fefbad0b5353
+/data/3dgs/3dgs_stage_validation/e87492c.FaenIE/runtime/jobs/ad2e627bbb0b4e32bb22fefbad0b5353
 ```
 
 ## Input
 
 ```text
-File: 1746763300.mp4
+File: sample-video.mp4
 Size: 9,342,006 bytes
 SHA-256：29616fd0a4ae604595d9b77d422843131fd9768de528ef55c08db7162a4ca32d
 ```

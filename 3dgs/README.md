@@ -9,6 +9,28 @@ The architecture described here was updated on **2026-11-16**. Paths are relativ
 to `3dgs/`. Source synchronization, App distribution, and A100 service deployment
 are independent operations. Pushing documentation does not restart production.
 
+## External platform dependency
+
+**The current cloud App is not a standalone, ready-to-run application.** Its
+login, upload, task management, and cloud result retrieval workflows require an
+external data platform implementing the documented API contract. The public
+repository does not include that platform or hosted accounts.
+
+- Configure `VITE_PLATFORM_API_BASE_URL` in `apps/mobile/.env.local` to point to a
+  compatible platform deployment, and obtain credentials from its operator.
+- Configure the reconstruction service and storage integration required by that
+  platform. Replacing the example URL alone does not provide the missing APIs.
+- The 3DGS processing code also requires GPU drivers/runtime, reconstruction
+  tools, model assets, and service configuration. Building the App does not
+  install these dependencies.
+- A clean-machine, standalone capture-to-reconstruction workflow has not yet
+  been validated. Cloning this repository alone does not provide an operational
+  end-to-end system.
+
+See the [platform integration contract](docs/hyperdata-cloud-integration.md) and
+[deployment guide](infra/a100/README.md). Example endpoints are placeholders;
+replace them with your own authorized services.
+
 ## Features
 
 - Guided recording, original video selection, multiple photos, and image ZIPs.
@@ -151,7 +173,7 @@ is not lossless RAW or a complete system-camera replacement.
 The documented Android build passed unit/lint/signature checks. The iOS
 development build passed signature checks and installed on a registered iPhone
 12 with version readback; long recording, 4K, and multiple devices were not
-reaccepted. The documented iOS profile expired **2026-11-30 13:00:22 China time**.
+reaccepted. Historical development provisioning is not distributed.
 Other devices require registration/re-signing; forwarding an IPA is insufficient.
 
 - [Android installers/checksums](installers/android/README.md)
@@ -233,7 +255,7 @@ selection, matching, main-map, solver, and execution settings.
 PSNR/SSIM evaluate registered training views at maximum long edge 952, not held-out
 views. Inspect geometry, coverage, novel views, and trajectories alongside scores.
 The platform stores cloud sources/deliverables; A100 caches necessary projects
-under `/data1/axzt/3dgs_app`. Local-mode storage belongs to its service.
+under `/data1/3dgs/3dgs_app`. Local-mode storage belongs to its service.
 
 ## Runtime Configuration
 
@@ -293,11 +315,9 @@ reconstruction are separate acceptance levels.
 
 ## Repository and Security
 
-This delivery imports a `3dgs/` snapshot and required submodule configuration,
-not original commit history. Historical development used `Guanzhen-C/3dgs`
-main/stage/old; previous delivery synchronized mainline into `codeXFred/4D` and
-HyperX without overwriting unrelated code. Installers enter the repository only
-for explicit releases. Never commit signing keys, tokens, raw captures, results,
-or private sessions. Historical experiments are not current deployment commands;
-configuration snapshots, execution receipts, and live service settings prevail.
+This public snapshot includes reconstruction source and submodule declarations.
+Deployment endpoints and developer-specific paths are anonymized examples.
+Configure your own infrastructure, accounts, app identifiers, and signing setup.
+Never commit signing keys, tokens, raw captures, private results, or sessions.
+Historical experiments are not current deployment commands.
 See [third-party notices](THIRD_PARTY_NOTICES.md).

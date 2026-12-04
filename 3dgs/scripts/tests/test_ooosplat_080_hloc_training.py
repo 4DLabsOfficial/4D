@@ -66,6 +66,6 @@ def test_missing_native_argument_header_is_not_guessed(tmp_path):
 
 
 def test_arbitrary_production_or_unbound_source_not_allowed():
-    assert not module.allowed_control_source(Path('/data1/axzt/3dgs_app/jobs/not-a-job'),{})
-    assert not module.allowed_control_source(Path('/data1/axzt/3dgs_app/jobs'+'/'+'a'*32),{})
+    assert not module.allowed_control_source(Path('/data1/3dgs/3dgs_app/jobs/not-a-job'),{})
+    assert not module.allowed_control_source(Path('/data1/3dgs/3dgs_app/jobs'+'/'+'a'*32),{})
     assert not module.allowed_control_source(Path('/tmp/random'),{})

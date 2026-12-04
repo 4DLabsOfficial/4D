@@ -10,7 +10,7 @@ VIDEO="$(realpath -- "$1")"
 ORIENTATION="${2:-auto}"
 API_URL="${API_URL:-http://127.0.0.1:8765}"
 TUS_URL="${TUS_URL:-http://127.0.0.1:1080/uploads/files/}"
-SERVICE_CONFIG="${SERVICE_CONFIG:-/data/axzt/3dgs_app/config/service.env}"
+SERVICE_CONFIG="${SERVICE_CONFIG:-/data/3dgs/3dgs_app/config/service.env}"
 
 if [ ! -f "$VIDEO" ]; then
     echo "Video does not exist: $VIDEO" >&2

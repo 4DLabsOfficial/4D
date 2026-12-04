@@ -6,7 +6,7 @@ no training/evaluation images, algorithms, budgets, gates, or queues changed.
 ## PSNR/SSIM Are Not Independent Held-Out Results
 
 Actual training entry directory:
-`/data/axzt/projects/3dgs-deps/HunyuanWorld-Mirror/submodules/gsplat/examples/`.
+`/data/3dgs/projects/3dgs-deps/HunyuanWorld-Mirror/submodules/gsplat/examples/`.
 Both simple_trainer_worldmirror.py and simple_trainer.py import datasets.colmap.
 Deployed datasets/colmap.py sorts filenames; train uses every registered image
 (`self.indices = indices`), other splits use indices % test_every ==0 with
@@ -55,7 +55,7 @@ checksums, and API success cannot replace visual/geometric acceptance.
 - Unioned execution intervals; queue/stage waits separate. See
   [timing](stage4-processing-time.md).
 
-Local evidence root /home/cgz/stage4_online_benchmark_20260926/ contains
+Local evidence root /home/developer/stage4_online_benchmark_20260926/ contains
 visual-review.md, artifact-validation.json, reference-pose-audit.json, and
 verified-previews/<job_id>/. At this review not all49 inputs had finished;
 this is not complete quality acceptance.

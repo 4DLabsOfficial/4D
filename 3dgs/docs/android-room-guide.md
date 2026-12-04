@@ -48,7 +48,7 @@ on delivered Android1.6.8/code48 commit1489742 rather than old main/iOS prototyp
 
 - Backup branch backup/android-before-remy-20261113; tag android-pre-remy-20261113
   points to1489742.
-- Test package com.guanzhen.splatcapture.cloud.roomguide,1.6.10-roomguide-test/code50,
+- Test package com.labs4d.splatcapture.cloud.roomguide,1.6.10-roomguide-test/code50,
   launcher SplatCapture Room Guide Test, coexists with production.
 - Only roomguide flavor enables BuildConfig.REMY_ROOM_GUIDE=true through the
   native plugin/Activity. Production, old recapture-test, and local packages
@@ -155,7 +155,7 @@ promotion; automated/build success does not replace real movement/camera accepta
 
 # Production Cloud and Recapture Versions (2026-11-15)
 
-- com.guanzhen.splatcapture.cloud1.6.15-standard/code55 enables five stages and
+- com.labs4d.splatcapture.cloud1.6.15-standard/code55 enables five stages and
   same-signature upgrades; roomguide test is no longer the production entry.
 - Existing tracking/recording/platform auth/model behavior remains; no complete
   closed-source Remy claim.

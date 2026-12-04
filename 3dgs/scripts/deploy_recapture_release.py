@@ -56,7 +56,7 @@ def main():
     parser.add_argument(
         "--driver",
         type=Path,
-        default=Path("/data1/axzt/toolchains/recapture-v2/splatcapture-recapture"),
+        default=Path("/data1/3dgs/toolchains/recapture-v2/splatcapture-recapture"),
     )
     args = parser.parse_args()
     repo = args.repo.resolve(strict=True)
@@ -70,7 +70,7 @@ def main():
     queue = ExperimentQueue(queue_directory(settings))
     if queue.root.parent.name != "ooosplat-full":
         raise ValueError("unexpected online queue")
-    py = "/data/axzt/conda_envs/gsplat-service/bin/python"
+    py = "/data/3dgs/conda_envs/gsplat-service/bin/python"
     prefix = f"/usr/bin/env PYTHONPATH={repo}/services/backend/src {py} -m "
     commands = {
         SERVICES[0]: prefix

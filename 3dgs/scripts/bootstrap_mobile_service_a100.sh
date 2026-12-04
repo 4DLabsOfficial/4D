@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-DATA_ROOT="${DATA_ROOT:-/data/axzt}"
-STORAGE_ROOT="${STORAGE_ROOT:-/data1/axzt}"
+DATA_ROOT="${DATA_ROOT:-/data/3dgs}"
+STORAGE_ROOT="${STORAGE_ROOT:-/data1/3dgs}"
 APP_ROOT="${APP_ROOT:-$STORAGE_ROOT/3dgs_app}"
 REPO_ROOT="${REPO_ROOT:-$DATA_ROOT/projects/gsplat-ppisp-pipeline}"
-CONDA_ROOT="${CONDA_ROOT:-/home/axzt/miniconda3}"
+CONDA_ROOT="${CONDA_ROOT:-/home/developer/miniconda3}"
 SERVICE_ENV_DIR="${SERVICE_ENV_DIR:-$DATA_ROOT/conda_envs/gsplat-service}"
 TOOLS_ROOT="${TOOLS_ROOT:-$DATA_ROOT/tools}"
 CONFIG_DIR="$APP_ROOT/config"
@@ -16,8 +16,8 @@ TUSD_SHA256="1f7d4d93c7318aa2741d88d2bb558409937471b5e8a1aa2db003a1e520e82cb8"
 POSTGRES_IMAGE="postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73"
 REDIS_IMAGE="redis:7.4-alpine@sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf"
 
-if [ "$(id -un)" != "axzt" ]; then
-    echo "Run this script as axzt (it uses passwordless sudo only for Docker and systemd)." >&2
+if [ "$(id -un)" != "developer" ]; then
+    echo "Run this script as developer (it uses passwordless sudo only for Docker and systemd)." >&2
     exit 2
 fi
 if [[ "$APP_ROOT" != /data/* && "$APP_ROOT" != /data1/* ]] || \

@@ -19,26 +19,26 @@ Local/cloud API, uploads, callbacks, cancellation/deletion, queues, and Android/
 
 ## Directories and build
 
-- Local code: `/home/cgz/gsplat-ooosplat-060`
-- A100 code: `/data1/axzt/projects/gsplat-ooosplat-060`
-- New engine: `/data1/axzt/toolchains/ooosplat-060`
-- Isolated Rust 1.95: `/data1/axzt/toolchains/ooosplat-060-rust/prefix`
-- Build artifacts: `/data1/axzt/toolchains/ooosplat-060-target`
-- Test data/results: `/data1/axzt/3dgs_experiments/ooosplat-060-20261007`
+- Local code: `/home/developer/gsplat-ooosplat-060`
+- A100 code: `/data1/3dgs/projects/gsplat-ooosplat-060`
+- New engine: `/data1/3dgs/toolchains/ooosplat-060`
+- Isolated Rust 1.95: `/data1/3dgs/toolchains/ooosplat-060-rust/prefix`
+- Build artifacts: `/data1/3dgs/toolchains/ooosplat-060-target`
+- Test data/results: `/data1/3dgs/3dgs_experiments/ooosplat-060-20261007`
 
 Initial public-engine installation (must use a new empty directory; existing dependencies are not overwritten):
 
 ```bash
-python3 scripts/ooosplat_060_runtime.py --install /data1/axzt/toolchains/ooosplat-060
+python3 scripts/ooosplat_060_runtime.py --install /data1/3dgs/toolchains/ooosplat-060
 python3 scripts/bootstrap_ooosplat_geometry_a100.py
 ```
 
 Build and tests:
 
 ```bash
-export PATH=/data1/axzt/toolchains/ooosplat-060-rust/prefix/bin:$PATH
-export CARGO_HOME=/data1/axzt/toolchains/ooosplat-full/cargo
-export CARGO_TARGET_DIR=/data1/axzt/toolchains/ooosplat-060-target
+export PATH=/data1/3dgs/toolchains/ooosplat-060-rust/prefix/bin:$PATH
+export CARGO_HOME=/data1/3dgs/toolchains/ooosplat-full/cargo
+export CARGO_TARGET_DIR=/data1/3dgs/toolchains/ooosplat-060-target
 export CARGO_BUILD_JOBS=8
 cargo test --locked --manifest-path tools/ooosplat-headless/Cargo.toml --lib
 cargo build --locked --release --manifest-path tools/ooosplat-headless/Cargo.toml --bins
@@ -52,7 +52,7 @@ Install the two new outputs as `splatstudio` and `ooosplat-ba-select` in the new
 - Rust tests for official modules and integration: 228 passed, 2 existing external integration tests ignored; includes RGBA8/16 boundaries, original colors, real transparency detection, BA thresholds, Caspar failure recovery, and all training presets.
 - Final backend/API/video-preprocessing regression: 565 passed, 3 existing optional native tests skipped, including new library-isolation and failed-output protection cases.
 - Official three-view Caspar **execution probes passed** on A100 GPU2/GPU3; this proves backend availability, not speed or quality superiority.
-- Complete real phone video `1746763300.mp4` (32.94 seconds), default 15k: passed, 264/264 images registered, 361,078 final Gaussians. Pipeline including metrics/trajectory rendering took 696.43 seconds (about 11.61 minutes, plus SOG export); PLY 85,216,024 bytes, SOG 7,333,621 bytes, MP4 5,026,541 bytes. Full MP4 decoding and SOG ZIP CRC passed. Training-view PSNR 31.38, SSIM 0.9605; not evidence of unseen-view quality.
+- Complete real phone video `sample-video.mp4` (32.94 seconds), default 15k: passed, 264/264 images registered, 361,078 final Gaussians. Pipeline including metrics/trajectory rendering took 696.43 seconds (about 11.61 minutes, plus SOG export); PLY 85,216,024 bytes, SOG 7,333,621 bytes, MP4 5,026,541 bytes. Full MP4 decoding and SOG ZIP CRC passed. Training-view PSNR 31.38, SSIM 0.9605; not evidence of unseen-view quality.
 - Isolated default-15k validation of 90 raspberry RGBA images completed: 90/90 registered, 618,926 Gaussians, fitting PSNR 25.9028, SSIM 0.9131, pipeline 1,172.94 seconds; MP4 decoding and SOG CRC passed. That standalone run explicitly borrowed another worktree's geometry Python, so it does not prove the App default environment was configured.
 - Regression covers thresholds, duplicate-BA ownership, and failure protection for the >500-image two-level path; native full-pipeline validation at that scale was not completed in this round.
 - The user subsequently authorized a temporary App switch to the experimental version. Among 7 real App API tests, the raspberry job failed before paired Alpha undistortion because this worktree lacked `.venv/geometry/bin/python`. All 90 cameras had registered, so it was neither SfM nor VRAM failure. Other tests are documented separately; standalone validation does not replace App acceptance.
@@ -91,7 +91,7 @@ Standalone validation entry (uses existing GPU locks without changing production
 ```bash
 python3 scripts/validate_ooosplat_060.py \
   --gpu 2 --source /path/to/video.mp4 \
-  --output /data1/axzt/3dgs_experiments/new-empty-validation-directory
+  --output /data1/3dgs/3dgs_experiments/new-empty-validation-directory
 ```
 
 Artifact checks include complete MP4 decoding and SOG ZIP CRC. Metrics measure registered training-view fitting, not held-out performance.

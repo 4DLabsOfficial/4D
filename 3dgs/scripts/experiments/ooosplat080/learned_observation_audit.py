@@ -19,7 +19,7 @@ from artifact_io import digest, save
 from motion_audit import PIXEL_CONVENTION, epipolar_errors, opencv_to_colmap, summarize
 from refinement_benchmark import lease
 
-RUNTIME = Path('/data1/axzt/toolchains/hloc-superpoint-20261110')
+RUNTIME = Path('/data1/3dgs/toolchains/hloc-superpoint-20261110')
 RUNTIME_SHA = '61521c4d1aa3267fade7084470b7829239a7a32d74cd374698b718987511c0e8'
 
 
@@ -115,7 +115,7 @@ def main():
     if os.environ.get('CUDA_VISIBLE_DEVICES') != str(args.gpu) or os.environ.get('CUDA_DEVICE_ORDER')!='PCI_BUS_ID':
         raise ValueError('Expose exactly the leased physical GPU before any Torch import')
     audit=args.audit.resolve(strict=True)
-    if not audit.is_relative_to(Path('/data1/axzt/3dgs_experiments')):
+    if not audit.is_relative_to(Path('/data1/3dgs/3dgs_experiments')):
         raise ValueError('Use a private data1 observation audit')
     manifest=json.loads((audit/'neural-manifest.json').read_text())
     assert manifest['all_targets_fixed_before_learned_feature_inference']

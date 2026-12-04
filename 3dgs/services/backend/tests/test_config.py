@@ -23,17 +23,17 @@ def _production_settings(**overrides) -> Settings:
 @pytest.mark.parametrize("volume", ["/data", "/data1"])
 def test_production_accepts_either_data_volume(volume: str) -> None:
     settings = _production_settings(
-        data_root=f"{volume}/axzt/3dgs_app",
-        scene_gpu_lock_file=f"{volume}/axzt/3dgs_app/locks/scene.lock",
-        scene_cache_root=f"{volume}/axzt/.cache/scene-hybrid",
+        data_root=f"{volume}/developer/3dgs_app",
+        scene_gpu_lock_file=f"{volume}/developer/3dgs_app/locks/scene.lock",
+        scene_cache_root=f"{volume}/developer/.cache/scene-hybrid",
     )
     settings.validate_runtime()
 
 
 @pytest.mark.parametrize("field", ["data_root", "scene_gpu_lock_file", "scene_cache_root"])
-@pytest.mark.parametrize("invalid", ["relative/path", "/home/axzt/runtime", "/data1/../home/axzt"])
+@pytest.mark.parametrize("invalid", ["relative/path", "/home/developer/runtime", "/data1/../home/developer"])
 def test_production_rejects_paths_outside_data_volumes(field: str, invalid: str) -> None:
-    values = {"data_root": "/data1/axzt/3dgs_app", field: invalid}
+    values = {"data_root": "/data1/3dgs/3dgs_app", field: invalid}
     with pytest.raises(RuntimeError, match="absolute path below /data or /data1"):
         _production_settings(**values).validate_runtime()
 

@@ -21,7 +21,7 @@ fi
 WORLDMIRROR_PROJECT="$(realpath -- "$1")"
 COLMAP_DATASET="$(realpath -- "$2")"
 PROJECT_DIR="$(realpath -m -- "$3")"
-DATA_ROOT="${DATA_ROOT:-/data/axzt}"
+DATA_ROOT="${DATA_ROOT:-/data/3dgs}"
 GPUS="${GPUS:-0,1,2,6}"
 TARGET_FPS="${TARGET_FPS:-8}"
 TRAINING_STEPS="${TRAINING_STEPS:-10000}"

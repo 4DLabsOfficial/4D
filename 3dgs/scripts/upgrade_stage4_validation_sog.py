@@ -22,7 +22,7 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     args = parser.parse_args()
     root = args.root.resolve()
-    if root.parent != Path("/data/axzt") or not root.name.startswith("3dgs_stage4_validation_"):
+    if root.parent != Path("/data/3dgs") or not root.name.startswith("3dgs_stage4_validation_"):
         raise SystemExit("only isolated validation roots may be migrated")
     state = subprocess.run(["systemctl", "--user", "is-active", "gsplat-stage4-validation-worker"],
                            check=False, capture_output=True)

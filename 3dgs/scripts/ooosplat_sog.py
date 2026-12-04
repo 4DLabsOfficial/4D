@@ -12,8 +12,8 @@ from pathlib import Path
 
 from ooosplat_engine import IMAGE, LIBRARIES, engine_environment
 
-NODE_ENV = Path("/data/axzt/conda_envs/gsplat-service")
-TOOL = Path("/data/axzt/tools/splat-transform")
+NODE_ENV = Path("/data/3dgs/conda_envs/gsplat-service")
+TOOL = Path("/data/3dgs/tools/splat-transform")
 
 
 def artifact_mounts(args: list[str]) -> tuple[list[str], list[tuple[Path, bool]]]:

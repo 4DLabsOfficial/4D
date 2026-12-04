@@ -23,7 +23,7 @@ could not expand capacity thereafter.
   HighLarge:30K,source long edge,4M ceiling (raised upstream if initial SfM points
   exceed it),threshold2e-5,growth fraction0.3,cutoff25K,interval200. Existing OOM
   emergency retry remains; no guarantee arbitrary8K scenes avoid OOM.
-- New CLI directory /data1/axzt/toolchains/ooosplat-full/releases/linux-cuda-health-v1/;
+- New CLI directory /data1/3dgs/toolchains/ooosplat-full/releases/linux-cuda-health-v1/;
   keep old CLI. New ooosplat-command.json records engine_health_profile.
 
 ## Build and Rollback
@@ -31,7 +31,7 @@ could not expand capacity thereafter.
 Use independent A100 Rust toolchain with existing Cargo cache/target:
 
 ```bash
-PATH=/data1/axzt/toolchains/ooosplat-full/prefix/bin:$PATH CARGO_HOME=/data1/axzt/toolchains/ooosplat-full/cargo CARGO_TARGET_DIR=/data1/axzt/toolchains/ooosplat-full/target cargo build --locked --offline --release --manifest-path tools/ooosplat-headless/Cargo.toml --bin splatstudio-linux-cuda-health
+PATH=/data1/3dgs/toolchains/ooosplat-full/prefix/bin:$PATH CARGO_HOME=/data1/3dgs/toolchains/ooosplat-full/cargo CARGO_TARGET_DIR=/data1/3dgs/toolchains/ooosplat-full/target cargo build --locked --offline --release --manifest-path tools/ooosplat-headless/Cargo.toml --bin splatstudio-linux-cuda-health
 ```
 
 After health/unit tests install as splatstudio in the new release directory,

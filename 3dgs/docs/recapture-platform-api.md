@@ -21,7 +21,7 @@ The new API must combine upload confirmation and recapture dispatch, with idempo
 
 ## 2. App → platform: two new APIs required
 
-Paths are relative to existing platform API root (currently https://neux-omnidata.neuvision.cn/api).
+Paths are relative to existing platform API root (currently https://platform.example.invalid/api).
 The platform must implement them; phones must not directly call A100 using an algorithm token.
 
 ### 2.1 Query recapture source
@@ -291,7 +291,7 @@ Recapture preview uses original-scan and added-observation cameras, not the uplo
 With recapture enabled, subsequent complete job workspaces are retained at:
 
 ```text
-/data1/axzt/3dgs_app/jobs/<A100-internal-job-ID>/
+/data1/3dgs/3dgs_app/jobs/<A100-internal-job-ID>/
   source/                       Original video/image inputs
   ooosplat/ or recapture-native/ Native project, originals, feature DB, cameras, training data
   results/                      PLY and trajectory preview
@@ -299,8 +299,8 @@ With recapture enabled, subsequent complete job workspaces are retained at:
   logs/                         Job logs
   camera-views.json              Actual camera trajectory
   summary.json
-/data1/axzt/3dgs_app/recapture/sources/<source_job_id>/manifest.json
-/data1/axzt/3dgs_app/recapture/datasets/<dataset_id>.json
+/data1/3dgs/3dgs_app/recapture/sources/<source_job_id>/manifest.json
+/data1/3dgs/3dgs_app/recapture/datasets/<dataset_id>.json
 ```
 
 - Policy `original-plus-latest-v1`: always retain original reconstruction and only the latest successful recapture; every recapture uses the original, never accumulates previous recapture.

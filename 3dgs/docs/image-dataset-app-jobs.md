@@ -53,8 +53,8 @@ The current Stage5 web and local clients share one UI: a camera button at the to
 Select Images. The cloud image entry remains disabled under the existing platform protocol; local web changes do not enable it.
 
 New entries are bundled into the APK; refreshing an old self-contained APK does not add the new picker. The historical 2026-09-27 test package was
-`/home/cgz/SplatCapture-stage4-1.3.1.apk` (1.3.1-stage4 / versionCode 16), including per-stage timing UI.
-The original `/home/cgz/SplatCapture-stage4.apk` (1.3.0 / 15) remains for traceability and already supports image uploads.
+`/home/developer/SplatCapture-stage4-1.3.1.apk` (1.3.1-stage4 / versionCode 16), including per-stage timing UI.
+The original `/home/developer/SplatCapture-stage4.apk` (1.3.0 / 15) remains for traceability and already supports image uploads.
 Both packages share a signature and support in-place installation. The [timing document](stage4-processing-time.md) records hashes and validation scope.
 The cloud platform contract remains MP4; this change does not independently expand that protocol.
 

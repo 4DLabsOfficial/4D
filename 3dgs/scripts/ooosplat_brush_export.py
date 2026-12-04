@@ -13,7 +13,7 @@ from pathlib import Path
 PROFILE = "bounded-export-65536-v1"
 VARIABLE = "OOOSPLAT_BRUSH_EXPORT_PROFILE"
 UPSTREAM = "866a7d65b4d6a591ba0d52a88f8b20ea3465c1e5"
-RUNTIME_ROOT = Path("/data1/axzt/toolchains")
+RUNTIME_ROOT = Path("/data1/3dgs/toolchains")
 
 
 def capture_process(command, environment, on_child):

@@ -40,3 +40,16 @@ checkout must remain clean and must not initialize submodules before syncing.
 Local hook state, overlays, and retry instructions are kept in the source Git
 metadata directory under `official-3dgs-sync/`; no credentials are stored there.
 Git uses the machine's configured credential helper.
+
+## Public privacy review
+
+The public working tree uses project-owned app namespaces, neutral developer
+paths, and documentation-only endpoint placeholders. Historical build reports
+have been anonymized; their package identifiers and paths are not deployment
+receipts for the public builds. Required upstream attribution is retained.
+
+The configured local exporter now rejects previously identified private markers
+before writing or pushing a snapshot. The public namespace/path changes must be
+reconciled with the source export before automated publication can resume; do not
+bypass the privacy guard or overwrite the reviewed public tree with an older
+snapshot. This review does not rewrite existing public commit history.

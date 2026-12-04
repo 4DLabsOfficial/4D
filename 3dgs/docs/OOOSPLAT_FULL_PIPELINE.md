@@ -55,13 +55,13 @@ are fitting-view checks, not held-out results or exactly Brush's Vulkan renderer
 ## Startup
 
 ```bash
-PYTHONPATH=services/backend/src python -m gsplat_service.ooosplat_experiment api --repo /data/axzt/projects/gsplat-stage5-ooosplat-hq --online
-PYTHONPATH=services/backend/src python -m gsplat_service.ooosplat_pool pool --repo /data/axzt/projects/gsplat-stage5-ooosplat-hq --gpus 0,1,2,3,4,5
+PYTHONPATH=services/backend/src python -m gsplat_service.ooosplat_experiment api --repo /data/3dgs/projects/gsplat-stage5-ooosplat-hq --online
+PYTHONPATH=services/backend/src python -m gsplat_service.ooosplat_pool pool --repo /data/3dgs/projects/gsplat-stage5-ooosplat-hq --gpus 0,1,2,3,4,5
 ```
 
 `--online` listens on internal8765 with existing static resources/platform
 configuration. Without it the API binds only127.0.0.1:8772 for pre-switch testing.
-Data is fixed at `/data1/axzt/3dgs_app`; old Stage5 and artifacts remain available
+Data is fixed at `/data1/3dgs/3dgs_app`; old Stage5 and artifacts remain available
 for rollback. systemd selects current source via `/usr/bin/env PYTHONPATH=...`
 in ExecStart: old private EnvironmentFile values override Environment=, so
 WorkingDirectory or Environment= alone cannot ensure the right imports.

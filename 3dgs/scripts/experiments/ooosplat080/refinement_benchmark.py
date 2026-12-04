@@ -19,7 +19,7 @@ import time
 
 from artifact_io import digest, save
 
-EXPERIMENTS = Path('/data1/axzt/3dgs_experiments')
+EXPERIMENTS = Path('/data1/3dgs/3dgs_experiments')
 CODE = Path(__file__).resolve().parent
 
 
@@ -74,8 +74,8 @@ def lease(gpu, max_wait=1800):
         raise ValueError('This benchmark reserves GPUs0/5 and forbids GPUs6/7')
     started = time.monotonic()
     while time.monotonic()-started < max_wait:
-        with Path('/data1/axzt/3dgs_app/locks/scene-accuracy.lock').open('a') as shared, \
-             Path(f'/data1/axzt/3dgs_app/stage5/gpu-locks/gpu-{gpu}.lock').open('a') as card:
+        with Path('/data1/3dgs/3dgs_app/locks/scene-accuracy.lock').open('a') as shared, \
+             Path(f'/data1/3dgs/3dgs_app/stage5/gpu-locks/gpu-{gpu}.lock').open('a') as card:
             try:
                 fcntl.flock(shared,fcntl.LOCK_SH|fcntl.LOCK_NB)
                 fcntl.flock(card,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -127,7 +127,7 @@ def brush_arguments(source_arguments, source_dataset, dataset, results):
 
 
 def production_identity():
-    production = Path('/data1/axzt/projects/gsplat-recapture-gpu-ba-20261106/3dgs')
+    production = Path('/data1/3dgs/projects/gsplat-recapture-gpu-ba-20261106/3dgs')
     return {'head':subprocess.check_output(['git','-C',str(production),'rev-parse','HEAD'],text=True).strip(),
         'services':subprocess.check_output(['systemctl','show','gsplat-api.service','gsplat-ooosplat-worker.service',
             '-p','Id','-p','MainPID','-p','ActiveState'],text=True)}
@@ -203,7 +203,7 @@ def main():
             assert (results/'model.ply').is_file()
             durations['render'] = execute(root,'render',[RENDER_PYTHON,str(runtime/'scripts/ooosplat_render.py'),
                 str(results/'model.ply'),str(root/'cameras-ba.json'),str(results/'model.mp4')],env)
-            durations['sog'] = execute(root,'sog',['/data/axzt/conda_envs/gsplat-service/bin/python',
+            durations['sog'] = execute(root,'sog',['/data/3dgs/conda_envs/gsplat-service/bin/python',
                 str(runtime/'scripts/ooosplat_sog.py'),'--gpu','0',str(results/'model.ply'),str(results/'model.sog')],env)
         recorded = load(root/'intent.json')['source_hashes']
         assert recorded == {path:digest(Path(path)) for path in recorded}

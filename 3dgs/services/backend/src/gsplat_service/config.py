@@ -24,8 +24,8 @@ class Settings(BaseSettings):
     mobile_web_dir: Path | None = None
     mobile_cloud_web_enabled: bool = False
     recapture_enabled: bool = False
-    recapture_driver: Path = Path("/data1/axzt/toolchains/recapture-v2/splatcapture-recapture")
-    recapture_engines: Path = Path("/data1/axzt/toolchains/recapture-v2/engines")
+    recapture_driver: Path = Path("/data1/3dgs/toolchains/recapture-v2/splatcapture-recapture")
+    recapture_engines: Path = Path("/data1/3dgs/toolchains/recapture-v2/engines")
     cors_origins: str = (
         "http://localhost:5173,capacitor://localhost,http://localhost,https://localhost"
     )
@@ -66,12 +66,12 @@ class Settings(BaseSettings):
 
     worldmirror_pipeline_script: Path = Path("scripts/run_worldmirror_3dgs.sh")
     worker_gpu_id: int = Field(default=3, ge=0)
-    worldmirror_python: Path = Path("/data/axzt/conda_envs/hyworld2/bin/python")
-    worldmirror_repo: Path = Path("/data/axzt/projects/3dgs-deps/HY-World-2.0")
-    worldmirror_model_root: Path = Path("/data1/axzt/models/HY-World-2.0")
+    worldmirror_python: Path = Path("/data/3dgs/conda_envs/hyworld2/bin/python")
+    worldmirror_repo: Path = Path("/data/3dgs/projects/3dgs-deps/HY-World-2.0")
+    worldmirror_model_root: Path = Path("/data1/3dgs/models/HY-World-2.0")
     scene_gpus: str = "0,1,2,3,4,5,6,7"
-    scene_gpu_lock_file: Path = Path("/data1/axzt/3dgs_app/locks/scene-accuracy.lock")
-    scene_cache_root: Path = Path("/data1/axzt/.cache/scene-hybrid")
+    scene_gpu_lock_file: Path = Path("/data1/3dgs/3dgs_app/locks/scene-accuracy.lock")
+    scene_cache_root: Path = Path("/data1/3dgs/.cache/scene-hybrid")
     worker_gpu_pool: str = "0"
     splat_transform_bin: str = "splat-transform"
     splat_transform_node_bin: Path | None = None
@@ -83,7 +83,7 @@ class Settings(BaseSettings):
 
     external_integration_enabled: bool = False
     external_api_token: SecretStr = SecretStr("")
-    platform_api_base_url: str = "https://neux-omnidata.neuvision.cn/api"
+    platform_api_base_url: str = "https://platform.example.invalid/api"
     external_http_timeout_seconds: int = Field(default=120, ge=10, le=3600)
     external_callback_attempts: int = Field(default=6, ge=1, le=12)
     external_download_attempts: int = Field(default=6, ge=1, le=12)

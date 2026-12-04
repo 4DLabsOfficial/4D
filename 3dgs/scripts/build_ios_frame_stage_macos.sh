@@ -7,7 +7,7 @@ output="${IOS_OUTPUT_DIR:-$root/artifacts/ios-frames-stage-$(date +%Y%m%d-%H%M%S
 [[ ! -e "$output" ]] || { echo 'Use a new test output directory.' >&2; exit 2; }
 mkdir -p "$output"
 output="$(cd "$output" && pwd)"
-bundle=com.guanzhen.splatcapture.cloud.framestage
+bundle=com.labs4d.splatcapture.cloud.framestage
 label='SplatCapture Frame Selection Lab'
 unset CAPACITOR_SERVER_URL VITE_ANDROID_LOCAL_FRAME_STAGE
 export SPLAT_RECAPTURE_TEST_APP=0 SPLAT_ROOM_GUIDE_TEST_APP=0 VITE_IOS_LOCAL_FRAME_STAGE=true

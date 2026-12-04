@@ -20,7 +20,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--gpu", type=int, choices=range(6), required=True)
     parser.add_argument("--max-pairs", type=int, default=12)
-    parser.add_argument("--data-root", type=Path, default=Path("/data1/axzt/3dgs_app"))
+    parser.add_argument("--data-root", type=Path, default=Path("/data1/3dgs/3dgs_app"))
     args = parser.parse_args()
     reference, output = (
         args.reference_database.resolve(strict=True),

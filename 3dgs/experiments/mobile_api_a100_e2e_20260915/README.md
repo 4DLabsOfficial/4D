@@ -4,7 +4,7 @@ A real phone video completed login, resumable tus upload, video validation, queu
 
 ## Fixed input and job
 
-- Source video: `1746763300.mp4`
+- Source video: `sample-video.mp4`
 - SHA-256：`29616fd0a4ae604595d9b77d422843131fd9768de528ef55c08db7162a4ca32d`
 - File size: 9,342,006 B
 - Video: H.264, 720 x 1280, 30 FPS, 32.940479 s; AAC audio
@@ -18,7 +18,7 @@ A real phone video completed login, resumable tus upload, video validation, queu
 Server job directory:
 
 ```text
-/data/axzt/3dgs_app/jobs/a579c64fec544a19bad977ef5e7497ce
+/data/3dgs/3dgs_app/jobs/a579c64fec544a19bad977ef5e7497ce
 ```
 
 ## Measured results
@@ -74,11 +74,11 @@ Server-side SHA-256 recomputation matched every database record. `splat-transfor
 - The PPISP video had browser `readyState=4`, duration 31.625 s, and no decoding error.
 - The earlier job was correctly marked `failed` after CPU SOG export timed out. After fixing GPU export configuration, `retry` on the same upload succeeded, validating the failure/retry state machine.
 
-Local Android debug package: `/home/cgz/SplatCapture-debug.apk`, 6,591,184 B, SHA-256 `f07720c6c55717523b4455f2a14099e55e4e853bd6c77bf88476febef6b18694`. Its research entry point is `http://47.100.214.203:7080/gsplat/app/`; cleartext and mixed-content permissions are enabled only in debug builds. No physical Android device was connected, so installation acceptance still requires a phone.
+Local Android debug package: `/home/developer/SplatCapture-debug.apk`, 6,591,184 B, SHA-256 `f07720c6c55717523b4455f2a14099e55e4e853bd6c77bf88476febef6b18694`. Its research entry point is `http://192.0.2.10:7080/gsplat/app/`; cleartext and mixed-content permissions are enabled only in debug builds. No physical Android device was connected, so installation acceptance still requires a phone.
 
 ## Public research entry point
 
-FastAPI, tusd, PostgreSQL, and Redis still listen only on A100 loopback. Public `47.100.214.203:7080` gained three isolated routes: `/gsplat/app/`, `/gsplat/api/`, and `/uploads/files/`. The original NeuxScan homepage, static-asset hashes, old `/api/` response status, port-8001 PID, and container master PID were unchanged across reload.
+FastAPI, tusd, PostgreSQL, and Redis still listen only on A100 loopback. Public `192.0.2.10:7080` gained three isolated routes: `/gsplat/app/`, `/gsplat/api/`, and `/uploads/files/`. The original NeuxScan homepage, static-asset hashes, old `/api/` response status, port-8001 PID, and container master PID were unchanged across reload.
 
 Public regression covered more than health checks: real Chrome on the current computer restored login from `/gsplat/app/`, read 3 jobs, found `a579c64fec544a19bad977ef5e7497ce`, and completed a 16 B SOG Range request with a short-lived ticket (HTTP 206). A valid 2,786 B MP4 then completed TUS create 201, PATCH 204, video validation 200, and DELETE 204. Its final database state was `terminated`, with no GPU training job created. A100 also passed the same regression with a 759,754 B video.
 

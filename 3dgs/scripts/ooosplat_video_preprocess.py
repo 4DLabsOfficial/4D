@@ -33,7 +33,7 @@ def configure_environment(environment: dict[str, str], *, video: bool, script: s
         environment["OOOSPLAT_VIDEO_CLARITY_SCRIPT"] = script
         # Existing CPU OpenCV installation; never import WorldMirror or CUDA here.
         environment["OOOSPLAT_VIDEO_CLARITY_PYTHON"] = environment.get(
-            "OOOSPLAT_VIDEO_ANALYSIS_PYTHON", "/data/axzt/conda_envs/gsplat-ppisp/bin/python"
+            "OOOSPLAT_VIDEO_ANALYSIS_PYTHON", "/data/3dgs/conda_envs/gsplat-ppisp/bin/python"
         )
     if settings["geometry_profile"]:
         environment[GEOMETRY_VARIABLE] = settings["geometry_profile"]

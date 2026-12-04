@@ -3,7 +3,7 @@
 **Internal IPA binaries are excluded from this public repository.**
 
 - SplatCapture-Cloud-1.7.24-43.ipa:version1.7.24/build43,bundle
-  com.guanzhen.splatcapture.cloud.
+  com.labs4d.splatcapture.cloud.
 - Post-capture3D preview up to1M points,realtime up to100K;preview pauses
   recording and gap filling resumes the same MP4 without auto-upload. ARKit
   poses/offline Core ML remain;new photo reconstruction requires at least20 images.

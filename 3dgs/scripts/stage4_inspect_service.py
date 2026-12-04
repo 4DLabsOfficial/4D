@@ -8,8 +8,8 @@ from gsplat_service.models import Job, Upload
 from sqlalchemy import func, select
 
 settings = Settings(_env_file=[
-    "/data/axzt/3dgs_app/config/service.env",
-    "/data/axzt/3dgs_app/config/stage3-release.env",
+    "/data/3dgs/3dgs_app/config/service.env",
+    "/data/3dgs/3dgs_app/config/stage3-release.env",
 ])
 factory = create_session_factory(create_database_engine(settings))
 with factory() as session:

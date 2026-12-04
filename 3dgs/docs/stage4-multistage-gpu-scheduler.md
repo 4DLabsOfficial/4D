@@ -10,7 +10,7 @@ Forbidden cards are blocked in scheduling, resource probes, and process startup.
 not current allocation authorization or deployment parameters.
 
 Baseline: `stage3@ab4d9894fe35d8b46da8f4794b7b8db1592ff0cc`.
-Independent local worktree: `/home/cgz/gsplat-stage4`, branch `stage4`.
+Independent local worktree: `/home/developer/gsplat-stage4`, branch `stage4`.
 The corrected user requirement is based on stage3, not stage2, inheriting stage3 algorithms, App/API, and image-input fixes.
 
 ## 1. Goals and boundaries

@@ -5,11 +5,11 @@
     <application>
         <meta-data android:name="com.google.ar.core" android:value="optional" />
         <service
-            android:name="com.guanzhen.splatcapture.guidance.RoomMetricDepthService"
+            android:name="com.labs4d.splatcapture.guidance.RoomMetricDepthService"
             android:exported="false"
             android:process=":room_depth" />
         <activity
-            android:name="com.guanzhen.splatcapture.guidance.ClearGuideActivity"
+            android:name="com.labs4d.splatcapture.guidance.ClearGuideActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:theme="@style/Theme.SplatCapture.Guidance"

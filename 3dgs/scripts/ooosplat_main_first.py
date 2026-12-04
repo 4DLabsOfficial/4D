@@ -146,12 +146,12 @@ def plan(
 
 def reader_environment(environment: dict[str, str]) -> dict[str, str]:
     selected = environment.copy()
-    selected["LD_PRELOAD"] = "/data/axzt/conda_envs/colmap4/lib/libcrypto.so.3"
+    selected["LD_PRELOAD"] = "/data/3dgs/conda_envs/colmap4/lib/libcrypto.so.3"
     selected["LD_LIBRARY_PATH"] = (
-        "/data/axzt/toolchains/colmap4-ceres-cudss/prefix/lib:"
-        "/data/axzt/toolchains/colmap4-ceres-cudss/prefix/thirdparty:"
-        "/data/axzt/conda_envs/colmap4/lib:/data/axzt/conda_envs/gsplat-ppisp/lib:"
-        "/data/axzt/conda_envs/gsplat-ppisp/targets/x86_64-linux/lib"
+        "/data/3dgs/toolchains/colmap4-ceres-cudss/prefix/lib:"
+        "/data/3dgs/toolchains/colmap4-ceres-cudss/prefix/thirdparty:"
+        "/data/3dgs/conda_envs/colmap4/lib:/data/3dgs/conda_envs/gsplat-ppisp/lib:"
+        "/data/3dgs/conda_envs/gsplat-ppisp/targets/x86_64-linux/lib"
     )
     return selected
 

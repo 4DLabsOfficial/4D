@@ -72,7 +72,7 @@ import { RecapturePanel } from "./components/RecapturePanel";
 const SESSION_KEY = RECAPTURE_TEST ? "splat-capture-recapture-session-v1" : "splat-capture-platform-session-v2";
 const PENDING_UPLOAD_KEY = "splat-capture-platform-pending-v2";
 const PLATFORM_API = (
-  import.meta.env.VITE_PLATFORM_API_BASE_URL || "https://neux-omnidata.neuvision.cn/api"
+  import.meta.env.VITE_PLATFORM_API_BASE_URL || "https://platform.example.invalid/api"
 ).replace(/\/+$/, "");
 
 interface PendingUpload {

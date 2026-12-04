@@ -8,7 +8,7 @@ import CanonicalMediaKit
 /// Strict experimental profile. Never substitute the older AVFoundation
 /// luma selector for a build that doesn't contain the canonical decoder.
 enum VideoFrameArchive {
-    static let bundleID = "com.guanzhen.splatcapture.cloud.framestage"
+    static let bundleID = "com.labs4d.splatcapture.cloud.framestage"
 
     struct Source {
         let file: URL

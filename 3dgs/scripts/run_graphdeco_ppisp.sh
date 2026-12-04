@@ -8,7 +8,7 @@ fi
 
 INPUT_VIDEO="$(realpath -- "$1")"
 PROJECT_DIR="$(realpath -m -- "$2")"
-UPSTREAM_SCRIPT="${UPSTREAM_SCRIPT:-/home/axzt/3DGS/run_video_to_3dgs.sh}"
+UPSTREAM_SCRIPT="${UPSTREAM_SCRIPT:-/home/developer/3DGS/run_video_to_3dgs.sh}"
 
 case "$PROJECT_DIR" in
     /data/*) ;;

@@ -103,7 +103,7 @@ internal hooks. Template:infra/a100/nginx-gsplat.conf.example.
 
 Historical research ingress reused NeuxScan public7080,not its algorithms:
 /gsplat/app/ and /gsplat/api/ ->8765;/uploads/files/ ->tusd1080;existing NeuxScan
-/api/ remains8001. App base:http://47.100.214.203:7080/gsplat.
+/api/ remains8001. App base:http://192.0.2.10:7080/gsplat.
 Because the outer gateway drops external OPTIONS,the debug APK loads the
 same-origin /gsplat/app/ top-level page. API/TUS avoid preflight while tus-js-client
 retains streaming/resume. This temporary HTTP ingress is debug-only; production

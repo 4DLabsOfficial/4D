@@ -38,16 +38,16 @@ Evidence: algorithm name, `video_quality_receipts`, and `undistortion_receipts` 
 
 ## A100 deployment
 
-Experiment directory: `/data1/axzt/projects/gsplat-postshot-preprocess`.
-Live main directory: `/data/axzt/projects/gsplat-ooosplat-large-datasets`.
-Versioned CLI: `/data1/axzt/toolchains/ooosplat-full/releases/postshot-video-preprocess-v1/splatstudio`.
+Experiment directory: `/data1/3dgs/projects/gsplat-postshot-preprocess`.
+Live main directory: `/data/3dgs/projects/gsplat-ooosplat-large-datasets`.
+Versioned CLI: `/data1/3dgs/toolchains/ooosplat-full/releases/postshot-video-preprocess-v1/splatstudio`.
 The main entry point uses this CLI after four-way acceptance; the older `arc-multicamera-v1` CLI remains available for rollback.
 Do not overwrite the old CLI. Live workers' `--repo` still points to the original main directory.
 
 Alpha geometry helper environment (create separately at the root of each deployed repository):
 
 ```bash
-/data/axzt/toolchains/colmap4-ceres-cudss/venv/bin/python -m venv --system-site-packages .venv/geometry
+/data/3dgs/toolchains/colmap4-ceres-cudss/venv/bin/python -m venv --system-site-packages .venv/geometry
 .venv/geometry/bin/pip install Pillow==12.1.1
 ```
 
@@ -70,7 +70,7 @@ OOOSPLAT_TEST_NATIVE_UNDISTORTION=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
 
 First-round acceptance completed on 2026-10-07: 567 Python tests passed (3 existing skips), and 166 Rust tests passed. Native COLMAP tests covered RGB, RGBA, distorted cameras, and zero-distortion cameras. The pinned vendor source was unchanged. Implementation commit `dc9c2d6` was synchronized locally, to GitHub, and to A100.
 
-The real input was the existing complete phone video `1746763300.mp4`: 32.941 seconds, 988 source frames, 720 x 1280. All four runs used the official balanced 15,000-step preset and one GPU per job (physical GPUs 0-3), registered 264/264 images, and produced PLY and full trajectory MP4 outputs.
+The real input was the existing complete phone video `sample-video.mp4`: 32.941 seconds, 988 source frames, 720 x 1280. All four runs used the official balanced 15,000-step preset and one GPU per job (physical GPUs 0-3), registered 264/264 images, and produced PLY and full trajectory MP4 outputs.
 
 | Group | Gaussians | PLY size (MiB) | Elapsed time (seconds) | Fitting PSNR | Fitting SSIM |
 |---|---:|---:|---:|---:|---:|
@@ -87,6 +87,6 @@ Observation: nearby clarity selection offered no significant improvement on this
 
 The first end-to-end run exposed a system Python without Pillow. Detection was changed to stdlib PNG IHDR/tRNS inspection, with a `python -S` regression. Diagnostics from both failed attempts were retained; fixed runs succeeded in new directories without overwriting old jobs.
 
-A100 artifact root: `/data1/axzt/3dgs_experiments/postshot_preprocess_20261007`. Current four directories are `off`, `clarity`, `undistort_fixed`, and `both_fixed`. `ablation.json` retains successful attempts and initial failures. Inspect each directory's `results/model.ply`, `results/trajectory_color.mp4`, and `summary.json` directly.
+A100 artifact root: `/data1/3dgs/3dgs_experiments/postshot_preprocess_20261007`. Current four directories are `off`, `clarity`, `undistort_fixed`, and `both_fixed`. `ablation.json` retains successful attempts and initial failures. Inspect each directory's `results/model.ply`, `results/trajectory_color.mp4`, and `summary.json` directly.
 
 The four MP4 files and summaries were downloaded to local worktree `artifacts/postshot-preprocess_20261007/{off,clarity,undistort,both}/` (Git-ignored; only code/documents are uploaded, not source videos or models).

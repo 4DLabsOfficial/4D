@@ -75,13 +75,13 @@ rollback, but the new App does not call them.
 - Completed guided recordings are also saved to the system video gallery,
   using the same implementation as the local App. Cleaning upload cache files
   does not delete this gallery copy.
-- The Cloud App requires only `https://neux-omnidata.neuvision.cn/api` and the
+- The Cloud App requires only `https://platform.example.invalid/api` and the
   storage URLs returned by that platform. The platform calls the A100 service
   over its own network; its address is not part of the Cloud App session.
   Older sessions with an unused orchestration URL remain valid after upgrade.
   The Local App's public-entry configuration is unaffected.
-- The cloud package remains `com.guanzhen.splatcapture.cloud`, separate from
-  `com.guanzhen.splatcapture.local`; both can remain installed together.
+- The cloud package remains `com.labs4d.splatcapture.cloud`, separate from
+  `com.labs4d.splatcapture.local`; both can remain installed together.
 - Login validates the tenant through `/api/auth/profile`; 401/403, transport
   failures and server errors are surfaced, not routed around.
 - Compatibility requires a tenant account with a positive `customer_id`.
@@ -230,7 +230,7 @@ The documented App-specific path transmits its short-lived HyperData access
 token to the server-side bridge. The deployed-platform compatibility path
 does not send this token to A100: the platform authenticates its own external
 algorithm request. Both the App and `/v1/3dgs/jobs` should be published through
-HTTPS in production; the historical `47.100.214.203:7080` HTTP research ingress
+HTTPS in production; the historical `192.0.2.10:7080` HTTP research ingress
 is a controlled-test endpoint, not a production transport.
 
 For the current controlled joint-test environment, the external job descriptor

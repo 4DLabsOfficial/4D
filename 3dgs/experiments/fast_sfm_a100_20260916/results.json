@@ -68,7 +68,7 @@
         "lpips": 0.09491124004125595
       }
     },
-    "a100_project_path": "/data/axzt/3dgs_experiments/fast_sfm_high_20k_67b626b"
+    "a100_project_path": "/data/3dgs/3dgs_experiments/fast_sfm_high_20k_67b626b"
   },
-  "a100_experiment_path": "/data/axzt/3dgs_experiments/fast_sfm_bad_high_v2_20260916"
+  "a100_experiment_path": "/data/3dgs/3dgs_experiments/fast_sfm_bad_high_v2_20260916"
 }

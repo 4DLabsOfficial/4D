@@ -5,8 +5,8 @@ import subprocess
 import time
 from pathlib import Path
 
-ROOT = Path('/data/axzt/3dgs_experiments/stage4_validation_20260926')
-BASE = Path('/data/axzt/3dgs_experiments/worldmirror_train_compare_20260926')
+ROOT = Path('/data/3dgs/3dgs_experiments/stage4_validation_20260926')
+BASE = Path('/data/3dgs/3dgs_experiments/worldmirror_train_compare_20260926')
 command = json.loads((BASE/'register64.command.json').read_text())
 command[2] = str(ROOT/'scripts/register_scene_frames.py')
 for option, value in [('--work-dir', ROOT/'train64_registration'),
@@ -17,10 +17,10 @@ for option, value in [('--work-dir', ROOT/'train64_registration'),
 environment = os.environ.copy()
 environment.update(CUDA_DEVICE_ORDER='PCI_BUS_ID', CUDA_VISIBLE_DEVICES='4',
     OMP_NUM_THREADS='8', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1',
-    LD_LIBRARY_PATH='/data/axzt/toolchains/colmap4-ceres-cudss/prefix/lib:'
-    '/data/axzt/toolchains/colmap4-ceres-cudss/prefix/thirdparty:'
-    '/data/axzt/conda_envs/colmap4/lib:/data/axzt/conda_envs/gsplat-ppisp/lib:'
-    '/data/axzt/conda_envs/gsplat-ppisp/targets/x86_64-linux/lib')
+    LD_LIBRARY_PATH='/data/3dgs/toolchains/colmap4-ceres-cudss/prefix/lib:'
+    '/data/3dgs/toolchains/colmap4-ceres-cudss/prefix/thirdparty:'
+    '/data/3dgs/conda_envs/colmap4/lib:/data/3dgs/conda_envs/gsplat-ppisp/lib:'
+    '/data/3dgs/conda_envs/gsplat-ppisp/targets/x86_64-linux/lib')
 (ROOT/'train64-command.json').write_text(json.dumps(command, indent=2))
 start = time.monotonic()
 with (ROOT/'train64.log').open('w') as log:

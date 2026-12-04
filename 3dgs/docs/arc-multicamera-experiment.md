@@ -53,7 +53,7 @@ waits. After merge,production read-only access preserves historical experiment
 timing without artifact rewrites. Independent systemd PATH includes existing
 gsplat-service bin so startup finds Node;no new Node or production-env changes.
 
-CLI:/data1/axzt/toolchains/ooosplat-full/releases/arc-multicamera-v1/splatstudio,
+CLI:/data1/3dgs/toolchains/ooosplat-full/releases/arc-multicamera-v1/splatstudio,
 without replacing linux-cuda-health-v1. Build/test reuse installed offline cache.
 163Rust,519post-merge backend,six CPU adapters,and native GPU extraction/
 undistortion smoke checks passed. Arc434 registered417,finished15K,and passed

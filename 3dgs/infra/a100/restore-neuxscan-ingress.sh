@@ -3,9 +3,9 @@ set -Eeuo pipefail
 
 CONTAINER_NAME="${NEUXSCAN_H5_CONTAINER:-neuxscan-h5-host}"
 CONTAINER_CONFIG="${NEUXSCAN_H5_CONFIG:-/usr/local/openresty/nginx/conf/conf.d/neuxscan.conf}"
-LOCATIONS_FILE="${GSPLAT_INGRESS_LOCATIONS:-/data/axzt/3dgs_app/config/neuxscan-shared-ingress.locations.conf}"
-EXTERNAL_LOCATION_FILE="${GSPLAT_EXTERNAL_INGRESS_LOCATION:-/data/axzt/3dgs_app/config/gsplat-external-ingress.location.conf}"
-BACKUP_ROOT="${GSPLAT_INGRESS_BACKUP_ROOT:-/data/axzt/3dgs_app/config/neuxscan-ingress-backups/automatic}"
+LOCATIONS_FILE="${GSPLAT_INGRESS_LOCATIONS:-/data/3dgs/3dgs_app/config/neuxscan-shared-ingress.locations.conf}"
+EXTERNAL_LOCATION_FILE="${GSPLAT_EXTERNAL_INGRESS_LOCATION:-/data/3dgs/3dgs_app/config/gsplat-external-ingress.location.conf}"
+BACKUP_ROOT="${GSPLAT_INGRESS_BACKUP_ROOT:-/data/3dgs/3dgs_app/config/neuxscan-ingress-backups/automatic}"
 
 if ! docker inspect "$CONTAINER_NAME" >/dev/null 2>&1; then
     # NeuxScan may create its H5 container after this boot-time check. The

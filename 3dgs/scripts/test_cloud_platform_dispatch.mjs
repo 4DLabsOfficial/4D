@@ -9,7 +9,7 @@ const taskId = Number(process.argv[3]);
 assert(Number.isSafeInteger(datasetId) && datasetId > 0 && Number.isSafeInteger(taskId) && taskId > 0,
   "Usage: node scripts/test_cloud_platform_dispatch.mjs DATASET_ID TASK_ID");
 assert(process.stdin.isTTY, "Credentials require a terminal with echo disabled");
-const base = "https://neux-omnidata.neuvision.cn/api";
+const base = "https://platform.example.invalid/api";
 const origin = new URL(base).origin;
 const api = await loadCloudApi();
 const actualFetch = globalThis.fetch;

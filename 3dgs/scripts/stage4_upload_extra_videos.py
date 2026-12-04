@@ -23,11 +23,11 @@ def main():
     parser.add_argument("--corpus", type=Path, required=True)
     args = parser.parse_args()
     directory = args.directory.resolve()
-    if not directory.is_relative_to(Path("/data/axzt/3dgs_experiments")) or directory.name != "local_videos":
+    if not directory.is_relative_to(Path("/data/3dgs/3dgs_experiments")) or directory.name != "local_videos":
         raise SystemExit("only explicitly staged benchmark source videos are accepted")
     settings = Settings(_env_file=[
-        "/data/axzt/3dgs_app/config/service.env",
-        "/data/axzt/3dgs_app/config/public-ingress.env",
+        "/data/3dgs/3dgs_app/config/service.env",
+        "/data/3dgs/3dgs_app/config/public-ingress.env",
     ])
     factory = create_session_factory(create_database_engine(settings))
     corpus = json.loads(args.corpus.read_text())

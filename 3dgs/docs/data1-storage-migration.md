@@ -1,6 +1,6 @@
 # A100 data storage on /data1
 
-The canonical service data root is `/data1/axzt/3dgs_app`:
+The canonical service data root is `/data1/3dgs/3dgs_app`:
 
 - `uploads/`: local-App source videos and imported image datasets.
 - `jobs/<job_id>/`: extracted frames, SfM, WorldMirror, gsplat checkpoints,
@@ -9,10 +9,10 @@ The canonical service data root is `/data1/axzt/3dgs_app`:
 - `postgres/`, `redis/`: the isolated service databases and queue state.
 - `stage4/`, `stage5/`, `stage6/`: persisted stage queues and receipts.
 
-Our experiment/input directories retain their names below `/data1/axzt/`.
-WorldMirror and COLMAP model assets use `/data1/axzt/models/`; reconstruction
-caches use `/data1/axzt/.cache/`. Code, Conda environments and CUDA toolchains
-remain on `/data/axzt/`. Unrelated model directories and NeuxScan are not moved.
+Our experiment/input directories retain their names below `/data1/3dgs/`.
+WorldMirror and COLMAP model assets use `/data1/3dgs/models/`; reconstruction
+caches use `/data1/3dgs/.cache/`. Code, Conda environments and CUDA toolchains
+remain on `/data/3dgs/`. Unrelated model directories and NeuxScan are not moved.
 
 Cloud jobs still use the platform-provided object storage for permanent inputs
 and outputs. Only their temporary A100 workspaces move. Phone gallery copies
@@ -58,5 +58,5 @@ checksums match. The selected web release was preserved.
 The verified old copies were removed; `/data` free space increased from about
 170 to 862 GiB. Live data remains on the new disk, and old paths stay as
 compatibility symlinks. Reports and the pre-cutover database backup are under
-`/data1/axzt/migration_20260928/`; private configuration and database dumps are
+`/data1/3dgs/migration_20260928/`; private configuration and database dumps are
 not committed. No NeuxScan restart or GPU6/7 use was involved.

@@ -22,9 +22,9 @@ def main() -> None:
     options = parser.parse_args()
     source = options.source.resolve(strict=True)
     output = options.output.resolve()
-    if not output.is_relative_to(Path("/data1/axzt/3dgs_experiments")) or output.exists():
+    if not output.is_relative_to(Path("/data1/3dgs/3dgs_experiments")) or output.exists():
         raise ValueError("validation output must be a NEW experiment directory on data1")
-    lease = Path(f"/data1/axzt/3dgs_app/stage5/gpu-locks/gpu-{options.gpu}.lock")
+    lease = Path(f"/data1/3dgs/3dgs_app/stage5/gpu-locks/gpu-{options.gpu}.lock")
     with lease.open("a") as owned:
         fcntl.flock(owned, fcntl.LOCK_EX | fcntl.LOCK_NB)
         output.mkdir(parents=True)

@@ -25,7 +25,7 @@ from refinement_benchmark import EXPERIMENTS,lease,production_identity,status,ex
 from plain_performance import enabled as speed_enabled, verify_once
 
 CODE=Path(__file__).resolve().parent
-JOBS=Path('/data1/axzt/3dgs_app/jobs')
+JOBS=Path('/data1/3dgs/3dgs_app/jobs')
 
 
 def canonical_inventory(names,selected):

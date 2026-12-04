@@ -1,6 +1,6 @@
 """Post-migration checks, including one tiny TUS upload; never starts training.
 
-Run with the service Python as axzt. Credentials are read in memory from the
+Run with the service Python as developer. Credentials are read in memory from the
 running API environment, not printed or copied into the report.
 """
 from __future__ import annotations
@@ -32,14 +32,14 @@ def runtime_environment(unit: str) -> dict[str, str]:
 def main() -> None:
     env = runtime_environment("gsplat-api.service")
     worker_env = runtime_environment("gsplat-stage4-worker.service")
-    root = Path("/data1/axzt/3dgs_app")
+    root = Path("/data1/3dgs/3dgs_app")
     for current in (env, worker_env):
         assert current["GSPLAT_DATA_ROOT"] == str(root)
         assert current["GSPLAT_RECONSTRUCTION_VARIANT"] == "stage5"
-        assert current["GSPLAT_SCENE_CACHE_ROOT"].startswith("/data1/axzt/")
-        assert current["GSPLAT_WORLDMIRROR_MODEL_ROOT"].startswith("/data1/axzt/")
-    assert Path("/data/axzt/3dgs_app").is_symlink()
-    assert Path("/data/axzt/3dgs_app").resolve() == root
+        assert current["GSPLAT_SCENE_CACHE_ROOT"].startswith("/data1/3dgs/")
+        assert current["GSPLAT_WORLDMIRROR_MODEL_ROOT"].startswith("/data1/3dgs/")
+    assert Path("/data/3dgs/3dgs_app").is_symlink()
+    assert Path("/data/3dgs/3dgs_app").resolve() == root
     assert root.stat().st_dev == Path("/data1").stat().st_dev
     assert root.stat().st_dev != Path("/data").stat().st_dev
     assert Path(env["GSPLAT_MOBILE_WEB_DIR"]).resolve().is_relative_to(root)

@@ -16,7 +16,7 @@ from pathlib import Path
 
 MATCHING_PROFILE_VARIABLE = "OOOSPLAT_MATCHING_PROFILE"
 MATCHING_PROFILE = "adaptive-candidates-v1"
-DEFAULT_TREE = Path("/data1/axzt/models/COLMAP/vocab_tree_faiss_flickr100K_words256K.bin")
+DEFAULT_TREE = Path("/data1/3dgs/models/COLMAP/vocab_tree_faiss_flickr100K_words256K.bin")
 DEFAULT_TREE_SHA256 = "96ca8ec8ea60b1f73465aaf2c401fd3b3ca75cdba2d3c50d6a2f6f760f275ddc"
 MATCHERS = {"exhaustive_matcher", "sequential_matcher", "vocab_tree_matcher"}
 

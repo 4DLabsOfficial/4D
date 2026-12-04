@@ -58,7 +58,7 @@ try {
   await command("Page.enable");
   await command("Runtime.enable");
   const sessionKey = "splat-capture-platform-session-v2";
-  const session = { platformBaseUrl: "https://neux-omnidata.neuvision.cn/api", username: "3dgs_admin", token: "layout-only", platformApiMode: "platform", customerId: 9 };
+  const session = { platformBaseUrl: "https://platform.example.invalid/api", username: "3dgs_admin", token: "layout-only", platformApiMode: "platform", customerId: 9 };
   const reports = [];
   for (const authenticated of [false, true]) {
     const { identifier } = await command("Page.addScriptToEvaluateOnNewDocument", { source: `

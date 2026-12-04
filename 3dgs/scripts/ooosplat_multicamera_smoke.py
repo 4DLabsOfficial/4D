@@ -30,7 +30,7 @@ def main():
     native = env.copy()
     native["LD_LIBRARY_PATH"] = config["library_path"]
     native.pop("LD_PRELOAD", None)
-    cli = "/data1/axzt/toolchains/ooosplat-full/releases/arc-multicamera-v1/splatstudio"
+    cli = "/data1/3dgs/toolchains/ooosplat-full/releases/arc-multicamera-v1/splatstudio"
 
     def run(argv, environment=env, success=True):
         result = subprocess.run(

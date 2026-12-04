@@ -18,8 +18,8 @@ rsync -a --exclude=.git "$source_dir/" "$build_root/third_party/ooosplat/"
 rsync -a "$wrapper_dir/" "$build_root/tools/ooosplat-headless/"
 (cd "$build_root/third_party/ooosplat" && git apply --check --recount "$patch_file" && git apply --recount "$patch_file")
 
-export PATH="/data1/axzt/toolchains/ooosplat-060-rust/prefix/bin:$PATH"
-export CARGO_HOME="/data1/axzt/toolchains/ooosplat-full/cargo"
+export PATH="/data1/3dgs/toolchains/ooosplat-060-rust/prefix/bin:$PATH"
+export CARGO_HOME="/data1/3dgs/toolchains/ooosplat-full/cargo"
 export CARGO_TARGET_DIR="$build_root/target"
 cargo build --locked --release --jobs 12 --manifest-path "$build_root/tools/ooosplat-headless/Cargo.toml" --bin splatstudio-linux-cuda-health
 binary="$CARGO_TARGET_DIR/release/splatstudio-linux-cuda-health"

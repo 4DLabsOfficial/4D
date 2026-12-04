@@ -23,8 +23,8 @@ REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "scripts"))
 UPSTREAM = "ef1a386ff19058e6a8f19754d85722d7c90cd114"
 ONLINE = "dea5945e18200594e56143a1d08e99d5d2460a34"
-PRODUCTION = Path("/data1/axzt/projects/gsplat-recapture-gpu-ba-20261106/3dgs")
-SCOPE = Path("/data1/axzt/3dgs_experiments")
+PRODUCTION = Path("/data1/3dgs/projects/gsplat-recapture-gpu-ba-20261106/3dgs")
+SCOPE = Path("/data1/3dgs/3dgs_experiments")
 SOURCE_SHA = "6489adb93914fe637bded6c9368770413c92504d534260e519855c0e4735f5d4"
 
 
@@ -82,8 +82,8 @@ def lease(gpu):
         raise ValueError("Use only available GPUs1/3/4; active2 and reserved0/5/6/7 untouched")
     started = time.monotonic()
     while time.monotonic() - started < 21600:
-        with Path("/data1/axzt/3dgs_app/locks/scene-accuracy.lock").open("a") as shared, \
-                Path(f"/data1/axzt/3dgs_app/stage5/gpu-locks/gpu-{gpu}.lock").open("a") as card:
+        with Path("/data1/3dgs/3dgs_app/locks/scene-accuracy.lock").open("a") as shared, \
+                Path(f"/data1/3dgs/3dgs_app/stage5/gpu-locks/gpu-{gpu}.lock").open("a") as card:
             try:
                 fcntl.flock(shared, fcntl.LOCK_SH | fcntl.LOCK_NB)
                 fcntl.flock(card, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -261,7 +261,7 @@ def main():
                 str(cameras)], pycolmap_environment(env))
             execute(root, "render", [RENDER_PYTHON, str(REPO / "scripts/ooosplat_render.py"),
                 str(results / "model.ply"), str(cameras), str(results / "model.mp4")], env)
-            execute(root, "sog", ["/data/axzt/conda_envs/gsplat-service/bin/python",
+            execute(root, "sog", ["/data/3dgs/conda_envs/gsplat-service/bin/python",
                 str(REPO / "scripts/ooosplat_sog.py"), "--gpu", "0", str(results / "model.ply"), str(results / "model.sog")], env)
             artifacts = {name: {"path": str(results / name), "bytes": (results / name).stat().st_size,
                 "sha256": digest(results / name)} for name in ("model.ply", "model.sog", "model.mp4")}

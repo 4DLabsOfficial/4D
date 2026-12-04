@@ -20,9 +20,9 @@ from gsplat_service.config import Settings
 from gsplat_service.stage4_process import write_json
 
 ENV_FILES = [
-    "/data/axzt/3dgs_app/config/stage4-release.env",
-    "/data/axzt/3dgs_app/config/stage5-overrides.env",
-    "/data1/axzt/3dgs_app/config/data1-storage.env",
+    "/data/3dgs/3dgs_app/config/stage4-release.env",
+    "/data/3dgs/3dgs_app/config/stage5-overrides.env",
+    "/data1/3dgs/3dgs_app/config/data1-storage.env",
 ]
 PUBLIC_TRANSPORT = "http://127.0.0.1:8080/gsplat"
 
@@ -62,7 +62,7 @@ def run():
     if (
         s.reconstruction_variant != "stage5"
         or not s.stage4_enabled
-        or s.data_root.resolve() != Path("/data1/axzt/3dgs_app")
+        or s.data_root.resolve() != Path("/data1/3dgs/3dgs_app")
     ):
         raise RuntimeError("unexpected production queue/storage")
     if subprocess.check_output(
@@ -248,7 +248,7 @@ def run():
             if job["status"] == "completed":
                 subprocess.run(
                     [
-                        "/data/axzt/conda_envs/gsplat-service/bin/python",
+                        "/data/3dgs/conda_envs/gsplat-service/bin/python",
                         str(client),
                         "fetch",
                         "--audit",
