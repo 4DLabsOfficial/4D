@@ -1,0 +1,62 @@
+### Experimental server-to-server API. No production App routing is changed.
+### Forward loopback 18766 over an approved direct SSH connection for testing.
+### Supply a private operator token; do not commit real credentials.
+@base = http://127.0.0.1:18766/v1/3dgs/recapture
+@token = REPLACE_WITH_PRIVATE_RECAPTURE_TOKEN
+@source_id = REPLACE_WITH_REGISTERED_COMPLETE_NATIVE_PROJECT
+@upload_id = REPLACE_WITH_UPLOAD_ID
+@preflight_id = REPLACE_WITH_PREFLIGHT_ID
+@job_id = recapture-example-001
+
+### Discover operator-registered originals and completed derived sources.
+GET {{base}}/sources
+Authorization: Bearer {{token}}
+
+### Upload exact video bytes (or a ZIP containing one JPEG/PNG photo directory).
+### Choose your own local input; this endpoint is a raw body, not multipart.
+POST {{base}}/uploads?filename=supplement.mp4
+Authorization: Bearer {{token}}
+Content-Type: video/mp4
+
+< ./supplement.mp4
+
+### Preflight requires full native originals, raw cameras/database and model.
+### PLY/SOG-only imported files are NOT sufficient.
+### good: incremental+warm; appearance/unsure: incremental+cold;
+### geometry: full+cold. Old and new images use the full normal recipe.
+### Only explicitly confirmed same + compatible working geometry can share K.
+POST {{base}}/preflight
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "source_id": "{{source_id}}",
+  "upload_id": "{{upload_id}}",
+  "model_condition": "good",
+  "camera_relation": "unsure",
+  "quality": "balanced",
+  "allow_fallback": false,
+  "image_matching_strategy": "sequential"
+}
+
+### Repeating the SAME job_id and preflight_id returns the same job.
+### Preflights expire; an altered original/native driver requires a new one.
+POST {{base}}/jobs
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"job_id":"{{job_id}}","preflight_id":"{{preflight_id}}"}
+
+### Queued GPU time is queue_wait_seconds, NOT processing_seconds.
+### completed means native output AND source immutability checks passed.
+GET {{base}}/jobs/{{job_id}}
+Authorization: Bearer {{token}}
+
+### Only completed jobs expose models; compare SHA256 with job artifacts.
+### The original project is retained; derived_source_id enables another batch.
+GET {{base}}/jobs/{{job_id}}/artifacts/model.ply
+Authorization: Bearer {{token}}
+
+### Cancel only this experimental job. Logs and partial evidence are retained.
+POST {{base}}/jobs/{{job_id}}/cancel
+Authorization: Bearer {{token}}

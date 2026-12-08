@@ -1,0 +1,12 @@
+# Never publish internal installation packages or private model archives.
+*.apk
+*.ipa
+*.aab
+*.dmg
+*.pkg
+*.exe
+*.msi
+3dgs/private-assets/
+3dgs/installers/**/*.zip
+3dgs/installers/**/*.bin
+.DS_Store

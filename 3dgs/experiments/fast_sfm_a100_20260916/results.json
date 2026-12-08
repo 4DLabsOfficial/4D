@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "baseline_tag": "baseline-before-fast-sfm-20260916",
+  "input": {
+    "frames": 263,
+    "resolution": [
+      720,
+      1280
+    ],
+    "fps": 8,
+    "known_bad_legacy_job": "00787c1c381f4d3f91cb497762d4fa2a"
+  },
+  "legacy_exhaustive_incremental": {
+    "wall_seconds": 450.84,
+    "registered_images": 263,
+    "sparse_points": 61910,
+    "mean_reprojection_error_px": 0.849483859941886,
+    "suspicious_pose_edges": 3,
+    "max_rotation_degrees_per_frame": 167.43
+  },
+  "sequential_global": {
+    "wall_seconds": 166.44489658810198,
+    "registered_images": 263,
+    "sparse_points": 52306,
+    "mean_reprojection_error_px": 0.6982293276222394,
+    "suspicious_pose_edges": 0,
+    "max_step_to_median_ratio": 5.224492777398307,
+    "max_rotation_degrees_per_frame": 4.85037229932101
+  },
+  "timing_improvement": {
+    "speedup": 2.7086441773921446,
+    "wall_time_reduction_percent": 63.08116036995342
+  },
+  "trajectory_alignment_to_known_good_incremental": {
+    "common_cameras": 263,
+    "target_trajectory_extent": 13.088122,
+    "global_sim3_rmse": 0.015103,
+    "global_normalized_rmse": 0.0011539470674249521,
+    "bad_legacy_sim3_rmse": 2.152488,
+    "bad_legacy_normalized_rmse": 0.16446118090891879
+  },
+  "existing_job_quality_gate_replay": {
+    "jobs_checked": 8,
+    "accepted": 4,
+    "rejected": 4,
+    "known_duplicate_scene_rejected": true
+  },
+  "full_training_validation": {
+    "git_commit": "67b626b",
+    "physical_gpu": 7,
+    "iterations": 20000,
+    "ppisp": true,
+    "wall_seconds_with_reused_sfm": 333,
+    "training_wall_seconds": 330.01,
+    "gaussians": 722617,
+    "ply_bytes": 170539089,
+    "validation": {
+      "psnr": 33.2542724609375,
+      "ssim": 0.968707263469696,
+      "lpips": 0.08659138530492783
+    },
+    "legacy_duplicate_result": {
+      "gaussians": 870859,
+      "ply_bytes": 205524201,
+      "validation": {
+        "psnr": 32.897308349609375,
+        "ssim": 0.9679189920425415,
+        "lpips": 0.09491124004125595
+      }
+    },
+    "a100_project_path": "/data/3dgs/3dgs_experiments/fast_sfm_high_20k_67b626b"
+  },
+  "a100_experiment_path": "/data/3dgs/3dgs_experiments/fast_sfm_bad_high_v2_20260916"
+}

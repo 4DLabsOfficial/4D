@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <uses-feature android:name="android.hardware.camera.ar" android:required="false" />
+    <application>
+        <meta-data android:name="com.google.ar.core" android:value="optional" />
+        <service
+            android:name="com.labs4d.splatcapture.guidance.RoomMetricDepthService"
+            android:exported="false"
+            android:process=":room_depth" />
+        <activity
+            android:name="com.labs4d.splatcapture.guidance.ClearGuideActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.SplatCapture.Guidance"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density"
+            android:screenOrientation="fullSensor" />
+    </application>
+</manifest>

@@ -1,0 +1,26 @@
+[Unit]
+Description=gsplat mobile FastAPI service
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=developer
+Group=developer
+WorkingDirectory=/data/3dgs/projects/gsplat-ppisp-pipeline
+EnvironmentFile=/data1/3dgs/3dgs_app/config/service.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONNOUSERSITE=1
+Environment=PATH=/data/3dgs/conda_envs/gsplat-service/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/data/3dgs/conda_envs/gsplat-service/bin/gsplat-api
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

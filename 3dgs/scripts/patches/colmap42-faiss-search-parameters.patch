@@ -1,0 +1,33 @@
+diff --git a/src/colmap/retrieval/CMakeLists.txt b/src/colmap/retrieval/CMakeLists.txt
+index 8ecdc14..93659a2 100644
+--- a/src/colmap/retrieval/CMakeLists.txt
++++ b/src/colmap/retrieval/CMakeLists.txt
+@@ -55,6 +55,12 @@ COLMAP_ADD_LIBRARY(
+         colmap_optim
+         faiss
+ )
++# The fetched FAISS target must provide both the headers and library.  A broad
++# dependency prefix may contain headers from a different FAISS release; if
++# those precede faiss_SOURCE_DIR, SearchParametersIVF has a different ABI and
++# vocabulary-tree matching crashes inside ArrayInvertedLists::is_empty().
++target_include_directories(colmap_retrieval SYSTEM BEFORE PRIVATE
++                           "${faiss_SOURCE_DIR}")
+ if(OPENMP_FOUND)
+     target_link_libraries(colmap_retrieval PUBLIC OpenMP::OpenMP_CXX)
+ endif()
+diff --git a/src/colmap/estimators/CMakeLists.txt b/src/colmap/estimators/CMakeLists.txt
+index a67c24f..7afad78 100644
+--- a/src/colmap/estimators/CMakeLists.txt
++++ b/src/colmap/estimators/CMakeLists.txt
+@@ -81,3 +81,11 @@
++# Keep Ceres headers ABI-compatible with the Ceres shared library selected by
++# CMake. A broad dependency prefix can otherwise shadow the CUDA+cuDSS config
++# header with a CPU-only Ceres installation while linking the new library.
++get_target_property(COLMAP_CERES_INCLUDE_DIRS Ceres::ceres
++                    INTERFACE_INCLUDE_DIRECTORIES)
++target_include_directories(colmap_estimators SYSTEM BEFORE PRIVATE
++                           ${COLMAP_CERES_INCLUDE_DIRS})
++
+ if(CASPAR_ENABLED)
+     target_link_libraries(colmap_estimators PUBLIC caspar_lib_core)
+ endif()

@@ -1,0 +1,12 @@
+[Unit]
+Description=Check Splat Capture ingress routes after boot and container recreation
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=1min
+RandomizedDelaySec=5s
+Persistent=true
+Unit=gsplat-neuxscan-ingress-restore.service
+
+[Install]
+WantedBy=timers.target

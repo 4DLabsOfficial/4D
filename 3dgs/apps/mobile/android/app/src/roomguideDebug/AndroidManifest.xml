@@ -1,0 +1,17 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name="com.labs4d.splatcapture.OfflineGuideLabActivity"
+            android:exported="true" android:label="SplatCapture Offline pilot.">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Layout fixture can be started only in this debuggable test package.
+             No production manifest registers it; instrumentation runs with our UID. -->
+        <activity android:name="com.labs4d.splatcapture.guidance.RoomGuideLayoutFixtureActivity"
+            android:exported="false" android:screenOrientation="sensorLandscape"
+            android:theme="@style/Theme.SplatCapture.Guidance"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density" />
+    </application>
+</manifest>

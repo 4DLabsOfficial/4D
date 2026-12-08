@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "d30b41434ff2a704bcebf82f66312a6a77d5ca1b",
+  "input": {
+    "video": "/data/3dgs/3dgs_app/jobs/00787c1c381f4d3f91cb497762d4fa2a/source/input.mp4",
+    "sha256": "29616fd0a4ae604595d9b77d422843131fd9768de528ef55c08db7162a4ca32d",
+    "frames": 263,
+    "resolution": [
+      720,
+      1280
+    ],
+    "fps": 8,
+    "dataset": "/data/3dgs/3dgs_experiments/fast_sfm_bad_high_v2_20260916/dataset"
+  },
+  "environment": {
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "single_gpu_per_run": true,
+    "gsplat_version": "1.6.0",
+    "gsplat_commit": "28e794ca44a4c25ffc39175370c5ee7b38bfcc36",
+    "torch_version": "2.9.1+cu128",
+    "pycolmap_version": "4.2.0"
+  },
+  "training_protocol": {
+    "iterations": 10000,
+    "ppisp": true,
+    "ppisp_activation_step": 8000,
+    "test_every": 8,
+    "validation_images": 33,
+    "sfm_reused": true
+  },
+  "training_variants": {
+    "default": {
+      "branch": "main",
+      "commit": "d30b41434ff2a704bcebf82f66312a6a77d5ca1b",
+      "physical_gpu": 4,
+      "train_wall_seconds": 210.08,
+      "max_rss_kib": 2292692,
+      "gaussians": 566170,
+      "ply_bytes": 133617597,
+      "checkpoint_bytes": 134602069,
+      "sog_bytes": 9326216,
+      "validation": {
+        "psnr": 29.507596969604492,
+        "ssim": 0.9466413259506226,
+        "lpips": 0.09902673214673996
+      },
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/default_10k"
+    },
+    "absgrad": {
+      "branch": "experiment/mobile-absgrad",
+      "commit": "6e38b2d717165a4053e4a803ebc15ad30f5f4fd0",
+      "parameters": {
+        "strategy.absgrad": true,
+        "strategy.grow_grad2d": 0.0006
+      },
+      "physical_gpu": 5,
+      "train_wall_seconds": 211.15,
+      "max_rss_kib": 2273552,
+      "gaussians": 380846,
+      "ply_bytes": 89881133,
+      "checkpoint_bytes": 90865621,
+      "sog_bytes": 7349130,
+      "validation": {
+        "psnr": 29.616249084472656,
+        "ssim": 0.9473282694816589,
+        "lpips": 0.09353016316890717
+      },
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/absgrad_10k"
+    },
+    "mcmc_750k": {
+      "branch": "experiment/mobile-mcmc",
+      "commit": "b5231d5efc31ef1598b18a85f73fa55abaa85082",
+      "parameters": {
+        "trainer": "mcmc",
+        "strategy.cap_max": 750000
+      },
+      "physical_gpu": 6,
+      "train_wall_seconds": 229.71,
+      "max_rss_kib": 2292244,
+      "gaussians": 750000,
+      "ply_bytes": 177001477,
+      "checkpoint_bytes": 177986197,
+      "sog_bytes": 10521360,
+      "validation": {
+        "psnr": 30.033384323120117,
+        "ssim": 0.9489307403564453,
+        "lpips": 0.09260544925928116
+      },
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/mcmc_750k_10k"
+    },
+    "3dgut_mcmc_750k": {
+      "branch": "experiment/mobile-3dgut",
+      "commit": "b681862825cf05850bbcf6999bb8df3ffb0d3fa8",
+      "parameters": {
+        "trainer": "mcmc",
+        "strategy.cap_max": 750000,
+        "with_ut": true,
+        "with_eval3d": true,
+        "packed": false
+      },
+      "physical_gpu": 7,
+      "train_wall_seconds": 317.83,
+      "max_rss_kib": 2195520,
+      "gaussians": 750000,
+      "ply_bytes": 177001477,
+      "checkpoint_bytes": 177986197,
+      "sog_bytes": 10576281,
+      "validation": {
+        "psnr": 30.002735137939453,
+        "ssim": 0.9487041234970093,
+        "lpips": 0.0922430008649826
+      },
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/3dgut_mcmc_750k_10k_v2"
+    },
+    "taming_selective_adam": {
+      "branch": "experiment/mobile-taming",
+      "commit": "6cd7a185377926319751055e4bff6d8f33ad8f3c",
+      "scope": "gsplat SelectiveAdam component inspired by Taming 3DGS; not the complete Taming 3DGS method",
+      "parameters": {
+        "visible_adam": true
+      },
+      "compatibility_shim": "Ignore the redundant fused=True keyword passed by the pinned gsplat trainer; shared gsplat remains unmodified",
+      "physical_gpu": 4,
+      "train_wall_seconds": 195.08,
+      "max_rss_kib": 2305356,
+      "gaussians": 586966,
+      "ply_bytes": 138525453,
+      "checkpoint_bytes": 139510037,
+      "sog_bytes": 9425811,
+      "sog_wall_seconds": 12.47,
+      "ply_sha256": "9957327aea95f41eabc82c597eeb98b1fc9e690fdb6b062c6131f0a1c83f009f",
+      "sog_sha256": "e71bde5d0332c0d709daff512c378a9ffe856b3b6cdd38d7d27561b07843cf47",
+      "validation": {
+        "renderer": "classic",
+        "psnr": 29.18448829650879,
+        "ssim": 0.94532310962677,
+        "lpips": 0.10280057787895203
+      },
+      "initial_failed_a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/taming_visible_adam_10k",
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/taming_visible_adam_10k_v2"
+    },
+    "antialiased": {
+      "branch": "experiment/mobile-antialiased",
+      "commit": "8e7df2662544188c533a2260cf1b9ee02f1ffa62",
+      "parameters": {
+        "antialiased": true
+      },
+      "physical_gpu": 5,
+      "train_wall_seconds": 188.21,
+      "max_rss_kib": 2291628,
+      "gaussians": 583861,
+      "ply_bytes": 137792673,
+      "checkpoint_bytes": 138777365,
+      "sog_bytes": 9459450,
+      "sog_wall_seconds": 12.73,
+      "ply_sha256": "abc033cd45c8d108115024b208fce6e0bb8867a22c0fbe86231a56e225ff4334",
+      "sog_sha256": "a5a7f2f86bd46e6629675504c995f5ae525a46bae8b3bbf0a1d674d8aeea2d60",
+      "validation": {
+        "renderer": "antialiased",
+        "psnr": 29.635046005249023,
+        "ssim": 0.947602391242981,
+        "lpips": 0.09738659113645554
+      },
+      "classic_renderer_validation": {
+        "reason": "PLY/SOG and the current mobile viewer do not encode gsplat's antialiased rasterizer mode",
+        "psnr": 28.358177185058594,
+        "ssim": 0.9371199011802673,
+        "lpips": 0.10658758878707886
+      },
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/antialiased_10k"
+    }
+  },
+  "learned_pose_variants": {
+    "mast3r_sfm": {
+      "branch": "experiment/mobile-mast3r",
+      "branch_commit": "0dbeba06ee39e51360fc55a247fe939f78f0dd2c",
+      "upstream_commit": "f5209afc300cec36239a7ac992263f36847bbba0",
+      "model": "naver/MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric",
+      "scene_graph": "logwin-5-noncyclic",
+      "coarse_iterations": 300,
+      "fine_iterations": 300,
+      "physical_gpu": 1,
+      "images": 263,
+      "wall_seconds": 1804.9629238117486,
+      "pose_gate": {
+        "accepted": true,
+        "suspicious_edges": 0,
+        "max_rotation_degrees_per_frame": 5.410880175434409
+      },
+      "alignment_to_global_colmap": {
+        "common_cameras": 263,
+        "reference_trajectory_diameter": 9.843388357287807,
+        "center_rmse": 0.1732744274380085,
+        "center_normalized_rmse": 0.017603128226645684,
+        "rotation_median_degrees": 2.9597979444831037,
+        "rotation_p90_degrees": 3.7026743267312745,
+        "rotation_max_degrees": 4.351573403453018
+      },
+      "license": "CC BY-NC-SA 4.0; not eligible for the commercial backend",
+      "a100_path": "/data/3dgs/3dgs_experiments/mobile_methods_20260916/mast3r_logwin5_263"
+    },
+    "vggt": {
+      "branch": "experiment/mobile-vggt",
+      "branch_commit": "9873cc28039bf8c8c895e1ef120a9c1eb2318cbb",
+      "upstream_commit": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+      "research_weight_license": "facebook/VGGT-1B is CC BY-NC 4.0",
+      "commercial_weight_access": "facebook/VGGT-1B-Commercial is gated and requires accepting its terms",
+      "status": "skipped by request before checkpoint download completed"
+    }
+  }
+}

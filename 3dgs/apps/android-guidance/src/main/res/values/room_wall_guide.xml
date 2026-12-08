@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wall_guide_panorama">Pan in place</string>
+    <string name="wall_guide_coverage">Wide-area coverage</string>
+    <string name="wall_guide_detail">Detail pass</string>
+    <string name="wall_guide_pan_hint">Pan in place. Touch each ring in order.</string>
+    <string name="wall_guide_position">Step back slowly until your back is near a wall.</string>
+    <string name="wall_guide_positioned">In position</string>
+    <string name="wall_guide_tilt">Tilt the phone up and down to capture the space opposite you.</string>
+    <string name="wall_guide_shift">Move sideways a short distance.</string>
+    <string name="wall_guide_repeat">Repeat to cover all the walls.</string>
+    <string name="wall_guide_detail_hint">Do not get too close. Stay at least 50 cm from the object.</string>
+    <string name="wall_guide_next">Next (%1$d/3)</string>
+    <string name="wall_guide_finish">Finish (3/3)</string>
+</resources>

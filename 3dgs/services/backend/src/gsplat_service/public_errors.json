@@ -1,0 +1,23 @@
+{
+  "INVALID_INPUT": {"display_code":"401","message":"Check your files and reconstruction settings, then submit the job again.","retryable":false},
+  "INPUT_VIDEO_INVALID": {"display_code":"402","message":"This video could not be read. Please try a playable MP4 file.","retryable":false},
+  "INPUT_ARCHIVE_INVALID": {"display_code":"403","message":"This image set could not be read. Check the ZIP and the images inside it, then upload it again.","retryable":false},
+  "INPUT_DOWNLOAD_FAILED": {"display_code":"404","message":"The source files could not be downloaded. Please try again later.","retryable":true},
+  "INPUT_PREPARATION_FAILED": {"display_code":"405","message":"The files could not be prepared for reconstruction. Check that they are complete and try again.","retryable":true},
+  "INPUT_TOO_FEW_PHOTOS": {"display_code":"406","message":"This image set has too few photos. Add more photos of the same scene and upload it again.","retryable":false},
+  "SOURCE_GRANT_EXPIRED": {"display_code":"407","message":"The source download authorization is invalid or has expired. Please submit a new reconstruction.","retryable":false},
+  "SOURCE_UNAVAILABLE": {"display_code":"408","message":"The source file is no longer available for this reconstruction job.","retryable":false},
+  "SFM_FAILED": {"display_code":"411","message":"Could not determine enough camera positions. Please try again. If it still fails, move slowly while filming from different positions and keep consecutive views overlapping.","retryable":true},
+  "TRAINING_FAILED": {"display_code":"412","message":"Model training did not complete. Please try again later.","retryable":true},
+  "EXPORT_FAILED": {"display_code":"413","message":"The model or its preview could not be generated. Please try again later.","retryable":true},
+  "OUTPUT_UPLOAD_FAILED": {"display_code":"414","message":"The results could not be published. Please try again later or contact support.","retryable":true},
+  "QUEUE_UNAVAILABLE": {"display_code":"421","message":"The reconstruction service cannot accept jobs right now. Please try again later.","retryable":true},
+  "WORKER_INTERRUPTED": {"display_code":"422","message":"Processing was interrupted. Please run the reconstruction again later.","retryable":true},
+  "PROCESSING_TIMEOUT": {"display_code":"423","message":"Processing timed out. Please try again. If the issue persists, contact support.","retryable":true},
+  "RECAPTURE_FAILED": {"display_code":"431","message":"Recapture processing did not complete. Your original result is unchanged. Please try again.","retryable":true},
+  "NO_NEW_REGISTRATIONS": {"display_code":"432","message":"The new views could not be aligned with the original scene. Start in an area you already captured, then move toward the missing area while keeping the views overlapping.","retryable":false},
+  "SOURCE_CHANGED": {"display_code":"433","message":"The original reconstruction has changed. Refresh the job before submitting a new recapture.","retryable":false},
+  "CANCELLED": {"display_code":"440","message":"The reconstruction job was cancelled.","retryable":false},
+  "INTERNAL_ERROR": {"display_code":"498","message":"The reconstruction service is temporarily unavailable. Please try again later.","retryable":true},
+  "RECONSTRUCTION_FAILED": {"display_code":"499","message":"Reconstruction did not complete. Please try again later. If the issue persists, give your job ID to support.","retryable":true}
+}

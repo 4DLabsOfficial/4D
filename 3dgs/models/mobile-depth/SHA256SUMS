@@ -1,0 +1,4 @@
+d99de1dab2faa41ddc19fef7e46c11e9dcf1780e618a568089a931d0f98bc55c  android/room-depth-v2.onnx
+48c6ab2dbe4f0cad09469847a1546df7d9aa93da7f9db8ca3798274c219544d3  ios/RoomDepth.mlpackage/Manifest.json
+c61f59497e21310fa22ec553be426779f216cd426eeeaee8aafbd2d19492f3e6  ios/RoomDepth.mlpackage/Data/com.apple.CoreML/model.mlmodel
+34db7bb9709e5d0673b22cf9425f8e99d5db9eb4ce7e98af1f770c44db2fdf1d  ios/RoomDepth.mlpackage/Data/com.apple.CoreML/weights/weight.bin

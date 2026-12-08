@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SplatCapture A complementary test.</string>
+    <string name="title_activity_main">SplatCapture A complementary test.</string>
+    <string name="package_name">com.labs4d.splatcapture.cloud.recapture</string>
+    <string name="custom_url_scheme">com.labs4d.splatcapture.cloud.recapture</string>
+</resources>

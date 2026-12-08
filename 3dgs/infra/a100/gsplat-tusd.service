@@ -1,0 +1,35 @@
+[Unit]
+Description=gsplat resumable upload service (tusd)
+After=network-online.target gsplat-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=developer
+Group=developer
+EnvironmentFile=/data1/3dgs/3dgs_app/config/service.env
+ExecStart=/data/3dgs/tools/tusd/tusd \
+  -host 127.0.0.1 \
+  -port 1080 \
+  -base-path /uploads/files/ \
+  -upload-dir /data1/3dgs/3dgs_app/uploads \
+  -max-size 8589934592 \
+  -disable-download \
+  -behind-proxy \
+  -cors-allow-origin ${TUSD_CORS_ALLOW_ORIGIN} \
+  -hooks-http http://127.0.0.1:8765/internal/tus/hooks?secret=${GSPLAT_HOOK_SECRET} \
+  -hooks-http-retry 5 \
+  -hooks-http-backoff 2s \
+  -hooks-enabled-events pre-create,post-create,post-receive,post-finish,post-terminate
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+UMask=0027
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target

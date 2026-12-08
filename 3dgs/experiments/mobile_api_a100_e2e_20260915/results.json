@@ -1,0 +1,194 @@
+{
+  "experiment": "mobile_app_a100_api_e2e_wechat_10k",
+  "date": "2026-09-15",
+  "software_commit": "a3081ad94a70dc6f6d896da332e277613cfe7359",
+  "deployed_service_commit": "858f96a88a9ae7627fb03d20b25031bb389c7f5e",
+  "input": {
+    "filename": "sample-video.mp4",
+    "source_path": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/source/sample-video.mp4",
+    "job_path": "/data/3dgs/3dgs_app/jobs/a579c64fec544a19bad977ef5e7497ce/source/input.mp4",
+    "sha256": "29616fd0a4ae604595d9b77d422843131fd9768de528ef55c08db7162a4ca32d",
+    "bytes": 9342006,
+    "duration_seconds": 32.940479,
+    "video_codec": "h264",
+    "width": 720,
+    "height": 1280,
+    "source_fps": 30,
+    "audio_codec": "aac"
+  },
+  "api_job": {
+    "upload_id": "6b23cb0e6b17415ba0dc77883e9b524d",
+    "job_id": "a579c64fec544a19bad977ef5e7497ce",
+    "status": "completed",
+    "preset": "standard",
+    "orientation": "auto",
+    "fps": 8,
+    "iterations": 10000,
+    "use_ppisp": true,
+    "ppisp_activation_step": 8000,
+    "test_every": 1000000,
+    "gpu_index": 3,
+    "worker_concurrency": 1,
+    "queued_at": "2026-09-15T11:02:25.723786Z",
+    "started_at": "2026-09-15T11:02:26.053042Z",
+    "completed_at": "2026-09-15T11:13:17.322425Z"
+  },
+  "timing_seconds": {
+    "api_queued_to_completed": 651.598639,
+    "worker_task": 651.505107,
+    "pipeline_script": 636,
+    "video_probe": 0.997787,
+    "frame_extraction": 1.212218,
+    "colmap": 456.193553,
+    "dataset_validation": 0.478342,
+    "training_command": 175.4,
+    "optimization_loop": 154.625317,
+    "sog_export": 12.882
+  },
+  "reconstruction": {
+    "extracted_images": 263,
+    "registered_images": 263,
+    "gaussians": 638106,
+    "cuda_max_allocated_gib": 1.0070266723632812,
+    "training_max_rss_kib": 2310196,
+    "single_held_out_view_metrics": {
+      "images": 1,
+      "psnr_db": 30.88286781311035,
+      "ssim": 0.9590070247650146,
+      "lpips_alex": 0.11525148153305054,
+      "render_seconds": 0.011689186096191406,
+      "comparable_to_fair_262_view_evaluation": false
+    }
+  },
+  "gpu_binding_verification": {
+    "physical_gpu_index": 3,
+    "pci_bus_id": "00000000:1D:00.0",
+    "training_process_observed_on_bus": true,
+    "sog_process_pid": 1368568,
+    "sog_process_observed_bus_id": "00000000:1D:00.0",
+    "sog_observed_memory_mib": 164,
+    "sog_reported_peak_gpu_mb": 137.7,
+    "sog_verification_export_seconds": 12.592,
+    "selector": "DRI_PRIME=3 with --gpu -1"
+  },
+  "artifacts": [
+    {
+      "kind": "source_ply",
+      "filename": "model.ply",
+      "bytes": 150594493,
+      "sha256": "0f776df6fc00663f8d276da50b479a7925d464eff099fa3550383c311de1e71d"
+    },
+    {
+      "kind": "checkpoint",
+      "filename": "checkpoint.pt",
+      "bytes": 151580117,
+      "sha256": "6a16e386fc384ea8c31f15c5c9e78aa5e1d0304a8e4b8e317b4d1318bb58f8d1"
+    },
+    {
+      "kind": "mobile_sog",
+      "filename": "model.sog",
+      "bytes": 10020808,
+      "sha256": "32c0e0ca72e1e42287fc28b7a07371041b8bb6c5c1def4b5537026a2a684b631"
+    },
+    {
+      "kind": "preview_ppisp",
+      "filename": "trajectory_color.mp4",
+      "bytes": 6066995,
+      "sha256": "e8e5773d1939632b0bc0558fdfddbdd36f88650fde5abdd4774b348e96f8d71d"
+    },
+    {
+      "kind": "summary",
+      "filename": "summary.json",
+      "bytes": 1063,
+      "sha256": "6aca7c89934789c408cf11604993ee8894ba947d27613c501fceaff8e989a01a"
+    },
+    {
+      "kind": "manifest",
+      "filename": "manifest.json",
+      "bytes": 1124,
+      "sha256": "47e039908e2762032ee38258af84b953fc22c7117c4734a51cd00c744c16e7c2"
+    }
+  ],
+  "sog": {
+    "format": "sog",
+    "gaussians": 638106,
+    "sh_bands": 3,
+    "lods": 1,
+    "compression_ratio_from_ply": 15.028179,
+    "size_reduction_percent_from_ply": 93.345834
+  },
+  "validation": {
+    "api_ready": {
+      "status": "ok",
+      "database": "ok",
+      "queue": "ok"
+    },
+    "artifact_sha256_all_match": true,
+    "mobile_sog_ticket_range_http_status": 206,
+    "preview_ppisp_ticket_range_http_status": 206,
+    "browser_job_visible": true,
+    "browser_sog_canvas_present": true,
+    "browser_webgl_context_present": true,
+    "browser_webgl_context_lost": false,
+    "browser_preview_ready_state": 4,
+    "browser_preview_duration_seconds": 31.625,
+    "browser_preview_decode_error": null,
+    "android_debug_apk": {
+      "path": "/home/developer/SplatCapture-debug.apk",
+      "bytes": 6591184,
+      "sha256": "f07720c6c55717523b4455f2a14099e55e4e853bd6c77bf88476febef6b18694",
+      "remote_server_url": "http://192.0.2.10:7080/gsplat/app/",
+      "debuggable": true,
+      "cleartext_debug_only": true,
+      "physical_device_attached": false
+    },
+    "public_ingress": {
+      "mobile_web_http_status": 200,
+      "mobile_web_index_sha256": "ff878ff65aa7ecaba844494ed197bb96fe9c6e33e0861ee69fafd96611c1d762",
+      "mobile_web_javascript_sha256": "30a847ca5137acbe54b47d71ba5610da337dbc064a0d6df537a2d0a3d54d1713",
+      "external_browser_app_shell": true,
+      "external_browser_job_count": 3,
+      "external_browser_expected_job_visible": true,
+      "external_browser_mobile_sog_range_http_status": 206,
+      "external_browser_range_bytes": 16,
+      "external_browser_upload": {
+        "upload_id": "ad4eff9ab67f49f69f5e844d9d0d13bb",
+        "bytes": 2786,
+        "tus_create_http_status": 201,
+        "tus_patch_http_status": 204,
+        "complete_http_status": 200,
+        "tus_delete_http_status": 204,
+        "final_status": "terminated"
+      },
+      "a100_public_upload": {
+        "upload_id": "6c9e0a51b18c4b2cbed4a872b58dea66",
+        "bytes": 759754,
+        "tus_create_http_status": 201,
+        "tus_patch_http_status": 204,
+        "complete_http_status": 200,
+        "tus_delete_http_status": 204,
+        "final_status": "terminated"
+      },
+      "neuxscan_isolation": {
+        "root_sha256_before_after_match": true,
+        "asset_sha256_before_after_match": true,
+        "legacy_api_http_status_before_after": 401,
+        "legacy_backend_pid_before_after": 1064785,
+        "openresty_master_pid_before_after": 2904346,
+        "container_status": "running"
+      }
+    }
+  },
+  "network_boundary": {
+    "api_listen": "127.0.0.1:8765",
+    "tusd_listen": "127.0.0.1:1080",
+    "public_research_base_url": "http://192.0.2.10:7080/gsplat",
+    "public_mobile_web_url": "http://192.0.2.10:7080/gsplat/app/",
+    "public_phone_access_ready": true,
+    "public_debug_access_ready": true,
+    "same_origin_web_app": true,
+    "gateway_forwards_options_from_external_clients": false,
+    "production_tls_ready": false,
+    "required_for_production": "controlled domain, TLS, public 443 mapping, release signing, and device acceptance testing"
+  }
+}

@@ -1,0 +1,46 @@
+[package]
+name = "ooosplat-headless"
+version = "0.6.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pinned OOOSplat CLI with Linux-only leased-GPU health detection"
+
+[features]
+default = []
+local-colmap = []
+
+[lib]
+name = "ooo_splat"
+
+[[bin]]
+name = "splatstudio-linux-cuda-health"
+path = "../../third_party/ooosplat/src-tauri/src/bin/splatstudio.rs"
+
+[[bin]]
+name = "ooosplat-ba-select"
+path = "src/ba_select.rs"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"] }
+dirs = "6"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+sha2 = "0.10"
+rusqlite = { version = "0.32.1", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = { version = "=0.39.6", default-features = false, features = ["system"] }
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "process", "rt-multi-thread", "sync", "time"] }
+tokio-util = "0.7"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+trash = "5.2"
+uuid = { version = "1", features = ["serde", "v4"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"

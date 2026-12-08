@@ -1,0 +1,11 @@
+[Unit]
+Description=Restore isolated Splat Capture routes in the NeuxScan H5 ingress
+After=docker.service gsplat-api.service gsplat-tusd.service
+Wants=docker.service gsplat-api.service gsplat-tusd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/restore-neuxscan-ingress
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,117 @@
+{
+  "experiment": "wechat_morning_1746763300_graphdeco_vs_gsplat_ppisp_10k",
+  "date": "2026-09-15",
+  "input": {
+    "local_video": "/home/developer/sample-video.mp4",
+    "remote_video": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/source/sample-video.mp4",
+    "sha256": "29616fd0a4ae604595d9b77d422843131fd9768de528ef55c08db7162a4ca32d",
+    "fps": 8,
+    "colmap_dataset": "/data/3dgs/3dgs_jobs/wechat_20260914_224303_661_full263",
+    "images": 263,
+    "registered_images": 263,
+    "image_width": 718,
+    "image_height": 1279,
+    "cameras": 1,
+    "sparse_points": 64159
+  },
+  "shared_conditions": {
+    "gpu_model": "NVIDIA A100",
+    "iterations": 10000,
+    "spherical_harmonics_degree": 3,
+    "post_processing": "NVIDIA PPISP",
+    "ppisp_controller_activation_step": 8000
+  },
+  "graphdeco_ppisp": {
+    "physical_gpu": 3,
+    "training_images": 263,
+    "training_command_wall_seconds": 324.04,
+    "optimization_loop_seconds_approx": 297.0,
+    "max_rss_kib": 3573604,
+    "gaussians": 609992,
+    "ply": {
+      "path": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/graphdeco_ppisp/output/point_cloud/iteration_10000/point_cloud.ply",
+      "bytes": 151279547,
+      "float_properties": 62,
+      "sha256": "9c5711a2604e6f9d04304f3c825977bac3c835b52c1c10a62745053715f1fd9b"
+    },
+    "ppisp": {
+      "path": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/graphdeco_ppisp/output/ppisp/iteration_10000/ppisp.pth",
+      "bytes": 990323,
+      "sha256": "0882eb74bb326760a49e7e374a5b8336cc601e45541c59ae98d7b27d265f1667"
+    },
+    "all_263_training_view_metrics": {
+      "psnr_db": 30.031787872314453,
+      "ssim": 0.9505906701087952,
+      "lpips_vgg": 0.11421837657690048
+    }
+  },
+  "gsplat_ppisp": {
+    "physical_gpu": 4,
+    "training_images": 262,
+    "validation_images": 1,
+    "training_command_wall_seconds": 196.04,
+    "pipeline_wall_seconds": 199,
+    "optimization_loop_seconds": 172.9957230091095,
+    "max_rss_kib": 2292480,
+    "cuda_max_allocated_gib": 0.9306807518005371,
+    "gaussians": 588143,
+    "ply": {
+      "path": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/gsplat_ppisp/results/ply/point_cloud_9999.ply",
+      "bytes": 138803225,
+      "float_properties": 59,
+      "sha256": "55f5baf06e12f92171717d79870e46d13b38f5b60d4fbc32745832da39fdf183"
+    },
+    "checkpoint": {
+      "path": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/gsplat_ppisp/results/ckpts/ckpt_9999_rank0.pt",
+      "bytes": 139788885,
+      "contains_ppisp": true,
+      "sha256": "3888b2219dc3d2c2f1ae14f3627dbc936b53aa6a31c5dd1ec3fde1345db0ff10"
+    },
+    "single_held_out_controller_metrics_not_comparable": {
+      "images": 1,
+      "psnr_db": 32.099735260009766,
+      "ssim": 0.9612298607826233,
+      "lpips_alex": 0.12129851430654526
+    }
+  },
+  "fair_training_view_evaluation": {
+    "original_image_indices": "1-262",
+    "images": 262,
+    "ground_truth_pixel_exact_spot_checks": [1, 131, 262],
+    "evaluator": "Graphdeco official metrics.py with VGG-LPIPS",
+    "ppisp_conditioning": "learned per-frame parameters for both methods",
+    "graphdeco_ppisp": {
+      "psnr_db": 30.02591323852539,
+      "ssim": 0.9505653977394104,
+      "lpips_vgg": 0.11413824558258057
+    },
+    "gsplat_ppisp": {
+      "psnr_db": 29.758975982666016,
+      "ssim": 0.9503464698791504,
+      "lpips_vgg": 0.11768290400505066,
+      "render_seconds_per_image": 0.01565550387133169
+    },
+    "gsplat_minus_graphdeco": {
+      "psnr_db": -0.266937255859375,
+      "ssim": -0.00021892786026000977,
+      "lpips_vgg": 0.0035446584224700928
+    }
+  },
+  "gsplat_efficiency_relative_to_graphdeco": {
+    "training_speedup": 1.652927974,
+    "training_time_reduction_percent": 39.501296136,
+    "max_rss_reduction_percent": 35.84963527,
+    "gaussian_count_reduction_percent": 3.581850254,
+    "ply_size_reduction_percent": 8.247196827
+  },
+  "comparison_video": {
+    "remote_path": "/data/3dgs/3dgs_compare/wechat_20260914_224303_661_full263_10k/comparison/gt_graphdeco_gsplat_train_ppisp_8fps.mp4",
+    "local_path": "/home/developer/3dgs_a100_compare/fair_train_views/gt_graphdeco_gsplat_train_ppisp_8fps.mp4",
+    "frames": 262,
+    "fps": 8,
+    "width": 2154,
+    "height": 1280,
+    "bytes": 31073285,
+    "sha256": "0aaf9ab90df40ac5820b3f19232a8e65e0ebdfa91abb52e16be284c2af0a7370"
+  }
+}

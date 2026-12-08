@@ -1,0 +1,15 @@
+[submodule "third_party/ooosplat"]
+	path = 3dgs/third_party/ooosplat
+	url = https://github.com/ooolabdev/ooosplat.git
+
+[submodule "3dgs/third_party/sharp-frames"]
+	path = 3dgs/third_party/sharp-frames
+	url = https://github.com/Reflct/sharp-frames-python.git
+
+[submodule "3dgs/third_party/ooosplat-recapture"]
+	path = 3dgs/third_party/ooosplat-recapture
+	url = https://github.com/ooolabdev/ooosplat.git
+
+[submodule "3dgs/third_party/ooosplat-080"]
+	path = 3dgs/third_party/ooosplat-080
+	url = https://github.com/ooolabdev/ooosplat.git
