@@ -1,5 +1,7 @@
 # 4D — Mobile Capture and 3D Gaussian Splatting
 
+4D is a 3D Gaussian Splatting (3DGS) reconstruction system for the BNB Smart Chain (BSC) ecosystem.
+
 4D provides mobile capture clients, reconstruction services, and tools for turning
 phone videos and image collections into viewable 3D Gaussian Splatting (3DGS)
 assets. It covers guided recording, source upload, camera reconstruction, Gaussian
