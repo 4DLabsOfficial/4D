@@ -1,5 +1,7 @@
 # SplatCapture: Mobile Capture and Cloud 3DGS Reconstruction
 
+4D is a 3D Gaussian Splatting (3DGS) reconstruction system for the BNB Smart Chain (BSC) ecosystem.
+
 Guided capture, video/image upload, camera reconstruction, Gaussian training,
 and interactive viewing for static scenes recorded with a phone. Cloud platform
 and local service access are supported. Outputs are PLY, SOG, and full
