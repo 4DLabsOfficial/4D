@@ -77,7 +77,7 @@ def test_cluster_places_one_attempt_and_only_its_host_dispatches_the_video():
     assert not cluster.commit(attempt, now)
 
 
-@pytest.mark.parametrize("size", [1, 2, 4, 8])
+@pytest.mark.parametrize("size", [1, 2, 4, 6, 8])
 @pytest.mark.parametrize("host", [HostCapacity(2.5, 16, 2), HostCapacity(16, 64, 8), HOST])
 def test_mixed_nodes_drain_all_queues(size, host):
     spec = inventory(*([12288, 24564, 40960, 81920] * 2)[:size])
@@ -115,7 +115,7 @@ def test_mixed_nodes_drain_all_queues(size, host):
         assert used == set(spec.ids)
 
 
-@pytest.mark.parametrize("size", [3, 5, 6, 7, 9, 16])
+@pytest.mark.parametrize("size", [3, 5, 7, 9, 16])
 def test_reject_other_pool_sizes_before_discovery(size, monkeypatch):
     def unexpected_probe(*args, **kwargs):
         pytest.fail("Invalid pool must not query any devices")
@@ -127,7 +127,7 @@ def test_reject_other_pool_sizes_before_discovery(size, monkeypatch):
         discover(list(range(size)), tuple(range(size)))
 
 
-@pytest.mark.parametrize("size", [1, 2, 4, 8])
+@pytest.mark.parametrize("size", [1, 2, 4, 6, 8])
 def test_temporary_loss_does_not_resize_configured_pool(size):
     spec = inventory(*([24564] * size))
     plan = NodeScheduler.unified(HOST, spec)
@@ -144,7 +144,7 @@ def test_temporary_loss_does_not_resize_configured_pool(size):
     assert pick(plan, {0: cards[0]}).gpu == 0
 
 
-@pytest.mark.parametrize("size", [1, 2, 4, 8])
+@pytest.mark.parametrize("size", [1, 2, 4, 6, 8])
 def test_heavy_ceiling_is_not_a_guaranteed_slot_count(size):
     spec = inventory(*([24564] * size))
 
@@ -221,7 +221,7 @@ def test_all_devices_use_standard_sm_boundary(role, mib):
     from gsplat_service.phase_scheduling.policy import PROFILES
 
     limit = PROFILES[role].d7_ceiling
-    for size in (1, 2, 4, 8):
+    for size in (1, 2, 4, 6, 8):
         spec = inventory(*([mib] * size))
         plan = NodeScheduler.unified(HOST, spec)
         plan.submit("work", [role])

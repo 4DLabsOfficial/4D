@@ -22,19 +22,20 @@ from itertools import count
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from ..database import create_database_engine, create_session_factory
+from ..models import Job
+from ..ooosplat_experiment import ExperimentQueue, experiment_settings, online_busy, queue_directory
+from ..ooosplat_pool import TERMINAL, mark_interrupted
+from ..publication_cleanup import sweep
 from .adaptive import estimates
 from .dispatch import Dispatch
-from .hardware import VIDEO_STAGES, DEFAULT_ALLOWED
+from .hardware import DEFAULT_ALLOWED, VIDEO_STAGES
 from .meter import Meter
+from .offers import Offers
 from .preflight import check_host
 from .process_accounting import account
 from .resource_v1 import PERIOD, VERSION, Sampler
 from .telemetry import Counter
-from ..database import create_database_engine, create_session_factory
-from ..ooosplat_experiment import ExperimentQueue, experiment_settings, queue_directory, online_busy
-from ..ooosplat_pool import mark_interrupted, TERMINAL
-from ..publication_cleanup import sweep
-from ..models import Job
 
 
 def lock(stack, path):
@@ -148,7 +149,9 @@ def observed(cards, jobs, roots_on_disk, group):
             cards[byid[uid]]["blocked"] = True
 
 
-def run_batch(repo, settings, factory, queue, devices, out, stack, control, inputs=None):
+def run_batch(
+    repo, settings, factory, queue, devices, out, stack, control, inputs=None, offers=None
+):
     benchmark = bool(inputs)
     group = cgroup("self")
     cg = Path("/sys/fs/cgroup") / group.lstrip("/")
@@ -361,6 +364,7 @@ def run_batch(repo, settings, factory, queue, devices, out, stack, control, inpu
                 del jobs[name]
 
     meter = Meter(layout.workers, cg, layout.host)
+    meter.start(stack)
     log(
         "profile",
         policy="U1",
@@ -419,6 +423,13 @@ def run_batch(repo, settings, factory, queue, devices, out, stack, control, inpu
                 if j in visible and visible[j]["begin"] <= budget["at"] - budget["interval"]
             }
             sample = sampler.sample()
+            policy = plan.describe(budget, visible, waiting)
+            if offers:
+                draining = (queue.root.parent / "draining.json").exists() or online_busy(settings)
+                offers.emit(
+                    offers.active, cards, jobs, active, waiting, preparing, policy, budget,
+                    draining, plan,
+                )
             count_samples += 1
             errors += int(bool(sample["sample_errors"]))
             print(
@@ -434,7 +445,7 @@ def run_batch(repo, settings, factory, queue, devices, out, stack, control, inpu
                         preparing=sorted(preparing),
                         pending_preparation=sum(t["role"] == "prepare" for t in waiting.values()),
                         host=budget,
-                        cpu_policy=plan.describe(budget, visible, waiting),
+                        cpu_policy=policy,
                     )
                 ),
                 file=stats,
@@ -519,8 +530,11 @@ def main():
         flush=True,
     )
     with ExitStack() as lifetime:
+        offers = None
         if not inputs:
             lock(lifetime, queue.root.parent / "worker.lock")
+            if path := os.getenv("GSPLAT_AGENT_CAPACITY_FILE"):
+                offers = Offers(path, layout, settings.data_root)
             for path in (queue.root.parent / "claims").glob("*.json"):
                 if not json.loads(path.read_text()).get("settled"):
                     raise RuntimeError("Active whole-job worker")
@@ -528,6 +542,11 @@ def main():
             if not inputs:
                 sweep(settings, factory)
                 if not next(eligible(queue, factory, {}), None):
+                    if offers:
+                        offers.emit(
+                            offers.idle, smi,
+                            online_busy(settings) or (queue.root.parent / "draining.json").exists(),
+                        )
                     time.sleep(2)
                     continue
             out = args.output if inputs else settings.data_root / "phase-monitor" / uuid.uuid4().hex
@@ -550,6 +569,7 @@ def main():
                     stack,
                     tmp + "/control",
                     inputs,
+                    offers,
                 )
             if inputs:
                 break

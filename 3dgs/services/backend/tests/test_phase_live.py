@@ -105,7 +105,7 @@ def test_legacy_lease(monkeypatch):
         assert gpu == "2"
 
 
-@pytest.mark.parametrize("count", [1, 2, 4, 8])
+@pytest.mark.parametrize("count", [1, 2, 4, 6, 8])
 def test_pressure_inputs(tmp_path, count):
     import hashlib
 

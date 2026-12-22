@@ -9,7 +9,7 @@ PYTHONPATH=src python3 examples/schedule_phases.py
 PYTHONPATH=src python3 -m pytest tests/test_phase*.py tests/test_cluster_planner.py
 ```
 
-The example drains synthetic batches of 8, 16, 32 and 64 jobs and compares two
+The example drains synthetic batches of 8, 16, 32, 48 and 64 jobs and compares two
 node offers. Its fixed-duration waves test placement, **not throughput**.
 The tests use the backend's development dependencies.
 
@@ -58,7 +58,7 @@ and native-only jobs are not included in the sweep.
 
 ## U1: unified single-host video policy
 
-Configure exactly 1, 2, 4 or 8 physical NVIDIA GPUs per host, including mixed models.
+Configure exactly 1, 2, 4, 6 or 8 physical NVIDIA GPUs per host, including mixed models.
 This count applies to the configured pool, not the machine's installed GPU count
 or a point-in-time number of free devices. Temporarily unavailable cards get no
 new grants. Healthy members retain their original per-board policies.
@@ -68,6 +68,7 @@ new grants. Healthy members retain their original per-board policies.
 | 1 | D7/M4 | 2 | 2 | 4 | 7 |
 | 2 | D7/M4 | 4 | 4 | 8 | 14 |
 | 4 | D7/M4 | 8 | 8 | 16 | 28 |
+| 6 | D7/M4 | 12 | 12 | 24 | 42 |
 | 8 | D7/M4 | 16 | 16 | 32 | 56 |
 
 These are node-wide upper bounds for all GPU memory sizes. Individual
@@ -106,7 +107,7 @@ recapture work, optional rescue, or implicit conversion of unknown requests.
   groups first. Require at least two worker CPUs and an effective quota of
   two cores. Apply the returned worker affinity and thread settings in the
   launcher. Do not use the legacy CPU slot count in U1.
-- All four configurations use the same per-device GPU policy regardless
+- All five configurations use the same per-device GPU policy regardless
   of VRAM size: D7/M4 SM ceilings, the five-second 90th percentile, and up
   to four training grants within seven combined heavy grants. C3 is an
   explicit benchmark only. These are starting rules, not measured
@@ -121,7 +122,7 @@ recapture work, optional rescue, or implicit conversion of unknown requests.
 
 ### Queue order and initial budgets
 
-The same table applies to 1, 2, 4 and 8 configured boards, including mixed models.
+The same table applies to 1, 2, 4, 6 and 8 configured boards, including mixed models.
 CPU estimates below assume 140 effective worker CPUs and 24 SfM threads.
 The SM ceiling tests current activity **before** a grant. The warmup charge
 is added for five seconds **after** a grant when evaluating further work.

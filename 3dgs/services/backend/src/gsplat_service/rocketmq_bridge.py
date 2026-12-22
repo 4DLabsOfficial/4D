@@ -700,6 +700,9 @@ def main():
     time.tzset()
     config = BridgeConfig.from_env()
     mode = os.environ.get("GSPLAT_MQ_TRANSPORT", "grpc")
+    agent = os.environ.get("GSPLAT_MQ_CLAIM_AGENT", "0")
+    if agent not in ("0", "1") or (agent == "1" and mode != "remoting"):
+        raise ValueError("The claim agent requires Remoting and an explicit 0/1 switch")
     if mode == "remoting":
         port = int(os.environ["GSPLAT_MQ_REMOTING_PORT"])
         if port in (urlsplit(config.backend).port, config.callback_port):
@@ -709,8 +712,14 @@ def main():
         broker = Broker()
     else:
         raise ValueError("Unsupported RocketMQ transport")
+    if agent == "1":
+        from .claim_agent import from_env
+
+        bridge = from_env(config, broker)
+    else:
+        bridge = Bridge(config, broker)
     uvicorn.run(
-        make_app(Bridge(config, broker)),
+        make_app(bridge),
         host="127.0.0.1",
         port=config.callback_port,
         access_log=False,
@@ -718,4 +727,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from .rocketmq_bridge import main as run
+
+    run()

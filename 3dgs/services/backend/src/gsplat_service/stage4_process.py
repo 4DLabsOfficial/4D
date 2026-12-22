@@ -23,12 +23,12 @@ from pathlib import Path
 # installed. Keep its sibling policy import working in both invocation forms.
 if __package__:
     from .stage4_policy import EXCLUDED_GPU_KEYS
-    from .stage4_resources import query_gpus, unavailable_gpus
+    from .stage4_resources import job_memory_floor, query_gpus, unavailable_gpus
 else:
     from stage4_policy import EXCLUDED_GPU_KEYS
 
     # The sibling probe is also used by this standalone transient-service entry.
-    from stage4_resources import query_gpus, unavailable_gpus
+    from stage4_resources import job_memory_floor, query_gpus, unavailable_gpus
 
 
 def write_json(path: Path, value: dict):
@@ -97,7 +97,9 @@ def execute(spec_path: Path) -> int:
                 if admission != "foreign-compute-free-v1":
                     raise ValueError("unknown GPU admission policy")
                 try:
-                    blocked = unavailable_gpus(query_gpus(), set(spec["gpus"]))
+                    blocked = unavailable_gpus(
+                        query_gpus(), set(spec["gpus"]), min_free_mib=job_memory_floor(spec["env"])
+                    )
                     reason = "foreign_compute_or_insufficient_memory"
                 except Exception:
                     blocked = set(spec["gpus"])

@@ -27,7 +27,7 @@ VIDEO_STAGES = (
 CPU_STAGES = frozenset({"prepare", "cpu_retrieval", "cpu_verification"})
 GPU_STAGES = frozenset(VIDEO_STAGES) - CPU_STAGES
 DEFAULT_ALLOWED = (0, 1, 2, 3)
-U1_COUNTS = (1, 2, 4, 8)
+U1_COUNTS = (1, 2, 4, 6, 8)
 
 
 def validate_devices(devices: Sequence[int], allowed: Sequence[int]) -> None:

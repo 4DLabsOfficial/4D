@@ -50,7 +50,7 @@ class Dispatch:
             boards,
             cpu_busy=budget["cpu"],
             available_gib=budget["free_gib"],
-            cpu_sample_at=budget["at"],
+            cpu_sample_at=budget.get("cpu_sample_at", budget["at"]),
             observed_cores={
                 self.tickets[job]: value
                 for job, value in budget["live_job_cores"].items()
@@ -72,7 +72,7 @@ class Dispatch:
             core_reserved=b.reserved,
             core_warming=b.warming,
             core_ceiling=b.ceiling,
-            core_sample_at=budget["at"],
+            core_sample_at=budget.get("cpu_sample_at", budget["at"]),
         )
         self.tickets[task["job"]] = grant.ticket
         return key, gpu
@@ -84,7 +84,7 @@ class Dispatch:
         b = adaptive_budget(
             self.node.host,
             now,
-            now,
+            sample.get("cpu_sample_at", now),
             sample["cpu"],
             sample["free_gib"],
             [(t["lease"], t["role"], t["begin"]) for t in visible.values()],

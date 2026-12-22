@@ -13,7 +13,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from .runtime_resources import environment_slot, interruptible_wait, wait_record
-from .stage4_resources import query_gpus
+from .stage4_resources import job_memory_floor, query_gpus
 
 VARIABLE = "SPLAT_RUNTIME_GPU_GUARD"
 PROFILE = "foreign-compute-free-v1"
@@ -69,8 +69,8 @@ def blocked_reason(environment, groups):
         if foreign:
             return "foreign_compute_pids=" + ",".join(map(str, foreign))
         # An owned parent can legitimately keep tensors on this card. Do not
-        # demand 32GiB free again in that case (it would wait for itself forever).
-        if not device.pids and device.free_mib < 32768:
+        # demand the idle floor again in that case (it would wait for itself forever).
+        if not device.pids and device.free_mib < job_memory_floor(environment):
             return "insufficient_idle_gpu_memory"
         return None
     except Exception:

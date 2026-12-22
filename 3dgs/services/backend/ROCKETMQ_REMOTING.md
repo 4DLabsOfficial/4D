@@ -5,6 +5,10 @@ This optional adapter follows the 4DLabs integration document at
 HTTP API or change reconstruction, source-ticket download, or OSS publication.
 The existing gRPC mode remains the default.
 
+For resource-driven task pulls on multiple GPU hosts, see the
+[claim agent runbook](CLAIM_AGENT.md). Enable it on both sides of the
+loopback connection instead of using the task push consumer described below.
+
 ## Process boundaries
 
 - The Java RocketMQ SDK consumes task messages in clustering mode. It returns
@@ -25,10 +29,10 @@ The existing gRPC mode remains the default.
 ## Staging configuration
 
 Build the adapter with a platform-approved JDK 17 and Apache RocketMQ Remoting
-libraries. The build does not require a broker connection:
+5.5.1 libraries. The build does not require a broker connection:
 
 ```sh
-javac --release 17 -cp "$ROCKETMQ_HOME/lib/*" -d "$ADAPTER_CLASSES" remoting/RemotingAdapter.java
+javac --release 17 -cp "$ROCKETMQ_HOME/lib/*" -d "$ADAPTER_CLASSES" remoting/RemotingAdapter.java remoting/AdapterRouteProbe.java
 java -cp "$ADAPTER_CLASSES:$ROCKETMQ_HOME/lib/*" RemotingAdapter
 ```
 
