@@ -14,6 +14,7 @@ import struct
 from contextlib import closing
 from pathlib import Path
 
+MAIN_MAP_IMAGES = 250
 MATCHING_PROFILE_VARIABLE = "OOOSPLAT_MATCHING_PROFILE"
 MATCHING_PROFILE = "adaptive-candidates-v1"
 DEFAULT_TREE = Path("/data1/3dgs/models/COLMAP/vocab_tree_faiss_flickr100K_words256K.bin")
@@ -35,7 +36,7 @@ def matching_configuration(environment: dict[str, str]) -> dict | None:
     order = environment.get("OOOSPLAT_IMAGE_ORDER", "unknown")
     if order not in {"unknown", "filename"}:
         raise ValueError("image order must be explicitly unknown or filename")
-    threshold = int(environment.get("OOOSPLAT_EXHAUSTIVE_MAX_IMAGES", "500"))
+    threshold = int(environment.get("OOOSPLAT_EXHAUSTIVE_MAX_IMAGES", str(MAIN_MAP_IMAGES)))
     if threshold < 2:
         raise ValueError("exhaustive matching threshold must be at least two images")
     tree = Path(environment.get("OOOSPLAT_VOCAB_TREE", str(DEFAULT_TREE)))

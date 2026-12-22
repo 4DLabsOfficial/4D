@@ -5,6 +5,8 @@ import an old job, reduce input coverage or change the Brush training recipe.
 """
 from __future__ import annotations
 
+from contextlib import closing
+
 import copy
 import json
 import os
@@ -75,13 +77,19 @@ def pose_reference(model,ids,pycolmap):
 
 
 def calibrated_database(database,camera):
-    with sqlite3.connect(database) as db:
+    with closing(sqlite3.connect(database)) as db:
         actual=list(db.execute('SELECT camera_id,model,width,height FROM cameras'))
         expected=[(camera.camera_id,int(camera.model),camera.width,camera.height)]
         if actual!=expected:raise ValueError('Source RGB and reference camera pixel domains differ')
         db.execute('UPDATE cameras SET params=?,prior_focal_length=1 WHERE camera_id=?',
                    (np.asarray(camera.params,dtype='<f8').tobytes(),camera.camera_id))
         db.commit()
+
+
+def restore_names(database, aliases):
+    """Finish the write transaction and release SQLite before native triangulation."""
+    with closing(sqlite3.connect(database)) as db, db:
+        return rename_images(db, aliases)
 
 
 def run(policy):
@@ -118,7 +126,13 @@ def run(policy):
         record(policy)
         print(PHASE_MARKER+name,file=sys.stderr,flush=True)
 
+    from ooosplat_lease import slot
     def ba(label,argv,db,config=None,phase_name=None):
+        stages={'known-pose-seed':'known_pose_seed','mapper':'continuation_mapper','triangulation':'final_triangulation',
+                'global-ba':'final_ba','recapture-cache':'recapture_cache','small-native-main':'main_mapping_ba'}
+        with slot(stages[label]) as card:
+            return run_stage(label,argv,db,config,phase_name,card)
+    def run_stage(label,argv,db,config,phase_name,gpu):
         if phase_name:phase(phase_name)
         argv=native_command(argv, os.environ)
         request=root/(label+'-request.json')
@@ -157,7 +171,7 @@ def run(policy):
         if not multi and len(seed.cameras)!=1:
             raise ValueError('Shared-intrinsics SfM requires one actual shared camera')
         camera=None if multi else next(iter(seed.cameras.values()))
-        with sqlite3.connect(database.as_uri()+'?mode=ro',uri=True) as db:
+        with closing(sqlite3.connect(database.as_uri()+'?mode=ro',uri=True)) as db:
             original_ids=dict(db.execute('SELECT name,image_id FROM images'))
             ids={value:key for key,value in original_ids.items()}
             verified=[(ids[p//2147483647],ids[p%2147483647]) for p, in db.execute('SELECT pair_id FROM two_view_geometries WHERE rows>0')]
@@ -173,36 +187,32 @@ def run(policy):
             from ooosplat_sp_candidates import PROFILE as SP_PROFILE,candidates as propose
             if candidate_profile!=SP_PROFILE:raise ValueError('Unknown SP candidate experiment')
             phase('candidates')
-            pairs,candidate_receipt=propose(database,names,policy['main_map_receipt'],binary,os.environ)
+            with slot('cpu_retrieval'):
+                pairs,candidate_receipt=propose(database,names,policy['main_map_receipt'],binary,os.environ)
             timings['candidates']=candidate_receipt['retrieval_seconds']
             policy['candidate_policy']=candidate_receipt
         else:
             pairs=candidate_pairs(names,set(names),verified)
         pair_path=root/'pairs.txt'
         pair_path.write_text(''.join(f'{aliases[a]} {aliases[b]}\n' for a,b in pairs))
-        configure_offline_hloc()
-        from hloc import extract_features,match_features,reconstruction,triangulation
         features,matches=root/'features.h5',root/'matches.h5'
-        def match_observations():
-            profile=os.environ.get('OOOSPLAT_FEATURE_REUSE_PROFILE')
-            if profile:
-                from ooosplat_feature_reuse import PROFILE,match
-                if profile!=PROFILE:raise ValueError('Unknown exact feature reuse profile')
-                return match(copy.deepcopy(match_features.confs['superpoint+lightglue']),pair_path,features,
-                             matches=matches,receipt=root/'feature-reuse.json')
-            return match_features.main(copy.deepcopy(match_features.confs['superpoint+lightglue']),
-                                       pair_path,features,matches=matches)
-        for name,action in [
-            ('features',lambda:extract_features.main(copy.deepcopy(extract_features.confs['superpoint_inloc']),aliased,
-                image_list=list(aliases.values()),feature_path=features,as_half=False)),
-            ('matching',match_observations)]:
-            phase(name);tick=time.monotonic()
+        descriptor=root/'feature-child.json'
+        save(descriptor,{'images':str(aliased),'pairs':str(pair_path),'aliases':list(aliases.values())})
+        for name,role in [('features','superpoint_extraction'),('matching','neural_feature_matching')]:
+            phase(name)
             if name == 'matching' and policy['input_kind'] == 'images':
                 from ooosplat_photo_masks import filter_features, native_photo_masks
                 masks = native_photo_masks(database)
                 if masks is not None:
                     policy['learned_foreground_masks'] = filter_features(features, aliases, masks)
-            action();timings[name]=time.monotonic()-tick
+            with slot(role):
+                tick=time.monotonic()
+                subprocess.run([sys.executable,str(Path(__file__)),'--feature-child',name,str(descriptor)],check=True)
+            timings[name]=time.monotonic()-tick
+        from learned_observation_audit import RUNTIME
+        for directory in [RUNTIME/'python-deps',RUNTIME/'lightglue',RUNTIME/'hloc']:
+            sys.path.insert(0,str(directory))
+        from hloc import reconstruction,triangulation
         phase('verification')
         from runtime_resources import environment_slot
         import_started=time.monotonic()
@@ -221,14 +231,14 @@ def run(policy):
         # PyCOLMAP's verifier has no exposed thread-count option in the pinned
         # build. Bound concurrent verifiers with the SAME CPU/IO admission as
         # native mapper/BA, rather than letting six all-core pools overlap.
-        with environment_slot(os.environ,'sfm',on_wait=lambda:print(
+        with slot('cpu_verification'), environment_slot(os.environ,'sfm',on_wait=lambda:print(
                 '[SplatCapture resources] waiting for verification CPU/IO admission',flush=True)):
             tick=time.monotonic()
             if multi:
                 verify_once(learned,pair_path,None,root,pycolmap,photo_cameras=posed_cameras(seed))
             else:
                 verify_once(learned,pair_path,camera,root,pycolmap)
-            with sqlite3.connect(learned) as db:learned_ids=rename_images(db,aliases)
+            learned_ids=restore_names(learned, aliases)
             timings['verification']=import_seconds+time.monotonic()-tick
         reference=pose_reference(seed,learned_ids,pycolmap)
         pose_root=root/'pose-only-reference';pose_root.mkdir();reference.write(pose_root)
@@ -236,7 +246,8 @@ def run(policy):
         argv=known_pose_arguments(binary,learned,images,pose_root,learned_seed)+['--Mapper.random_seed','42']
         ba('known-pose-seed',argv,learned,phase_name='known-pose-seed')
         model=pycolmap.Reconstruction(learned_seed);audit_seed(reference,model,multi=multi)
-        with sqlite3.connect(learned.as_uri()+'?mode=ro',uri=True) as db:seed_feature_identity(registered(model),db)
+        with closing(sqlite3.connect(learned.as_uri()+'?mode=ro',uri=True)) as db:
+            seed_feature_identity(registered(model),db)
         if not model.points3D:raise ValueError('Main-map poses/calibration provide no valid learned-feature 3D tracks')
         models_root=root/'models';models_root.mkdir()
         mapper=command_options(binary,learned,images,learned_seed,models_root)
@@ -256,37 +267,43 @@ def run(policy):
         if not model_stats(model)['finite_usable']:raise ValueError('Final ordinary map has invalid geometry')
         model.write(final)
 
-        # A native reshoot extracts SIFT. Never let it index SP point2D rows.
-        # Build a separate SIFT cache in these SAME final poses/calibration;
-        # training/export still use the unchanged SP result below.
-        phase('recapture-cache')
-        if candidate_profile and policy['main_map_receipt']:
-            from ooosplat_sp_candidates import cache_links
-            links=cache_links(database,names,set(receipt['selected_files']),binary,os.environ)
-            timings['recapture-sift-anchor-links']=links['seconds']
-            policy['recapture_anchor_links']=links
-        cache_db=root/'recapture.db'
-        with sqlite3.connect(database.as_uri()+'?mode=ro',uri=True) as src,sqlite3.connect(cache_db) as dst:src.backup(dst)
-        if multi:
-            with sqlite3.connect(cache_db) as db:
-                apply_calibration(db,posed_cameras(model))
-        else:
-            final_camera=next(iter(model.cameras.values()));calibrated_database(cache_db,final_camera)
-        cache_reference=pose_reference(model,original_ids,pycolmap)
-        cache_poses=root/'recapture-poses';cache_poses.mkdir();cache_reference.write(cache_poses)
-        cache_model=root/'recapture-model';cache_model.mkdir()
-        argv=known_pose_arguments(binary,cache_db,images,cache_poses,cache_model)+['--Mapper.random_seed','42']
-        ba('recapture-cache',argv,cache_db)
-        cached=pycolmap.Reconstruction(cache_model);cache_check=audit_seed(cache_reference,cached,multi=multi)
-        with sqlite3.connect(cache_db.as_uri()+'?mode=ro',uri=True) as db:cache_check.update(seed_feature_identity(registered(cached),db))
-        if not model_stats(cached)['finite_usable']:raise ValueError('Recapture-compatible cache is not finite')
+        if os.environ.get("OOOSPLAT_BUILD_RECAPTURE_CACHE") == "1":
+            # A native reshoot extracts SIFT. Never let it index SP point2D rows.
+            # Build a separate SIFT cache in these SAME final poses/calibration;
+            # training/export still use the unchanged SP result below.
+            phase('recapture-cache')
+            if candidate_profile and policy['main_map_receipt']:
+                from ooosplat_sp_candidates import cache_links
+                with slot('recapture_anchor_matching'):
+                    links=cache_links(database,names,set(receipt['selected_files']),binary,os.environ)
+                timings['recapture-sift-anchor-links']=links['seconds']
+                policy['recapture_anchor_links']=links
+            cache_db=root/'recapture.db'
+            with (closing(sqlite3.connect(database.as_uri()+'?mode=ro',uri=True)) as src,
+                  closing(sqlite3.connect(cache_db)) as dst):
+                src.backup(dst)
+            if multi:
+                with closing(sqlite3.connect(cache_db)) as db, db:
+                    apply_calibration(db,posed_cameras(model))
+            else:
+                final_camera=next(iter(model.cameras.values()));calibrated_database(cache_db,final_camera)
+            cache_reference=pose_reference(model,original_ids,pycolmap)
+            cache_poses=root/'recapture-poses';cache_poses.mkdir();cache_reference.write(cache_poses)
+            cache_model=root/'recapture-model';cache_model.mkdir()
+            argv=known_pose_arguments(binary,cache_db,images,cache_poses,cache_model)+['--Mapper.random_seed','42']
+            ba('recapture-cache',argv,cache_db)
+            cached=pycolmap.Reconstruction(cache_model);cache_check=audit_seed(cache_reference,cached,multi=multi)
+            with closing(sqlite3.connect(cache_db.as_uri()+'?mode=ro',uri=True)) as db:
+                cache_check.update(seed_feature_identity(registered(cached),db))
+            if not model_stats(cached)['finite_usable']:raise ValueError('Recapture-compatible cache is not finite')
+            policy.update(cache_feature_family='sift',
+                          recapture_cache={'database': str(cache_db), 'model': str(cache_model), 'audit': cache_check})
         output.mkdir(exist_ok=True)
         if any(output.iterdir()):raise FileExistsError('Native mapper output must be empty')
         destination=output/'0';destination.mkdir();model.write(destination)
         policy.update(status='complete',main_seed=str(seed_path),candidate_pairs=len(pairs),
                       registered_images=model.num_reg_images(),sfm_points=len(model.points3D),cleanup=cleanup,
-                      training_feature_family='superpoint',cache_feature_family='sift',
-                      recapture_cache={'database':str(cache_db),'model':str(cache_model),'audit':cache_check},
+                      training_feature_family='superpoint',
                       source_frames_removed=False,source_backfill=False,phase_seconds=timings.copy())
         phase('complete')
     except BaseException as error:
@@ -325,7 +342,29 @@ def finalize(project):
 
 
 if __name__=='__main__':
-    if len(sys.argv)==3 and sys.argv[1]=='--ba':
+    if len(sys.argv)==4 and sys.argv[1]=='--feature-child':
+        descriptor=Path(sys.argv[3])
+        root=descriptor.parent
+        data=json.loads(descriptor.read_text())
+        configure_offline_hloc()
+        from hloc import extract_features,match_features
+        features=root/'features.h5'
+        if sys.argv[2]=='features':
+            extract_features.main(copy.deepcopy(extract_features.confs['superpoint_inloc']),
+                Path(data['images']),image_list=data['aliases'],feature_path=features,as_half=False)
+        elif sys.argv[2]=='matching':
+            from ooosplat_feature_reuse import PROFILE,match
+            profile=os.environ.get('OOOSPLAT_FEATURE_REUSE_PROFILE')
+            conf=copy.deepcopy(match_features.confs['superpoint+lightglue'])
+            if not profile:
+                match_features.main(conf,Path(data['pairs']),features,matches=root/'matches.h5')
+            elif profile==PROFILE:
+                match(conf,Path(data['pairs']),features,matches=root/'matches.h5',receipt=root/'feature-reuse.json')
+            else:
+                raise ValueError('Feature reuse profile mismatch')
+        else:
+            raise ValueError('Unknown feature role')
+    elif len(sys.argv)==3 and sys.argv[1]=='--ba':
         from ooosplat_060_ba import run as run_ba
         request=json.loads(Path(sys.argv[2]).read_text());run_ba(request['command'],Path(request['database']))
     else:run(json.loads(Path(sys.argv[1]).read_text()))

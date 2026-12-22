@@ -1,4 +1,5 @@
 import copy
+from contextlib import closing
 import importlib.util
 import sqlite3
 import sys
@@ -48,7 +49,8 @@ def test_actual_ba_worker_command_threads_match_preflight_without_mutating_recip
 
 
 def database(path):
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute("PRAGMA journal_mode=WAL")
         db.executescript('CREATE TABLE cameras(camera_id INTEGER PRIMARY KEY,model INTEGER,width INTEGER,height INTEGER,params BLOB,prior_focal_length INTEGER);'
                          'CREATE TABLE images(image_id INTEGER PRIMARY KEY,name TEXT);'
                          'CREATE TABLE matches(pair_id INTEGER PRIMARY KEY,rows INTEGER,cols INTEGER,data BLOB);'
@@ -56,6 +58,42 @@ def database(path):
         db.execute('INSERT INTO cameras VALUES(1,2,100,80,?,0)',(np.array([50.,50.,40.,0.],dtype='<f8').tobytes(),))
         db.execute('INSERT INTO images VALUES(1,"sp_frame.jpg")')
     return path
+
+
+def test_no_python_connection_crosses_native_boundaries(tmp_path, monkeypatch):
+    path = database(tmp_path / "database.db")
+    connect = sqlite3.connect
+    held = []
+
+    def track(*args, **kwargs):
+        held.append(connect(*args, **kwargs))
+        return held[-1]
+
+    def require_closed():
+        for db in held:
+            with pytest.raises(sqlite3.ProgrammingError, match="closed"):
+                db.execute("SELECT 1")
+
+    def native(*args, **kwargs):
+        assert held
+        require_closed()
+        with closing(connect(path)) as db:
+            assert db.execute("SELECT prior_focal_length FROM cameras").fetchone() == (1,)
+
+    monkeypatch.setattr(sqlite3, "connect", track)
+    camera = SimpleNamespace(camera_id=1, model=2, width=100, height=80, params=[73., 50., 40., 0.])
+    receipt = performance.verify_once(path, tmp_path/"pairs", camera, tmp_path, SimpleNamespace(verify_matches=native))
+    require_closed()
+    performance.reuse_verified(path, receipt, 42)
+    require_closed()
+    with closing(connect(path)) as db, db:
+        db.execute("INSERT INTO two_view_geometries VALUES (1, 2, 0, 2, NULL)")
+        db.execute("UPDATE cameras SET prior_focal_length=0")
+    with pytest.raises(ValueError, match="unverified"):
+        performance.verify_once(path, tmp_path/"pairs", camera, tmp_path, SimpleNamespace(verify_matches=native))
+    require_closed()
+    with closing(connect(path)) as db:
+        assert db.execute("SELECT prior_focal_length FROM cameras").fetchone() == (0,)
 
 
 def test_single_pass_uses_real_calibration_before_only_official_call(tmp_path):

@@ -10,7 +10,7 @@ import sys
 import uuid
 from pathlib import Path
 
-from ooosplat_engine import IMAGE, LIBRARIES, engine_environment
+from ooosplat_engine import IMAGE, LIBRARIES, engine_environment, vulkan_icd
 
 NODE_ENV = Path("/data/3dgs/conda_envs/gsplat-service")
 TOOL = Path("/data/3dgs/tools/splat-transform")
@@ -58,7 +58,7 @@ def main() -> None:
     for path, readonly in mounts:
         prefix += ["--mount", f"type=bind,src={path},dst={path}" + (",readonly" if readonly else "")]
     bindings = [
-        (Path("/usr/share/vulkan/icd.d/nvidia_icd.json"), "/etc/vulkan/icd.d/nvidia_icd.json"),
+        (vulkan_icd(), "/etc/vulkan/icd.d/nvidia_icd.json"),
         (Path("/usr/share/glvnd/egl_vendor.d/10_nvidia.json"), "/usr/share/glvnd/egl_vendor.d/10_nvidia.json"),
     ]
     bindings += [

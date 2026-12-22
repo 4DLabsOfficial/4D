@@ -59,7 +59,7 @@ def configuration(environment):
     kind=environment.get(INPUT_VARIABLE)
     if kind not in {'video','images'}:raise ValueError('Ordinary SfM requires an explicit input kind')
     return {'profile':PROFILE,'input_kind':kind,'feature_family':'superpoint',
-        'matcher':'lightglue','research_only_weights':True,'main_map_max_images':500,
+        'matcher':'lightglue','research_only_weights':True,'main_map_max_images':THRESHOLD,
         'mapper_random_seed':42,'verification_random_seed':42,
         'mapper_global_function_tolerance':1e-6,'degensac':False,
         'post_ba_cleanup':'official-colmap-observation-filter',

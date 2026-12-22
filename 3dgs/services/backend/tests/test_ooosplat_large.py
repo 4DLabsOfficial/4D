@@ -79,7 +79,7 @@ def prepared(tmp_path):
     return create
 
 
-@pytest.mark.parametrize("count", [2, 90, 499, 500])
+@pytest.mark.parametrize("count", [2, 90, 249, 250])
 def test_small_jobs_keep_original_mapper(large, environment, prepared, count):
     args, _ = prepared(count)
     assert large.plan(args, environment) is None
@@ -96,14 +96,14 @@ def test_explicit_five_thousand_main_map_boundary(large, environment, prepared, 
         assert policy["prepared_images"] == 5001
 
 
-@pytest.mark.parametrize("count", [501, 1920, 10000])
+@pytest.mark.parametrize("count", [251, 501, 1920, 10000])
 def test_large_jobs_keep_all_images_and_bound_only_main_map(large, environment, prepared, count):
     args, _ = prepared(count)
     source = Path(args[2])
     before = hashlib.sha256(source.read_bytes()).hexdigest()
     policy = large.plan(args, environment)
     assert policy["prepared_images"] == count
-    assert policy["main_map_max_images"] == 500
+    assert policy["main_map_max_images"] == 250
     assert policy["all_source_images_retained"]
     assert policy["ba_function_tolerance"] == 0
     assert not policy["capture_order_known"]
@@ -207,7 +207,7 @@ def test_phase_progress_uses_work_boundaries_not_native_fake_total(large, prepar
     assert large.progress_message("Registered 9999 images", root) == (82, "Registering the remaining images")
     policy["stage"] = "main_map"
     path.write_text(json.dumps(policy))
-    assert large.progress_message("unrelated", root) == (68, "Reconstructing the keyframe map (up to 500 images)")
+    assert large.progress_message("unrelated", root) == (68, "Reconstructing the keyframe map (up to 250 images)")
     path.write_text("partial JSON")
     assert large.progress_message("ignored", root) is None
 
@@ -238,7 +238,7 @@ def test_native_entrypoint_keeps_single_gpu_and_dispatches_to_own_helper(
     _, argv, env = calls[0]
     policy = json.loads(argv[2])
     assert Path(argv[1]).name == "ooosplat_large.py"
-    assert policy["physical_gpu"] == 1 and policy["main_map_max_images"] == 500
+    assert policy["physical_gpu"] == 1 and policy["main_map_max_images"] == 250
     assert env["CUDA_VISIBLE_DEVICES"] == "1"
     assert "LD_PRELOAD" not in env
 
@@ -285,7 +285,7 @@ def test_selector_uses_stage5_analysis_environment_without_native_loader_overrid
     command, options = calls[0]
     assert command[0] == "/data/3dgs/conda_envs/gsplat-ppisp/bin/python"
     assert Path(command[1]).name == "select_sfm_keyframes.py"
-    assert command[command.index("--max-frames") + 1] == "500"
+    assert command[command.index("--max-frames") + 1] == "250"
     assert options["env"]["CUDA_VISIBLE_DEVICES"] == "1"
     assert "LD_LIBRARY_PATH" not in options["env"] and "LD_PRELOAD" not in options["env"]
 

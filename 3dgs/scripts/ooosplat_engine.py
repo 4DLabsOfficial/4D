@@ -45,6 +45,16 @@ BRUSH = Path(
 )
 BRUSH_SHA = "13d28ee06a388bc4e987774e890b594d60a75bba26064e82b4ee338a78f158a4"
 IMAGE = "nvidia/cuda:13.2.0-base-ubuntu24.04"
+
+
+def vulkan_icd():
+    for path in (Path("/usr/share/vulkan/icd.d/nvidia_icd.json"),
+                 Path("/etc/vulkan/icd.d/nvidia_icd.json")):
+        if path.is_file():
+            return path
+    raise FileNotFoundError("Missing NVIDIA Vulkan driver description")
+
+
 LIBRARIES = (
     "libvulkan.so.1",
     "libX11.so.6",
@@ -372,7 +382,7 @@ def brush_command(args: list[str], gpu: int, name: str) -> tuple[list[str], list
         "--mount",
         "type=bind,src=/usr/bin/vulkaninfo,dst=/opt/vulkaninfo,readonly",
         "--mount",
-        "type=bind,src=/usr/share/vulkan/icd.d/nvidia_icd.json,dst=/etc/vulkan/icd.d/nvidia_icd.json,readonly",
+        f"type=bind,src={vulkan_icd()},dst=/etc/vulkan/icd.d/nvidia_icd.json,readonly",
         "--mount",
         "type=bind,src=/usr/share/glvnd/egl_vendor.d/10_nvidia.json,dst=/usr/share/glvnd/egl_vendor.d/10_nvidia.json,readonly",
         "--workdir",
@@ -725,4 +735,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from ooosplat_lease import guarded_main
+    guarded_main(main)

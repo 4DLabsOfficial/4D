@@ -152,6 +152,12 @@ def test_new_photos_and_videos_use_full_upstream_cli_with_audit(
     source, job = tmp_path / ("photos" if images else "video.mp4"), tmp_path / "job"
     if images:
         source.mkdir()
+        monkeypatch.setenv("OOOSPLAT_PLAIN_SFM_PROFILE","plain-seeded-superpoint-lightglue-v1")
+        def select_photos(command, **kwargs):
+            assert command[1].endswith("ooosplat_photo_frames.py")
+            Path(command[-2]).mkdir()
+            Path(command[-1]).write_text("{}")
+        monkeypatch.setattr(pipeline.subprocess,"run",select_photos)
     else:
         source.touch()
     job.mkdir()
@@ -176,7 +182,7 @@ def test_new_photos_and_videos_use_full_upstream_cli_with_audit(
     with pytest.raises(RuntimeError, match="captured upstream launch"):
         pipeline.main()
     command, env = calls[0]
-    assert command[3:5] == ["generate", str(source)]
+    assert command[3:5] == ["generate", str(job / "photo-best-n" if images else source)]
     assert command[-2:] == ["--quality", "balanced"]
     assert env[engine.SFM_PROFILE_VARIABLE] == engine.SFM_PROFILE
     assert env[engine.BACKEND_VARIABLE] == "ooosplat-060"

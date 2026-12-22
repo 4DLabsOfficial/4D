@@ -1,4 +1,4 @@
-"""The 500-image main map uses upstream matching/mapper, not old capped SfM."""
+"""The 250-image main map uses upstream matching/mapper, not old capped SfM."""
 
 import hashlib
 import importlib
@@ -73,7 +73,7 @@ def test_subset_retains_ids_pixels_features_and_calibration_not_large_matches(ma
 
 @pytest.mark.parametrize(
     "names",
-    [[], ["1.png"], ["1.png", "1.png"], [f"{i}.png" for i in range(501)], ["1.png", "missing.png"]],
+    [[], ["1.png"], ["1.png", "1.png"], [f"{i}.png" for i in range(251)], ["1.png", "missing.png"]],
 )
 def test_invalid_selection_never_creates_database(main_map, database, names):
     target = database.with_name("invalid.db")

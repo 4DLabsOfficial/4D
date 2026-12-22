@@ -378,8 +378,6 @@ class CloudRecapture:
                             str(folder / "selection"),
                             "--main-scripts",
                             str(self.main_scripts),
-                            "--max-frames",
-                            "600",
                         ],
                         stdout=log,
                         stderr=subprocess.STDOUT,

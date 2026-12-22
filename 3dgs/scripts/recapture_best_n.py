@@ -22,7 +22,7 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-MAX_FRAMES = 600
+MAX_FRAMES = 300
 
 
 def digest(path: Path) -> str:
@@ -35,7 +35,7 @@ def digest(path: Path) -> str:
 
 def budget(total: int, maximum: int) -> int:
     if type(maximum) is not int or not 2 <= maximum <= MAX_FRAMES:
-        raise ValueError("recapture maximum must be an integer from 2 through 600")
+        raise ValueError(f"recapture maximum must be an integer from 2 through {MAX_FRAMES}")
     if type(total) is not int or total < 2:
         raise ValueError("too few decoded video frames")
     return min(total, maximum)

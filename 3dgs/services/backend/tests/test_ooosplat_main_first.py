@@ -84,7 +84,7 @@ def test_opt_in_only_and_no_bridge_pair_imports(main_first, scene):
     assert main_first.plan(["sequential_matcher", "--help"], env, matching) is None
     assert main_first.plan(args, env, dict(upstream_command="exhaustive_matcher")) is None
     result = main_first.plan(args, env, matching)
-    assert result["prepared_images"] == 501 and result["main_map_max_images"] == 500
+    assert result["prepared_images"] == 501 and result["main_map_max_images"] == 250
     assert result["tri_ignore_two_view_tracks"] == 1
     assert result["sequential_arguments"] == args
 

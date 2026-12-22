@@ -9,6 +9,7 @@ in this new job, using their saved poses and the same SP/LightGlue algorithm.
 from __future__ import annotations
 
 import copy
+from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -100,7 +101,7 @@ def snapshot_database(source, target):
         path = Path(str(source) + suffix)
         if path.exists():
             shutil.copy2(path, Path(str(local) + suffix))
-    with sqlite3.connect(local) as src, sqlite3.connect(target) as dst:
+    with closing(sqlite3.connect(local)) as src, closing(sqlite3.connect(target)) as dst, dst:
         src.backup(dst)
         dst.execute("PRAGMA journal_mode=DELETE")
 
@@ -231,7 +232,7 @@ def main():
     old_model = pycolmap.Reconstruction(reference["model"])
     database = project / "work/colmap/database.db"
     snapshot_database(reference["database"], database)
-    with sqlite3.connect(database) as db:
+    with closing(sqlite3.connect(database)) as db:
         old_ids = dict(db.execute("SELECT name,image_id FROM images"))
         old_verified_pairs = list(db.execute("SELECT pair_id FROM two_view_geometries WHERE rows>0"))
     old_names = sorted(old_ids)
@@ -272,11 +273,11 @@ def main():
             for name in old_names:
                 key = "sp_" + name if reference["aliases"] else name
                 src.copy(src[key], dst, name=name)
-        with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True) as db:
+        with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as db:
             seed_feature_identity(registered(old_model), db)
     else:
         # Reset all SIFT feature axes before importing SP, including geometry.
-        with sqlite3.connect(database) as db:
+        with closing(sqlite3.connect(database)) as db, db:
             for table in ["keypoints", "descriptors", "matches", "two_view_geometries"]:
                 db.execute("DELETE FROM " + table)
         old_pairs = set()
@@ -402,7 +403,7 @@ def main():
         pycolmap.verify_matches(database, pairs_file, options=verification_options(random_seed=42))
         timings["new_geometric_verification"] = time.monotonic() - tick
     seed = root / "seed"; seed.mkdir(); old_model.write(seed)
-    with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as db:
         seed_feature_identity(registered(old_model), db)
     phase("mapper", 55, "Extending the original map and jointly optimizing cameras and 3D points")
     output = root / "models"; output.mkdir()

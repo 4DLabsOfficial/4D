@@ -75,12 +75,14 @@ def test_mobile_service_pins_the_single_selected_algorithm() -> None:
 
 
 def test_worker_runs_worldmirror_and_publishes_direct_artifacts(
-    tmp_path: Path,
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    monkeypatch.setenv("OOOSPLAT_BUILD_RECAPTURE_CACHE", "1")
     pipeline = executable(
         tmp_path / "tools" / "scripts" / "fake-pipeline.sh",
         """#!/usr/bin/env bash
 set -Eeuo pipefail
+test "$OOOSPLAT_BUILD_RECAPTURE_CACHE" = "0"
 project="$2"
 mkdir -p "$project/results" "$project/logs"
 printf '%s\\n' "$FPS" "$ITERATIONS" "$WORLDMIRROR_PYTHON" > "$project/preset.env"

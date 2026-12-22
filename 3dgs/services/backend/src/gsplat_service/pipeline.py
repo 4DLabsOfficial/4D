@@ -591,7 +591,9 @@ class PipelineRunner:
                 if not sog.is_file() or sog.stat().st_size == 0:
                     raise PipelineError("prepared SOG artifact is missing")
             else:
-                self._run_sog_conversion(job_id, model.resolve(), sog)
+                from .phase_scheduling.lease import slot
+                with slot("sog_conversion"):
+                    self._run_sog_conversion(job_id, model.resolve(), sog)
         except PipelineError as exc:
             if self.settings.require_sog:
                 raise
@@ -848,11 +850,20 @@ class PipelineRunner:
                     SPLAT_RUNTIME_PRIORITY_NS=str(int(job.created_at.timestamp() * 1e9)),
                     SPLAT_RUNTIME_TIMING_DB=str(queue_directory(self.settings).parent / "queue.db"),
                 )
+            if environment.get("SPLAT_PHASE_SOCKET"):
+                # U1 owns the CPU and GPU budgets. Do not queue a second time
+                # inside a granted BA stage or constrain the entire worker to one GPU.
+                environment.pop("SPLAT_RUNTIME_RESOURCE_ROOT", None)
+                environment["SPLAT_RUNTIME_SFM_THREADS"] = os.environ["SPLAT_RUNTIME_SFM_THREADS"]
             command = ["bash", str(pipeline_script), str(source), str(job_dir)]
             request = external_io.request_for_job(job_id) if external_job else None
             retain_recapture = self.settings.recapture_enabled and (
                 request is None or request.result_transport == "http"
             )
+            # Never inherit a cache opt-in from the worker host. Only a retained
+            # initial reconstruction needs a second, SIFT-compatible map.
+            build_cache = retain_recapture and (request is None or request.recapture is None)
+            environment["OOOSPLAT_BUILD_RECAPTURE_CACHE"] = "1" if build_cache else "0"
             if request is not None and request.recapture is not None:
                 from .recapture_cache import validate_selection
 
@@ -910,7 +921,9 @@ class PipelineRunner:
             finally:
                 session.close()
             if external_job and job_dir is not None and not self.settings.recapture_enabled:
-                external_io.purge_workspace(job_dir)
+                from .publication_cleanup import schedule
+                if request is not None:
+                    schedule(self.settings, self.session_factory, job_id, request.result_transport)
             return {"job_id": job_id, "status": "completed", "preset": asdict(preset)}
         except JobCancelled:
             if external_job:

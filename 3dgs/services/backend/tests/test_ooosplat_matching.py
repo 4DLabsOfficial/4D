@@ -52,7 +52,7 @@ def database(tmp_path):
 
 
 @pytest.mark.parametrize(
-    "count,command", [(2, "exhaustive"), (500, "exhaustive"), (501, "vocab_tree")]
+    "count,command", [(2, "exhaustive"), (250, "exhaustive"), (251, "vocab_tree")]
 )
 def test_auto_image_boundary_uses_real_database_count(
     matching, environment, database, count, command

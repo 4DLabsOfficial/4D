@@ -102,6 +102,27 @@ def test_production_request_accepts_absolute_http_urls(sample_video: Path) -> No
     validate_external_request(settings, request)
 
 
+def test_disabled_recapture_hides_existing_source_and_rejects_new_recapture(tmp_path, sample_video):
+    from test_recapture_cache import fixture
+    from gsplat_service.recapture_cache import latest, promote
+
+    client, settings, queued = make_service(tmp_path)
+    fixture(settings, "prior")
+    promote(settings, "prior")
+    assert not settings.recapture_enabled
+    headers = {"Authorization": f"Bearer {TOKEN}"}
+    route = "/v1/3dgs/datasets/300/recapture-source"
+    with client:
+        assert client.get(route).status_code == 401
+        response = client.get(route, headers=headers).json()
+        assert not response["available"] and "source_job_id" not in response
+        body = external_request(sample_video)
+        body["recapture"] = dict(source_job_id="prior", source_dataset_id=300)
+        assert not client.post("/v1/3dgs/jobs", json=body, headers=headers).json()["accepted"]
+        assert not queued
+        assert latest(settings, 300)["source_job_id"] == "prior"
+
+
 def test_recapture_uses_existing_auth_and_keeps_ordinary_submission(tmp_path, sample_video):
     from test_recapture_cache import fixture
     from gsplat_service.recapture_cache import promote

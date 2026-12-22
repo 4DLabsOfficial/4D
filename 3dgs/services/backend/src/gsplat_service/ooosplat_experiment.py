@@ -68,7 +68,13 @@ class OOOSplatPreset(PipelinePreset):
 def experiment_settings(repo: Path, gpu: int = 4, *, online: bool = False) -> Settings:
     if gpu not in range(8):
         raise ValueError("only physical GPUs 0–7 are authorized")
-    settings = Settings(_env_file=ENV_FILES)
+    portable = os.environ.get("GSPLAT_DEPLOY_CONFIG")
+    if portable:
+        path = Path(portable)
+        if (not path.is_absolute() or path.resolve() != path or not path.is_file()
+                or path.stat().st_uid != os.geteuid() or path.stat().st_mode & 0o077):
+            raise RuntimeError("Expected a private deployment file owned by the service user")
+    settings = Settings(_env_file=portable or ENV_FILES)
     if settings.data_root.resolve() != Path("/data1/3dgs/3dgs_app"):
         raise RuntimeError("expected the existing App data1 storage root")
     settings.stage4_enabled = False
@@ -82,6 +88,10 @@ def experiment_settings(repo: Path, gpu: int = 4, *, online: bool = False) -> Se
     settings.splat_transform_bin = str(repo / "scripts/ooosplat_sog.py")
     settings.splat_transform_node_bin = None
     settings.splat_transform_gpu = "0"
+    if portable:
+        if settings.environment != "production":
+            raise RuntimeError("Deployment requires production settings")
+        settings.validate_runtime()
     if not online:
         settings.mobile_web_dir = None
     return settings
@@ -239,7 +249,7 @@ def run_worker(settings: Settings) -> None:
                     ],
                     text=True,
                 )
-                if int(free.strip()) < 32768:
+                if int(free.strip()) < settings.stage4_min_free_gpu_mib:
                     time.sleep(2)
                     continue
                 try:

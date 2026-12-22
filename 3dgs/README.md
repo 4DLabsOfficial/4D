@@ -48,9 +48,9 @@ replace them with your own authorized services.
 Original video                         Image dataset
       |                                      |
 Analyze all decoded frames             Validate/unpack; retain source images
-Sharp Frames Best-N: up to 1,200              |
+Sharp Frames Best-N: up to 600          Best-N: up to 600 photos
       |                                      |
-SIFT main map: up to 500 images         Matching strategy by image count
+SIFT main map: up to 250 images         Matching strategy by image count
       |                                      |
 SuperPoint + LightGlue extension              |
 Temporal neighbors + main-map links + retrieval loops
@@ -69,15 +69,15 @@ Temporal neighbors + main-map links + retrieval loops
 
 [Sharp Frames Best-N](scripts/ooosplat_sharp_frames.py) evaluates low-resolution
 sharpness for every decoded source frame and combines sharpness with temporal
-coverage. It does not first sample at 8 FPS. Short videos use the same 1,200-frame
+coverage. It does not first sample at 8 FPS. Short videos use the same 600-frame
 ceiling, subject to source length and minimum spacing. Analysis thumbnails are
 not training data: selected source indices are extracted again, with scores,
 lists, and verification receipts. Longer inputs need more analysis time; image
-datasets skip this step. No additional source frames are later extracted: the
+datasets skip video decoding and use the same Best-N limit. No additional source frames are later extracted: the
 native Bridge is disabled. Unregistered selected images are not training views.
 
-For videos above 500 prepared images, choose at most 500 SIFT main-map images and
-exhaustively match that subset. Smaller videos retain sequential seed mapping.
+For videos above 250 prepared images, choose at most 250 SIFT main-map images and
+exhaustively match that subset. Smaller videos use exhaustive matching without an extension pass.
 SuperPoint features cover the complete selected set; temporal neighbors,
 main-map links, and vocabulary retrieval propose LightGlue pairs, followed by
 COLMAP geometric verification. Original calibration/poses establish SuperPoint
@@ -92,10 +92,10 @@ does not establish camera relationships.
 
 | Image input | Processing |
 | --- | --- |
-| At most 500 images | Exhaustive SIFT matching and incremental reconstruction |
-| More than 500 images | Retrieval matching, up to 500 main-map images, then remaining-view registration |
+| At most 250 images | Exhaustive SIFT matching and incremental reconstruction |
+| More than 250 images | Retrieval matching, up to 250 main-map images, then remaining-view registration |
 
-500 is a main-map budget, not an input/training-view ceiling. Features, matching,
+250 is a main-map budget, not an input/training-view ceiling. Features, matching,
 and applicable BA use GPU; local mapper BA uses Caspar GPU and global BA follows
 the verified backend selector. SfM also contains CPU work.
 
@@ -226,10 +226,10 @@ or upload protocols.
 Original SuperPoint map -> new SuperPoint/LightGlue matches -> incremental
 extension -> joint triangulation/BA -> standard Brush retraining. No warm/cold
 selector. Each attempt copies the original, not the previous recapture, and
-never overwrites the original model. Video selects up to 600 frames; photos
+never overwrites the original model. Recapture video selects up to 300 frames; photos
 accept 2-600 JPEG/PNG. Standard 15K/one-million/1920 settings remain.
 
-Reuse features/maps/retrieval caches rather than rebuilding the 500-image main
+Reuse features/maps/retrieval caches rather than rebuilding the 250-image main
 map. Legacy SIFT projects get separate SuperPoint references from original
 cameras. Real overlap is required; joint BA may modify original cameras and
 does not guarantee improvement or unchanged old regions. Complete images,
@@ -267,9 +267,9 @@ and feature assets. Cloning does not install these dependencies.
 
 | Setting | Purpose |
 | --- | --- |
-| `OOOSPLAT_DYNAMIC_FRAME_PROFILE=sharp-frames-best-n-2000-v1` | Historical identifier; effective ceiling 1,200 |
+| `OOOSPLAT_DYNAMIC_FRAME_PROFILE=sharp-frames-best-n-2000-v1` | Historical identifier; effective ceiling 600 |
 | `OOOSPLAT_MAIN_MAP_MATCHING_PROFILE=exhaustive-then-sequential-v1` | Main-map-first, not full-video SIFT |
-| `OOOSPLAT_MAIN_MAP_IMAGES=500` | Main-map budget |
+| `OOOSPLAT_MAIN_MAP_IMAGES=250` | Main-map budget; keep the exhaustive matching threshold at 250 as well |
 | `OOOSPLAT_PLAIN_SFM_PROFILE=plain-seeded-superpoint-lightglue-v1` | Video map extension |
 | `OOOSPLAT_CANDIDATE_PROFILE=main-temporal-retrieval-v1` | Temporal/main-map/retrieval candidates |
 | `OOOSPLAT_FEATURE_REUSE_PROFILE=gpu-lru-exact-v1` | Feature-tensor reuse without threshold changes |

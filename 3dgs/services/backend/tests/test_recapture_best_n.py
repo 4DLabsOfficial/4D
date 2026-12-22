@@ -15,27 +15,28 @@ def selection():
     return module
 
 
-@pytest.mark.parametrize("value", [0, 1, 601, 1200, 600.0, True])
-def test_budget_cannot_silently_return_to_3069_or_main_1200(selection, value):
+@pytest.mark.parametrize("value", [0, 1, 301, 600, 300.0, True])
+def test_reject_invalid_or_oversized_video_budget(selection, value):
     with pytest.raises(ValueError):
         selection.budget(11509, value)
 
 
-def test_six_hundred_limit_keeps_shorter_actual_inventory(selection):
-    assert selection.budget(11509, 600) == 600
-    assert selection.budget(60, 600) == 60
+def test_recapture_limit_keeps_shorter_actual_inventory(selection):
+    assert selection.MAX_FRAMES == 300
+    assert selection.budget(11509, 300) == 300
+    assert selection.budget(60, 300) == 60
 
 
 @pytest.mark.parametrize("indices", [[4, 3], [3, 3], [-1, 3], [3, 11509], [True, 4], [4]])
 def test_selected_indices_are_real_unique_and_chronological(selection, indices):
     with pytest.raises(ValueError):
-        selection.validate_indices(indices, 11509, 600)
+        selection.validate_indices(indices, 11509, 300)
 
 
 def test_valid_indices_keep_temporal_order(selection):
-    selection.validate_indices(list(range(0, 6000, 10)), 11509, 600)
+    selection.validate_indices(list(range(0, 6000, 20)), 11509, 300)
     with pytest.raises(ValueError):
-        selection.validate_indices(list(range(601)), 11509, 600)
+        selection.validate_indices(list(range(301)), 11509, 300)
 
 
 def test_export_is_original_resolution_and_same_native_jpeg_quality(selection, tmp_path):

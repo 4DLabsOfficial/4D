@@ -1,4 +1,4 @@
-"""Actual 500/501 dispatch and unchanged upstream options, with CUDA/GPU BA."""
+"""Actual 250/251 dispatch and unchanged upstream options, with CUDA/GPU BA."""
 
 import hashlib
 import importlib.util
@@ -59,7 +59,7 @@ def prepared(tmp_path):
     return create
 
 
-@pytest.mark.parametrize("count", [2, 90, 499, 500, 501, 1106])
+@pytest.mark.parametrize("count", [2, 90, 249, 250, 251, 1106])
 @pytest.mark.parametrize(
     "command",
     ["feature_extractor", "exhaustive_matcher", "sequential_matcher", "mapper", "matches_importer"],
@@ -76,10 +76,10 @@ def test_actual_count_boundary_and_read_only_inputs(modules, environment, prepar
         selected is not environment
         and environment[engine.SFM_PROFILE_VARIABLE] == engine.SFM_PROFILE
     )
-    assert audit["prepared_images"] == count and audit["threshold"] == 500
-    assert audit["route"] == ("upstream-small" if count <= 500 else "improved-large")
+    assert audit["prepared_images"] == count and audit["threshold"] == 250
+    assert audit["route"] == ("upstream-small" if count <= 250 else "improved-large")
     for variable in routing.CONDITIONAL_PROFILES:
-        assert selected.get(variable) == (None if count <= 500 else environment[variable])
+        assert selected.get(variable) == (None if count <= 250 else environment[variable])
     assert selected[engine.BA_PROFILE_VARIABLE] == engine.BA_PROFILE
     assert selected[engine.BACKEND_VARIABLE] == "native-success42"
     assert hashlib.sha256(db.read_bytes()).hexdigest() == before
@@ -124,7 +124,7 @@ def test_small_engine_preserves_upstream_options_and_requested_gpu_ba(
     modules, environment, prepared, monkeypatch, command
 ):
     routing, engine = modules
-    db, _ = prepared(500)
+    db, _ = prepared(250)
     original = [command, "--database_path", str(db)]
     if command == "sequential_matcher":
         original += ["--SequentialMatching.overlap", "10"]
@@ -168,7 +168,7 @@ def test_small_engine_preserves_upstream_options_and_requested_gpu_ba(
 
 def test_large_route_preserves_existing_matching_and_sfm(modules, environment, prepared):
     routing, engine = modules
-    db, _ = prepared(501)
+    db, _ = prepared(251)
     args = ["exhaustive_matcher", "--database_path", str(db)]
     selected, audit = routing.colmap_environment(args, environment)
     assert selected == environment and audit["route"] == "improved-large"
@@ -192,7 +192,7 @@ def test_main_map_budget_does_not_change_matching_route(modules, environment, pr
     routing, _ = modules
     environment["OOOSPLAT_MAIN_MAP_IMAGES"] = "5000"
     config = routing.configuration(environment)
-    assert config["threshold"] == 500 and config["main_map_max_images"] == 5000
+    assert config["threshold"] == 250 and config["main_map_max_images"] == 5000
     db, _ = prepared(2743)
     original = ["sequential_matcher", "--database_path", str(db)]
     selected, audit = routing.colmap_environment(original, environment)

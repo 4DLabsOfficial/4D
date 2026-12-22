@@ -21,7 +21,7 @@ from ooosplat_main_first import RECEIPT as MAIN_FIRST_RECEIPT
 from ooosplat_main_first import VARIABLE as MAIN_FIRST_VARIABLE
 from ooosplat_main_first import validate_receipt
 from ooosplat_main_map import PROFILE as UPSTREAM_MAIN_PROFILE
-from ooosplat_matching import DEFAULT_TREE, option_value, prepared_image_count
+from ooosplat_matching import DEFAULT_TREE, MAIN_MAP_IMAGES, option_value, prepared_image_count
 from ooosplat_routing import PROFILE as PROCESSING_PROFILE
 from ooosplat_routing import PROFILE_VARIABLE as PROCESSING_VARIABLE
 
@@ -53,7 +53,7 @@ def configuration(environment: dict[str, str]) -> dict | None:
         "native-success42", "ooosplat-060"
     }:
         raise ValueError("large datasets require the explicit profile and pinned COLMAP 4.2")
-    maximum = int(environment.get("OOOSPLAT_MAIN_MAP_IMAGES", "500"))
+    maximum = int(environment.get("OOOSPLAT_MAIN_MAP_IMAGES", str(MAIN_MAP_IMAGES)))
     if maximum < 20:
         raise ValueError("main-map budget must be at least 20")
     mode = environment.get("OOOSPLAT_MAPPING_MODE", "auto")

@@ -48,7 +48,7 @@ def test_unowned_resource_child_cannot_bypass_admission(monkeypatch, engine):
     with pytest.raises(ValueError,match='owning'):engine.main()
 
 
-@pytest.mark.parametrize('count',[90,500,501])
+@pytest.mark.parametrize('count',[90,250,251,500,501])
 @pytest.mark.parametrize('kind',['images','video'])
 def test_only_sp_continuation_skips_whole_stage_cpu_reservation(tmp_path, monkeypatch, engine,count,kind):
     database=tmp_path/'new.db'
@@ -69,7 +69,7 @@ def test_only_sp_continuation_skips_whole_stage_cpu_reservation(tmp_path, monkey
         calls.append('admitted')
         return SimpleNamespace(returncode=0)
     monkeypatch.setattr(engine.subprocess,'run',child)
-    if count<=500:
+    if count<=250:
         with pytest.raises(SystemExit) as exit:engine.main()
         assert exit.value.code==0 and calls==['admitted']
     else:

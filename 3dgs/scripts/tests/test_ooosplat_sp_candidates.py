@@ -44,7 +44,7 @@ def test_duplicate_inputs_cannot_lose_their_original_order():
     with pytest.raises(ValueError):temporal_pairs(['a','b'],{'other'})
 
 
-@pytest.mark.parametrize('count',[351,499,500])
+@pytest.mark.parametrize('count',[175,249,250])
 def test_adaptive_main_map_budget_is_a_ceiling(count):
     names=[f'frame_{i:04}.png' for i in range(1039)]
     actual=names[:count]
@@ -55,7 +55,7 @@ def test_adaptive_main_map_budget_is_a_ceiling(count):
 
 def test_bad_main_map_manifests_cannot_enter_candidate_retrieval():
     names=[f'frame_{i:04}.png' for i in range(1039)]
-    for status,selected in [('running',names[:351]),('complete',names[:501]),
+    for status,selected in [('running',names[:175]),('complete',names[:251]),
                             ('complete',names[:1]),('complete',[names[0],names[0]]),
                             ('complete',[names[0],'external.png'])]:
         with pytest.raises(ValueError):

@@ -167,6 +167,10 @@ def stage(settings, job_id, job_dir, *, dataset_id, platform_job_id, sequence, s
     summary_path=job_dir/'summary.json'
     if summary_path.is_file():
         summary=read(summary_path)
+        receipt = summary.get("ordinary_sfm_receipt") or {}
+        if (receipt.get("training_feature_family") == "superpoint"
+                and not summary.get("recapture_cache_compatibility")):
+            raise ValueError("Cannot retain a training map without an activated recapture cache")
         manifest['algorithm_profile']=summary.get('algorithm')
         manifest['cache_feature_family']=summary.get('recapture_feature_family', 'sift')
     # This is an already-admitted job. A concurrent original rerun may have

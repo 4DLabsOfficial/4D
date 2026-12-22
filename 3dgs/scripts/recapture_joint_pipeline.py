@@ -15,7 +15,9 @@ from gsplat_service.recapture_cache import validate_selection
 from gsplat_service.recapture_resources import verify_vocabulary
 from gsplat_service.schemas import ExternalRecapture
 from ooosplat_060_presets import configure_training
+from ooosplat_large import ANALYSIS_PYTHON
 from ooosplat_pipeline import RENDER_PYTHON, emit
+from recapture_best_n import MAX_FRAMES
 from recapture_joint_sfm import PROFILE, load, write, retained_reference
 from recapture_views import base_timestamps
 
@@ -70,10 +72,10 @@ def main():
     selection = None
     images = incoming
     if incoming.is_file():
-        emit("extracting_frames", 0, "Selecting up to 600 frames from the full recapture video")
-        subprocess.run(["/data/3dgs/conda_envs/hyworld2/bin/python", str(repo / "scripts/recapture_best_n.py"),
+        emit("extracting_frames", 0, f"Selecting up to {MAX_FRAMES} frames from the full recapture video")
+        subprocess.run([ANALYSIS_PYTHON, str(repo / "scripts/recapture_best_n.py"),
                         str(incoming), str(selection_root), "--main-scripts", str(repo / "scripts"),
-                        "--max-frames", "600"], check=True)
+                        "--max-frames", str(MAX_FRAMES)], check=True)
         images = selection_root / "images"
         selection = load(selection_root / "manifest.json")
     names = prepared_images(images)

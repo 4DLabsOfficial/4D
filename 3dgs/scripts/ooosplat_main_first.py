@@ -19,7 +19,7 @@ import time
 from contextlib import closing
 from pathlib import Path
 
-from ooosplat_main_map import build, merge_main_pairs
+from ooosplat_main_map import MAX_IMAGES, build, merge_main_pairs
 from ooosplat_matching import option_value, prepared_image_count
 
 VARIABLE = "OOOSPLAT_MAIN_MAP_MATCHING_PROFILE"
@@ -79,11 +79,11 @@ def plan(
         raise ValueError(
             "main-first experiment requires the pinned production 0.6 backend"
         )
-    if int(environment.get("OOOSPLAT_MAIN_MAP_IMAGES", "500")) != 500:
-        raise ValueError("main-first experiment must retain the 500-image budget")
+    if int(environment.get("OOOSPLAT_MAIN_MAP_IMAGES", str(MAX_IMAGES))) != MAX_IMAGES:
+        raise ValueError(f"main-first requires a {MAX_IMAGES}-image main-map budget")
     database = Path(option_value(args, "--database_path")).resolve(strict=True)
     count = prepared_image_count(database)
-    if count <= 500:
+    if count <= MAX_IMAGES:
         return None  # Small jobs retain their existing upstream path.
     workspace = database.parent / DIRECTORY
     if workspace.exists():
@@ -132,7 +132,7 @@ def plan(
         "database_path": str(database),
         "image_path": str(images),
         "prepared_images": count,
-        "main_map_max_images": 500,
+        "main_map_max_images": MAX_IMAGES,
         "sequential_arguments": args.copy(),
         "matching_policy": matching,
         "physical_gpu": int(environment["GPU"]),
@@ -237,7 +237,7 @@ def run(
                     "--order-manifest",
                     str(order),
                     "--max-frames",
-                    "500",
+                    str(policy["main_map_max_images"]),
                     "--min-frames",
                     "20",
                 ],

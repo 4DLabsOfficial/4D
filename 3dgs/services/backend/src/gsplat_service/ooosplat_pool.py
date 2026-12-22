@@ -87,7 +87,9 @@ class WholeJobPool:
                 return False
             # No resident-PID exceptions, process-name heuristics or utilization
             # thresholds. Probe failure raises before a claim can be created.
-            return str(gpu) not in unavailable_gpus(query_gpus(), {str(gpu)})
+            return str(gpu) not in unavailable_gpus(
+                query_gpus(), {str(gpu)}, min_free_mib=self.settings.stage4_min_free_gpu_mib
+            )
 
     def tick(self) -> None:
         # Serialize whole-job reservations. Keep the same lock during the
@@ -186,6 +188,7 @@ class WholeJobPool:
             task_environment = {
                 "PYTHONPATH": str(self.repo / "services/backend/src"),
                 "GPU": str(gpu),
+                "GSPLAT_STAGE4_MIN_FREE_GPU_MIB": str(self.settings.stage4_min_free_gpu_mib),
                 "PYTHONUNBUFFERED": "1",
                 "OMP_NUM_THREADS": "8",
                 "OPENBLAS_NUM_THREADS": "1",
@@ -194,6 +197,7 @@ class WholeJobPool:
             }
             # systemd tasks do not inherit the coordinator environment implicitly.
             for variable in (
+                "GSPLAT_DEPLOY_CONFIG",
                 "OOOSPLAT_VIDEO_GEOMETRY_PYTHON",
                 "OOOSPLAT_MAIN_MAP_IMAGES",
                 "OOOSPLAT_BALANCED_MAX_SPLATS",

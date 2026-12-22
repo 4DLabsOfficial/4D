@@ -68,6 +68,14 @@ def query_gpus() -> list[GPUState]:
     ]
 
 
+def job_memory_floor(environment):
+    """Use the coordinator's per-host admission limit in isolated task units."""
+    value = int(environment.get("GSPLAT_STAGE4_MIN_FREE_GPU_MIB", "32768"))
+    if value < 1024:
+        raise ValueError("Invalid whole-job GPU free memory requirement")
+    return value
+
+
 def unavailable_gpus(
     devices: list[GPUState], requested: set[str], *,
     min_free_mib: int = 32768, explicitly_shared_pids: frozenset[int] = frozenset(),

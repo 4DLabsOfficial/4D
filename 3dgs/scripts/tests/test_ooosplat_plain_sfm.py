@@ -61,10 +61,10 @@ def test_best_n_photos_share_the_sfm_after_exhaustive_matching(tmp_path):
     module.configure_environment(env,video=False,photos=True)
     assert env[module.INPUT_VARIABLE]=='images' and module.shared_route(env)
     matcher=['exhaustive_matcher','--database_path','db','--FeatureMatching.use_gpu','1']
-    assert module.shared_matching_arguments(matcher,env,{'prepared_images':500,'threshold':500}) == matcher
-    assert module.shared_matching_arguments(matcher,env,{'prepared_images':501,'threshold':500}) == [
+    assert module.shared_matching_arguments(matcher,env,{'prepared_images':250,'threshold':250}) == matcher
+    assert module.shared_matching_arguments(matcher,env,{'prepared_images':251,'threshold':250}) == [
         'sequential_matcher',*matcher[1:],'--SequentialMatching.overlap','10']
-    assert module.shared_matching_arguments(matcher,environment(),{'prepared_images':501,'threshold':500})==matcher
+    assert module.shared_matching_arguments(matcher,environment(),{'prepared_images':251,'threshold':250})==matcher
     assert module.plan(args,env) is None
     assert module.plan(args+['--input_path','existing-source'],env) is None
 
@@ -73,12 +73,12 @@ def test_small_video_switches_from_sequential_to_exhaustive():
     env=environment()
     args=['sequential_matcher','--database_path','db','--SequentialMatching.overlap','10',
           '--SequentialMatching.loop_detection=1','--FeatureMatching.use_gpu','1']
-    assert module.shared_matching_arguments(args,env,{'prepared_images':500,'threshold':500}) == [
+    assert module.shared_matching_arguments(args,env,{'prepared_images':250,'threshold':250}) == [
         'exhaustive_matcher','--database_path','db','--FeatureMatching.use_gpu','1']
-    assert module.shared_matching_arguments(args,env,{'prepared_images':501,'threshold':500}) == args
+    assert module.shared_matching_arguments(args,env,{'prepared_images':251,'threshold':250}) == args
     assert module.shared_matching_arguments(args,env,None) == args
     assert module.shared_matching_arguments(['sequential_matcher','-h'],env,
-        {'prepared_images':500,'threshold':500}) == ['sequential_matcher','-h']
+        {'prepared_images':250,'threshold':250}) == ['sequential_matcher','-h']
 
 
 def test_pipeline_binds_native_backend_before_validating_ordinary_profile():
@@ -86,7 +86,7 @@ def test_pipeline_binds_native_backend_before_validating_ordinary_profile():
     assert source.index('env[BACKEND_VARIABLE] = BACKEND_060')<source.index('plain_profile=configure_plain(')
 
 
-@pytest.mark.parametrize('count',[12,90,499,500])
+@pytest.mark.parametrize('count',[12,90,249,250])
 @pytest.mark.parametrize('photos',[False,True])
 def test_small_inputs_use_native_map_without_learned_continuation(tmp_path,count,photos):
     _,args=prepared(tmp_path,count)
@@ -97,7 +97,7 @@ def test_small_inputs_use_native_map_without_learned_continuation(tmp_path,count
 
 
 def test_large_video_requires_actual_completed_same_job_seed(tmp_path):
-    database,args=prepared(tmp_path,501)
+    database,args=prepared(tmp_path,251)
     with pytest.raises(ValueError,match='main-first'):module.plan(args,environment())
     env=environment();env['OOOSPLAT_MAIN_MAP_MATCHING_PROFILE']='exhaustive-then-sequential-v1'
     root=database.parent/'splatcapture-main-first';root.mkdir()
@@ -126,12 +126,12 @@ def test_large_selected_photos_require_the_same_completed_main_first_seed(tmp_pa
 
 @pytest.mark.parametrize('gpu',['8','-1','0,1'])
 def test_forbidden_or_multi_card_selector_cannot_reenter(tmp_path,gpu):
-    _,args=prepared(tmp_path,501);env=environment();env['GPU']=gpu;env['CUDA_VISIBLE_DEVICES']=gpu
+    _,args=prepared(tmp_path,251);env=environment();env['GPU']=gpu;env['CUDA_VISIBLE_DEVICES']=gpu
     with pytest.raises(ValueError):module.plan(args,env)
 
 
 def test_nonempty_models_never_overwritten(tmp_path):
-    database,args=prepared(tmp_path,501)
+    database,args=prepared(tmp_path,251)
     output=database.parent/'sparse';output.mkdir();(output/'images.bin').write_bytes(b'keep')
     with pytest.raises(ValueError,match='overwrite'):module.plan(args,environment())
 

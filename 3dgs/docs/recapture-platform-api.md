@@ -223,8 +223,8 @@ For image recapture, replace only these fields; other sections stay unchanged:
 
 Constraints:
 
-- Recapture video uses Best-N selection of at most600 frames from the fully decoded sequence.
-- Image ZIP contains2-600 JPEG/PNG images of the same scene; never submit PLY/SOG as recapture input.
+- Recapture video uses Best-N selection of at most 300 frames from the fully decoded sequence.
+- Image ZIP contains 2-600 JPEG/PNG images of the same scene; never submit PLY/SOG as recapture input.
 - Without recapture, requests remain ordinary initial reconstruction with existing invocation unchanged.
 - source_dataset_id must match the cached original dataset; dataset_id identifies new artifacts and must differ.
 - quality currently allows only balanced; reject unsupported values explicitly, never silently downgrade.

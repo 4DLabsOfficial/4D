@@ -15,8 +15,8 @@ def methods():
     return sharp.load_upstream()[1]
 
 
-@pytest.mark.parametrize("count,expected,buffer", [(20, 20, 0), (1200, 1200, 0),
-    (1201, 1200, 0), (3000, 1200, 1), (5000, 1200, 3)])
+@pytest.mark.parametrize("count,expected,buffer", [(20, 20, 0), (600, 600, 0),
+    (601, 600, 0), (1200, 600, 1), (2500, 600, 3)])
 def test_photo_budget_reuses_the_exact_pinned_best_n(methods, count, expected, buffer):
     scores = [((i + 23) * 37) % 300 for i in range(count)]
     indices, effective_buffer = photos.select_positions(scores, methods)
@@ -62,5 +62,5 @@ def test_over_budget_photo_directory_caps_native_inventory(tmp_path):
     selected = tmp_path / "selected"
     receipt = photos.prepare(source, selected, tmp_path / "plan.json")
     assert receipt["candidate_count"] == 1202
-    assert receipt["selected_count"] == len(list(selected.iterdir())) == 1200
+    assert receipt["selected_count"] == len(list(selected.iterdir())) == 600
     assert len(list(source.iterdir())) == 1202

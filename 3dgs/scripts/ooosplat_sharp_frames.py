@@ -27,7 +27,7 @@ from ooosplat_dynamic_frames import (
 # hash-locked CLI, which validates exactly 2000. The selected pool is final:
 # bridgeTriggerRatio=0 disables backfill before the native budget is consulted.
 PROFILE = "sharp-frames-best-n-2000-v1"
-INITIAL_LIMIT = 1200
+INITIAL_LIMIT = 600
 UPSTREAM = "95fca3ce2e86d3f6004bf8dfa65c073ac8ced7c1"
 MIN_BUFFER = 3  # Official Best-N default: intervening analysis candidates.
 SOURCE_HASHES = {
@@ -181,7 +181,7 @@ def select(source: Path, destination: Path) -> dict:
             "source_frame_index_validation": "actual decoded inventory; contiguous zero-based sequence",
             "analysis_timestamp_policy": "decoded ordinal; analysis PNGs only; source video unchanged",
             "candidate_policy": "all-source-frames; no fixed-FPS pre-decimation",
-            "scope": "video initial selection only; existing 500-image main map unchanged",
+            "scope": "initial selection from all decoded video frames; main-map selection follows",
         },
     }
     temporary = destination.with_name(destination.name + f".{os.getpid()}.tmp")

@@ -372,6 +372,8 @@ def create_app(
     @external_api.get("/3dgs/datasets/{dataset_id}/recapture-source", tags=["external-3dgs"])
     def retained_source(dataset_id: int, authorization: Annotated[str | None, Header()] = None):
         require_external_token(authorization)
+        if not selected_settings.recapture_enabled:
+            return {"available": False, "dataset_id": dataset_id, "reason": "Recapture is disabled."}
         from .recapture_cache import latest, lock, public
 
         try:
@@ -533,7 +535,7 @@ def create_app(
                 kind="stage",
                 level="warning",
             )
-            if job.celery_task_id:
+            if job.celery_task_id and job.celery_task_id != f"ooosplat-{job.id}":
                 try:
                     from .celery_app import celery_app
 
@@ -1284,7 +1286,7 @@ def create_app(
                 kind="stage",
                 level="warning",
             )
-            if job.celery_task_id:
+            if job.celery_task_id and job.celery_task_id != f"ooosplat-{job.id}":
                 try:
                     from .celery_app import celery_app
 

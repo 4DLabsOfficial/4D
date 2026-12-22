@@ -1,4 +1,4 @@
-"""Keep upstream small-job SfM options; opt into improvements only above 500.
+"""Keep upstream small-job SfM options; opt into improvements only above the main-map budget.
 
 Routing counts the actual prepared frames/database, not ZIP members, original
 video frames or a guessed duration. CUDA isolation and requested GPU BA remain
@@ -11,11 +11,11 @@ import json
 import os
 from pathlib import Path
 
-from ooosplat_matching import MATCHERS, option_value, prepared_image_count
+from ooosplat_matching import MAIN_MAP_IMAGES, MATCHERS, option_value, prepared_image_count
 
 PROFILE_VARIABLE = "OOOSPLAT_PROCESSING_PROFILE"
 PROFILE = "upstream-small-improved-large-v1"
-THRESHOLD = 500
+THRESHOLD = MAIN_MAP_IMAGES
 POLICY_FILE = "splatcapture-processing.json"
 CONDITIONAL_PROFILES = (
     "OOOSPLAT_SFM_PROFILE",
@@ -33,7 +33,7 @@ def configuration(environment: dict[str, str]) -> dict | None:
     if environment.get("OOOSPLAT_COLMAP_BACKEND") not in {"native-success42", "ooosplat-060"}:
         raise ValueError("processing routes require pinned COLMAP 4.2")
     if int(environment.get("OOOSPLAT_EXHAUSTIVE_MAX_IMAGES", str(THRESHOLD))) != THRESHOLD:
-        raise ValueError("upstream-small routing requires a consistent 500-image threshold")
+        raise ValueError(f"upstream-small routing requires a consistent {THRESHOLD}-image threshold")
     main_map_max_images = int(environment.get("OOOSPLAT_MAIN_MAP_IMAGES", str(THRESHOLD)))
     if main_map_max_images < 20:
         raise ValueError("main-map budget must be at least 20")

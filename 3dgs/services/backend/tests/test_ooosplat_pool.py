@@ -28,7 +28,7 @@ class Stages:
 
 @pytest.fixture
 def pool(tmp_path):
-    settings = SimpleNamespace(data_root=tmp_path, scene_gpu_lock_file=tmp_path / "compat.lock")
+    settings = SimpleNamespace(data_root=tmp_path, stage4_min_free_gpu_mib=32768, scene_gpu_lock_file=tmp_path / "compat.lock")
     engine = create_engine("sqlite://")
     initialize_database(engine)
     factory = create_session_factory(engine)

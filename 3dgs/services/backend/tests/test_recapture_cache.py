@@ -40,6 +40,16 @@ def fixture(settings, identity, marker=b"ply\n", sequence=1, dataset=300):
     )
 
 
+def test_training_map_cannot_be_imported_as_a_sift_cache(tmp_path):
+    settings = Settings(data_root=tmp_path, recapture_enabled=True)
+    job = settings.jobs_dir / "training-only"
+    job.mkdir(parents=True)
+    save(job / "summary.json", {"ordinary_sfm_receipt": {"training_feature_family": "superpoint"}})
+    with pytest.raises(ValueError, match="without an activated recapture cache"):
+        fixture(settings, job.name)
+    assert not (job / "cache-database-backups").exists()
+
+
 def test_not_available_until_successfully_published(tmp_path):
     settings = Settings(data_root=tmp_path, recapture_enabled=True)
     built = fixture(settings, "first")

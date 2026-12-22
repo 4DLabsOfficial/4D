@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+from contextlib import closing
 import os
 import sqlite3
 
@@ -46,7 +47,9 @@ def verify_once(database, pairs, camera, root, pycolmap, *, photo_cameras=None):
     exactly as in the old two-pass route. Never emulate its DB mutations.
     """
     options = verification_options(random_seed=42)
-    with sqlite3.connect(database) as db:
+    # Python and native COLMAP can use separate SQLite libraries. Commit or
+    # roll back first, then release WAL and SHM before switching libraries.
+    with closing(sqlite3.connect(database)) as db, db:
         if photo_cameras is not None:
             from ooosplat_photo_calibration import apply_calibration
             calibrated = apply_calibration(db, photo_cameras)
@@ -60,9 +63,8 @@ def verify_once(database, pairs, camera, root, pycolmap, *, photo_cameras=None):
             calibrated = 1
         if db.execute('SELECT count(*) FROM two_view_geometries').fetchone()[0]:
             raise ValueError('Single-pass verification requires a new unverified database')
-        db.commit()
     pycolmap.verify_matches(database, pairs, options=options)
-    with sqlite3.connect(database) as db:
+    with closing(sqlite3.connect(database)) as db:
         tables = table_fingerprints(db)
         graph = accepted_graph_fingerprint(db.execute(
             'SELECT pair_id,config,rows,cols,data FROM two_view_geometries'))
@@ -82,7 +84,7 @@ def reuse_verified(database, receipt, random_seed, use_degensac=False, profile='
             or receipt['options'] != verification_options(random_seed=random_seed)
             or not receipt['official_calibrated_verification_completed']):
         raise ValueError('Cannot reuse verification with different algorithm/options')
-    with sqlite3.connect(database) as db:
+    with closing(sqlite3.connect(database)) as db:
         actual = table_fingerprints(db)
         # images.name aliases alone were canonicalized by learned_seed_mapper;
         # source-hash verification and rename_images validate that bijection.

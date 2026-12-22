@@ -50,6 +50,7 @@ from ooosplat_large import (
     progress_message as large_dataset_progress,
 )
 from ooosplat_matching import (
+    MAIN_MAP_IMAGES,
     MATCHING_PROFILE,
     MATCHING_PROFILE_VARIABLE,
     matching_configuration,
@@ -64,6 +65,7 @@ from ooosplat_multicamera import PROFILE_VARIABLE as MULTICAMERA_PROFILE_VARIABL
 from ooosplat_routing import PROFILE as PROCESSING_PROFILE
 from ooosplat_routing import PROFILE_VARIABLE as PROCESSING_PROFILE_VARIABLE
 from ooosplat_routing import configuration as processing_configuration
+from ooosplat_sharp_frames import INITIAL_LIMIT
 from ooosplat_video_preprocess import MODE_VARIABLE as VIDEO_MODE_VARIABLE
 from ooosplat_video_preprocess import configuration as video_configuration
 from ooosplat_video_preprocess import (
@@ -282,9 +284,11 @@ def main() -> None:
         OPENBLAS_NUM_THREADS="1",
     )
     # This branch always pairs the new CLI with its hash-locked 0.6 engines.
-    # Seed/thread/matching overrides remain disabled on the <=500 route;
+    # Seed/thread/matching overrides remain disabled on the small-input route;
     # legacy inherited parents can still use the old wrapper backend.
     env[BACKEND_VARIABLE] = BACKEND_060
+    # Pass the same budget to the pinned native BA dispatcher and Python wrappers.
+    env.setdefault("OOOSPLAT_MAIN_MAP_IMAGES", str(MAIN_MAP_IMAGES))
     photo_plan = None
     if geometry["input_kind"] == "images":
         if not env.get(PLAIN_SFM_VARIABLE):
@@ -351,7 +355,7 @@ def main() -> None:
         sharp_frames = frame_profile == "sharp-frames-best-n-2000-v1"
         helper = "ooosplat_sharp_frames.py" if sharp_frames else "ooosplat_dynamic_frames.py"
         emit("extracting_frames", 0,
-             "Selecting up to 1,200 frames with Sharp Frames Best-N; bridge backfill is disabled" if sharp_frames
+             f"Selecting up to {INITIAL_LIMIT} frames with Sharp Frames Best-N; bridge backfill is disabled" if sharp_frames
              else "Analyzing motion and sharpness in the source video; bridge backfill is disabled")
         subprocess.run(
             [ANALYSIS_PYTHON, str(repo / "scripts" / helper),
@@ -392,7 +396,7 @@ def main() -> None:
                 "photo_frame_plan": photo_plan,
                 "dynamic_frame_plan": json.loads(dynamic_plan.read_text()) if dynamic_plan else None,
                 "profile_activation": (
-                    "SfM/matching/two-level overrides only above 500 actual prepared images; "
+                    f"SfM/matching/two-level overrides only above {MAIN_MAP_IMAGES} actual prepared images; "
                     "CUDA SIFT and official 0.6 automatic BA selection retained on both routes"
                 ),
                 "alpha_decoder": (
@@ -532,17 +536,19 @@ def main() -> None:
         check=True,
         env=pycolmap_environment(env),
     )
-    subprocess.run(
-        [
-            RENDER_PYTHON,
-            str(repo / "scripts/ooosplat_render.py"),
-            str(results / "model.ply"),
-            str(camera_file),
-            str(results / "trajectory_color.mp4"),
-        ],
-        check=True,
-        env=env,
-    )
+    from ooosplat_lease import slot
+    with slot("preview_export", env):
+        subprocess.run(
+            [
+                RENDER_PYTHON,
+                str(repo / "scripts/ooosplat_render.py"),
+                str(results / "model.ply"),
+                str(camera_file),
+                str(results / "trajectory_color.mp4"),
+            ],
+            check=True,
+            env=env,
+        )
     inspection = json.loads((results / "trajectory_color.metrics.json").read_text())
     mapping_policies = [
         json.loads(path.read_text())
@@ -658,17 +664,18 @@ def main() -> None:
         "gpu": gpu,
     }
     if executed_plain_profile is not None:
-        from ooosplat_plain_cache import finalize as finalize_plain_cache
         receipt=json.loads((project/'work/colmap/splatcapture-plain-sfm/receipt.json').read_text())
         if receipt.get('status')!='complete' or receipt['registered_images']!=result['registeredImages']:
             raise ValueError('Native result does not bind the completed ordinary SfM model')
         if photo_plan is not None:
             camera_variant = "multi-intrinsics" if geometry["multicamera_profile"] else "shared-intrinsics"
-            summary["algorithm"] = f"photo-best-n-main500-superpoint-lightglue-{camera_variant}-colmap421-brush-{quality}"
+            summary["algorithm"] = f"photo-best-n-main{MAIN_MAP_IMAGES}-superpoint-lightglue-{camera_variant}-colmap421-brush-{quality}"
         else:
-            summary['algorithm']='main500-superpoint-lightglue-colmap421-brush-'+quality
+            summary['algorithm']=f'main{MAIN_MAP_IMAGES}-superpoint-lightglue-colmap421-brush-'+quality
         summary['ordinary_sfm_receipt']=receipt
-        summary['recapture_cache_compatibility']=finalize_plain_cache(project)
+        if env.get("OOOSPLAT_BUILD_RECAPTURE_CACHE") == "1":
+            from ooosplat_plain_cache import finalize as finalize_plain_cache
+            summary['recapture_cache_compatibility']=finalize_plain_cache(project)
         summary['elapsed_seconds']=time.monotonic()-started
     (job_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     emit("exporting", 30, "The model, metrics, and full-trajectory preview are ready")

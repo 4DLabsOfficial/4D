@@ -50,12 +50,12 @@ def test_short_video_retains_native_spacing_instead_of_fabricating_target(upstre
 def test_long_video_target_and_exact_source_indices(upstream):
     adapter, _, methods = upstream
     target, candidates = adapter.frame_budgets({"total_frames": 25926, "duration": 864.0})
-    assert target == 1200 and candidates == 25926
+    assert target == 600 and candidates == 25926
     selected = methods.select_best_n_frames_core(
         records([float(i % 31) for i in range(candidates)]), target, adapter.MIN_BUFFER,
     )
-    assert len(selected) == 1200
-    assert len({item["source_index"] for item in selected}) == 1200
+    assert len(selected) == 600
+    assert len({item["source_index"] for item in selected}) == 600
     assert all(item["source_index"] == item["index"] * 5 for item in selected)
     assert all(b["index"] - a["index"] >= 4 for a, b in pairwise(selected))
 
@@ -63,7 +63,7 @@ def test_long_video_target_and_exact_source_indices(upstream):
 def test_sharp_budget_preserves_native_wire_contract_and_selection_limit(upstream):
     adapter, _, _ = upstream
     previous = importlib.import_module("ooosplat_dynamic_frames")
-    assert adapter.INITIAL_LIMIT == 1200
+    assert adapter.INITIAL_LIMIT == 600
     # The pinned CLI requires this legacy wire value. It is no longer an
     # effective input allowance because the native Bridge trigger is disabled.
     assert adapter.TOTAL_LIMIT == 2000

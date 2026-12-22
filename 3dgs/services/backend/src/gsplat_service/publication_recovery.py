@@ -255,7 +255,8 @@ def retry_publication(settings, factory, lookup: str, *, fresh_request=None):
                             message="Artifacts published and project retained. The recapture cache index still needs review.", level="warning")
                         session.commit()
         else:
-            io.purge_workspace(settings.jobs_dir / job_id)
+            from .publication_cleanup import schedule
+            schedule(settings, factory, job_id, request.result_transport)
         return {"job_id": job_id, "status": "completed", "training_restarted": False}
 
 

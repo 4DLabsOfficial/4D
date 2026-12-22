@@ -7,6 +7,7 @@ This does not claim a focal prior makes a degenerate pair unambiguous.
 from __future__ import annotations
 
 import sqlite3
+from contextlib import closing
 import time
 import hashlib
 import struct
@@ -51,7 +52,7 @@ def reverify_calibrated_matches(database, root, pycolmap,use_degensac=False,rand
     pair_path = root/'calibrated-verification-pairs.txt'
     if pair_path.exists() or (root/'calibrated-verification.json').exists():
         raise FileExistsError('Never replay verification or overwrite its receipt')
-    with sqlite3.connect(database) as db:
+    with closing(sqlite3.connect(database)) as db, db:
         cameras = list(db.execute('SELECT camera_id,prior_focal_length FROM cameras'))
         if len(cameras) != 1 or not cameras[0][1]:
             raise ValueError('A real shared calibration must be explicitly imported first')
@@ -67,13 +68,12 @@ def reverify_calibrated_matches(database, root, pycolmap,use_degensac=False,rand
             raise ValueError('No cached raw matches to reverify')
         old = list(db.execute('SELECT config,count(*),sum(rows) FROM two_view_geometries GROUP BY config'))
         db.execute('DELETE FROM two_view_geometries')
-        db.commit()
     with pair_path.open('x') as stream:
         stream.write(''.join(f'{a} {b}\n' for a,b in pairs))
     started = time.monotonic()
     pycolmap.verify_matches(database, pair_path, options=options)
     elapsed = time.monotonic()-started
-    with sqlite3.connect(database) as db:
+    with closing(sqlite3.connect(database)) as db:
         after = table_fingerprints(db)
         if {k:v for k,v in fingerprints.items() if k != 'two_view_geometries'} != {
                 k:v for k,v in after.items() if k != 'two_view_geometries'}:

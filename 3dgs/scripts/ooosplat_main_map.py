@@ -13,16 +13,18 @@ import sqlite3
 import time
 from contextlib import closing
 from pathlib import Path
+
 from ooosplat_cpu_budget import native_command
+from ooosplat_matching import MAIN_MAP_IMAGES
 
 PROFILE = "ooosplat-upstream-gpu-v1"
-MAX_IMAGES = 500
+MAX_IMAGES = MAIN_MAP_IMAGES
 PAIR_BASE = 2147483647
 
 
 def subset_database(source: Path, destination: Path, names: list[str]) -> dict:
     if not 2 <= len(names) <= MAX_IMAGES or len(names) != len(set(names)):
-        raise ValueError("upstream main map needs 2-500 distinct prepared images")
+        raise ValueError(f"upstream main map needs 2-{MAX_IMAGES} distinct prepared images")
     source = source.resolve(strict=True)
     if destination.exists() or destination.resolve() == source:
         raise ValueError("main-map database must be new")
@@ -180,12 +182,13 @@ def build(
         from ooosplat_060_ba import run as run_with_upstream_ba
         from runtime_phases import measure
         measured = "main_feature_matching" if label == "main_matching_seconds" else "main_mapping_ba"
-        with measure(measured):
+        from ooosplat_lease import slot
+        with slot(measured), measure(measured):
             run_with_upstream_ba(command, database)
         timings[label] = time.perf_counter() - started
         if label == "main_matching_seconds" and matching_rescue is not None:
             rescue_started = time.perf_counter()
-            with measure("main_match_rescue"):
+            with slot("neural_feature_matching"), measure("main_match_rescue"):
                 audit["lightglue_rescue"] = matching_rescue(database)
             timings["main_lightglue_rescue_seconds"] = time.perf_counter() - rescue_started
             path.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n")

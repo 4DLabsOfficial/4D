@@ -1,6 +1,6 @@
 """Video candidates without first geometrically matching all images with SIFT.
 
-Keep the actual main map of up to 500 views. Reuse its verified image pairs, preserve
+Keep the actual main map within the selected view budget. Reuse its verified image pairs, preserve
 chronological neighbor edges, and query COLMAP's vocabulary index for distant
 loops. Retrieved pairs are proposals only; SP/LightGlue and calibrated
 geometric verification determine their actual correspondences.
@@ -8,6 +8,7 @@ geometric verification determine their actual correspondences.
 from __future__ import annotations
 
 import json
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -109,11 +110,24 @@ def main_selection(receipt, names):
     if (receipt.get('status') != 'complete' or not isinstance(selected, list)
             or not 2 <= len(selected) <= THRESHOLD
             or any(not isinstance(name, str) or not name for name in selected)):
-        raise ValueError('Require a completed main map within the 500-view budget')
+        raise ValueError(f'Require a completed main map within the {THRESHOLD}-view budget')
     unique = set(selected)
     if len(unique) != len(selected) or not unique <= set(names):
         raise ValueError('Main-map views must be unique and belong to the prepared input')
     return unique
+
+
+def main_pairs(database, selected):
+    """Materialize matches and release the database before native retrieval."""
+    with closing(sqlite3.connect(database.as_uri()+'?mode=ro', uri=True)) as db:
+        ids = dict(db.execute('SELECT image_id,name FROM images'))
+        preserved = set()
+        for pair_id, in db.execute('SELECT pair_id FROM two_view_geometries WHERE rows>0'):
+            a, b = ids[pair_id//2147483647], ids[pair_id%2147483647]
+            if a not in selected or b not in selected:
+                raise ValueError("Old full-video SIFT matches leaked into the experiment")
+            preserved.add(tuple(sorted((a,b))))
+    return preserved
 
 
 def candidates(database, names, main_receipt, binary, environment):
@@ -124,14 +138,7 @@ def candidates(database, names, main_receipt, binary, environment):
     main = json.loads(Path(main_receipt).read_text())
     selected = main_selection(main, names)
     root.mkdir(exist_ok=False)
-    with sqlite3.connect(database.as_uri()+'?mode=ro', uri=True) as db:
-        ids = dict(db.execute('SELECT image_id,name FROM images'))
-        preserved = set()
-        for pair_id, in db.execute('SELECT pair_id FROM two_view_geometries WHERE rows>0'):
-            a, b = ids[pair_id//2147483647], ids[pair_id%2147483647]
-            if a not in selected or b not in selected:
-                raise ValueError("Old full-video SIFT matches leaked into the experiment")
-            preserved.add(tuple(sorted((a,b))))
+    preserved = main_pairs(database, selected)
     config = matching_configuration(environment)
     tree = verify_vocabulary_tree(config)
     all_names = root/'all.txt'; queries = root/'queries.txt'

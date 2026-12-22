@@ -11,7 +11,7 @@ pub fn owns_ba(database: &Path, args: &[OsString]) -> bool {
     let profile = std::env::var("OOOSPLAT_LARGE_DATASET_PROFILE").unwrap_or_default();
     let mode = std::env::var("OOOSPLAT_MAPPING_MODE").unwrap_or_else(|_| "auto".into());
     let budget = std::env::var("OOOSPLAT_MAIN_MAP_IMAGES").ok()
-        .and_then(|value| value.parse::<u64>().ok()).unwrap_or(500);
+        .and_then(|value| value.parse::<u64>().ok()).unwrap_or(250);
     let continuing = args.iter().any(|value| value == "--input_path");
     if profile != "stage5-two-level-500-v1" || continuing || mode == "incremental" {
         return false;
@@ -27,8 +27,8 @@ mod tests {
     use super::*;
     #[test]
     fn only_delegated_large_initial_mapper_defers_ba() {
-        assert!(!delegates("stage5-two-level-500-v1", "auto", 500, 500, false));
-        assert!(delegates("stage5-two-level-500-v1", "auto", 501, 500, false));
+        assert!(!delegates("stage5-two-level-500-v1", "auto", 250, 250, false));
+        assert!(delegates("stage5-two-level-500-v1", "auto", 251, 250, false));
         assert!(!delegates("stage5-two-level-500-v1", "incremental", 1000, 500, false));
         assert!(!delegates("stage5-two-level-500-v1", "auto", 1000, 500, true));
         assert!(!delegates("", "auto", 1000, 500, false));

@@ -93,6 +93,12 @@ def test_pipeline_dependency_failure_happens_before_native_reconstruction(runtim
     spec.loader.exec_module(pipeline)
     photos, job = tmp_path / "photos", tmp_path / "job"
     photos.mkdir()
+    monkeypatch.setenv("OOOSPLAT_PLAIN_SFM_PROFILE","plain-seeded-superpoint-lightglue-v1")
+    def select_photos(command, **kwargs):
+        assert command[1].endswith("ooosplat_photo_frames.py")
+        Path(command[-2]).mkdir()
+        Path(command[-1]).write_text("{}")
+    monkeypatch.setattr(pipeline.subprocess,"run",select_photos)
     job.mkdir()
     monkeypatch.setenv("GPU", "0")
     monkeypatch.setattr(pipeline.sys, "argv", ["pipeline", str(photos), str(job)])

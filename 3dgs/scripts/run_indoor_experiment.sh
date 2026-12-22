@@ -16,7 +16,7 @@ export OOOSPLAT_LIGHTGLUE_PROFILE=same-sift-verified-rescue-v1
 export OOOSPLAT_LIGHTGLUE_RUNTIME=${OOOSPLAT_LIGHTGLUE_RUNTIME:-/data1/3dgs/toolchains/indoor-lightglue-eb42fee2}
 export OOOSPLAT_LIGHTGLUE_PYTHON=${OOOSPLAT_LIGHTGLUE_PYTHON:-/data/3dgs/venvs/worldmirror-refine/bin/python}
 export OOOSPLAT_VIDEO_GEOMETRY_PYTHON=${OOOSPLAT_VIDEO_GEOMETRY_PYTHON:-/data/3dgs/projects/gsplat-ooosplat-large-datasets/.venv/geometry/bin/python}
-export OOOSPLAT_MAIN_MAP_IMAGES=500
+export OOOSPLAT_MAIN_MAP_IMAGES=250
 export OOOSPLAT_QUALITY=balanced
 unset OOOSPLAT_BALANCED_MAX_SPLATS OOOSPLAT_PIPELINE_CONFIG
 
